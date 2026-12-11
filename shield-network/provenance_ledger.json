@@ -1,0 +1,32 @@
+[
+  {
+    "node": "hologram-satellite",
+    "origin": "Binary Scripture Hologram app",
+    "voxels": 158,
+    "bytes": 1728,
+    "sha256": "7caaece5ee719090e1b1bb889b836e4291d58bf82283394c6fb262fff89ad1d7",
+    "prev": "GENESIS",
+    "filter": "clean: 158 voxels, SIZE (25, 7, 15)",
+    "chain": "279630cd6ba6c6767e712d045a6251228a7143382369d8b2a0d3a44c7d55d3a9"
+  },
+  {
+    "node": "fraud-shield",
+    "origin": "Fraud Protector app (FP-001)",
+    "voxels": 4405,
+    "bytes": 18716,
+    "sha256": "12585bd2162d6b7d39905d3e5ec30c25ea3dac412d4954235aabc7e9b69b8167",
+    "prev": "279630cd6ba6c6767e712d045a6251228a7143382369d8b2a0d3a44c7d55d3a9",
+    "filter": "clean: 4,405 voxels, SIZE (24, 24, 24)",
+    "chain": "f5f9e4b786e416a2e269effac63f707530195dfc94cd2e0e86ea00bc4467086d"
+  },
+  {
+    "node": "quantum-shield",
+    "origin": "Quantum Force Field Blueprint QFFB-001",
+    "voxels": 24695,
+    "bytes": 99876,
+    "sha256": "875c3932f112bb052d5db2231a34485a50347105d67e04c47736b99790efb801",
+    "prev": "f5f9e4b786e416a2e269effac63f707530195dfc94cd2e0e86ea00bc4467086d",
+    "filter": "clean: 24,695 voxels, SIZE (44, 44, 44)",
+    "chain": "469781050eec90d3e3e9c16f5727bc2cb4f9675b631c56f96c8ff7280f16d043"
+  }
+]
