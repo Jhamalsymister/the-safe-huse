@@ -1,0 +1,10 @@
+{
+  "live": false,
+  "last_check_utc": "2026-12-21T03:12:49.047113+00:00",
+  "bands": 11,
+  "top_band": {
+    "name": "70cm sat",
+    "low_mhz": 435.45,
+    "high_mhz": 437.85
+  }
+}

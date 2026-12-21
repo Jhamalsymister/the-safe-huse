@@ -1,0 +1,21 @@
+Quantum Wave Radio — live run report 2026-12-19T20:56:45Z
+
+== Spectrum (Erlang core) ==
+center 1420.40575177 MHz | peak 1.936021 at 1420.405752 MHz | uncertainty floor 0.318 us | RESEARCH — Born-rule wave-packet model computed by the Erlang core
+
+== Measurement ==
+{"label":"RESEARCH — Born-rule measurement sampling (Box-Muller), Erlang core","max_offset_khz":45.6407,"mean_offset_khz":0.6973,"measured_center_mhz":1420.406449,"min_offset_khz":-42.6834,"shots":1024,"std_dev_khz":12.879}
+
+== Live CAMRAS bands (REAL) ==
+11 bands live at 2026-12-19T20:56:45.658322Z
+  70cm sat 435.45 - 437.85 MHz
+  70cm T  430.0 - 431.024 MHz
+  2m 143.976 - 146.024 MHz
+  graves 143.022 - 143.118 MHz
+  aero 122.0 - 124.4 MHz
+  4m 69.988 - 71.012 MHz
+  6m 49.956 - 52.004 MHz
+  lofar 49.688 - 50.712 MHz
+  8m 39.976 - 42.024 MHz
+  jove 20.042 - 20.138 MHz
+  VLF -0.0875 - 1.3875 MHz

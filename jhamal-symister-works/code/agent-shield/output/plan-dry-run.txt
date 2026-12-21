@@ -1,0 +1,45 @@
+Agent Shield block plan — Linux (ufw) (dry-run, nothing applied yet)
+
+  ufw allow from 127.0.0.1 comment 'agent-shield allowlist'
+  ufw deny 22/tcp comment 'agent-shield block remote agents'
+  ufw deny 22/udp comment 'agent-shield block remote agents'
+  ufw deny 23/tcp comment 'agent-shield block remote agents'
+  ufw deny 23/udp comment 'agent-shield block remote agents'
+  ufw deny 3389/tcp comment 'agent-shield block remote agents'
+  ufw deny 3389/udp comment 'agent-shield block remote agents'
+  ufw deny 5900/tcp comment 'agent-shield block remote agents'
+  ufw deny 5900/udp comment 'agent-shield block remote agents'
+  ufw deny 5901/tcp comment 'agent-shield block remote agents'
+  ufw deny 5901/udp comment 'agent-shield block remote agents'
+  ufw deny 7070/tcp comment 'agent-shield block remote agents'
+  ufw deny 7070/udp comment 'agent-shield block remote agents'
+  ufw deny 5938/tcp comment 'agent-shield block remote agents'
+  ufw deny 5938/udp comment 'agent-shield block remote agents'
+  ufw deny 4899/tcp comment 'agent-shield block remote agents'
+  ufw deny 4899/udp comment 'agent-shield block remote agents'
+  ufw deny 5631/tcp comment 'agent-shield block remote agents'
+  ufw deny 5631/udp comment 'agent-shield block remote agents'
+  ufw deny 6129/tcp comment 'agent-shield block remote agents'
+  ufw deny 6129/udp comment 'agent-shield block remote agents'
+  ufw deny 5985/tcp comment 'agent-shield block remote agents'
+  ufw deny 5985/udp comment 'agent-shield block remote agents'
+  ufw deny 5986/tcp comment 'agent-shield block remote agents'
+  ufw deny 5986/udp comment 'agent-shield block remote agents'
+  ufw deny 1723/tcp comment 'agent-shield block remote agents'
+  ufw deny 1723/udp comment 'agent-shield block remote agents'
+  ufw deny 8291/tcp comment 'agent-shield block remote agents'
+  ufw deny 8291/udp comment 'agent-shield block remote agents'
+  ufw default deny incoming
+  ufw default allow outgoing
+  ufw --force enable
+
+Alternative — Linux (nftables):
+  nft add table inet agent_shield
+  nft 'add chain inet agent_shield input { type filter hook input priority 0; policy accept; }'
+  nft add rule inet agent_shield input ip saddr { 127.0.0.1 } accept
+  nft add rule inet agent_shield input tcp dport { 22, 23, 3389, 5900, 5901, 7070, 5938, 4899, 5631, 6129, 5985, 5986, 1723, 8291 } drop
+  nft add rule inet agent_shield input udp dport { 22, 23, 3389, 5900, 5901, 7070, 5938, 4899, 5631, 6129, 5985, 5986, 1723, 8291 } drop
+
+These rules block inbound remote-access ports on THIS machine,
+except from your allowlist. Run `agent-shield apply` to install
+them (asks for confirmation; needs admin/sudo).

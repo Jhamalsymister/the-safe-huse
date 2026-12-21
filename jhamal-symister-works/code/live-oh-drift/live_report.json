@@ -1,0 +1,335 @@
+{
+  "generated_utc": "2026-12-18T03:14:02.994916+00:00",
+  "simulation_used": false,
+  "camras_bands_live": [
+    {
+      "name": "70cm sat",
+      "center_mhz": 436.65,
+      "span_mhz": 2.4,
+      "low_mhz": 435.45,
+      "high_mhz": 437.85
+    },
+    {
+      "name": "70cm T ",
+      "center_mhz": 430.512,
+      "span_mhz": 1.024,
+      "low_mhz": 430.0,
+      "high_mhz": 431.024
+    },
+    {
+      "name": "2m",
+      "center_mhz": 145.0,
+      "span_mhz": 2.048,
+      "low_mhz": 143.976,
+      "high_mhz": 146.024
+    },
+    {
+      "name": "graves",
+      "center_mhz": 143.07,
+      "span_mhz": 0.096,
+      "low_mhz": 143.022,
+      "high_mhz": 143.118
+    },
+    {
+      "name": "aero",
+      "center_mhz": 123.2,
+      "span_mhz": 2.4,
+      "low_mhz": 122.0,
+      "high_mhz": 124.4
+    },
+    {
+      "name": "4m",
+      "center_mhz": 70.5,
+      "span_mhz": 1.024,
+      "low_mhz": 69.988,
+      "high_mhz": 71.012
+    },
+    {
+      "name": "6m",
+      "center_mhz": 50.98,
+      "span_mhz": 2.048,
+      "low_mhz": 49.956,
+      "high_mhz": 52.004
+    },
+    {
+      "name": "lofar",
+      "center_mhz": 50.2,
+      "span_mhz": 1.024,
+      "low_mhz": 49.688,
+      "high_mhz": 50.712
+    },
+    {
+      "name": "8m",
+      "center_mhz": 41.0,
+      "span_mhz": 2.048,
+      "low_mhz": 39.976,
+      "high_mhz": 42.024
+    },
+    {
+      "name": "jove",
+      "center_mhz": 20.09,
+      "span_mhz": 0.096,
+      "low_mhz": 20.042,
+      "high_mhz": 20.138
+    },
+    {
+      "name": "VLF",
+      "center_mhz": 0.65,
+      "span_mhz": 1.475,
+      "low_mhz": -0.0875,
+      "high_mhz": 1.3875
+    }
+  ],
+  "oh_live_coverage": {
+    "1612.231": {
+      "freq_mhz": 1612.231,
+      "live_bands_covering": []
+    },
+    "1665.402": {
+      "freq_mhz": 1665.402,
+      "live_bands_covering": []
+    },
+    "1667.359": {
+      "freq_mhz": 1667.359,
+      "live_bands_covering": []
+    },
+    "1720.530": {
+      "freq_mhz": 1720.53,
+      "live_bands_covering": []
+    }
+  },
+  "camras_ws_error": "InvalidMessage: did not receive a valid HTTP response",
+  "satnogs": [
+    {
+      "observation_id": 15664680,
+      "satellite": "ALSAT 1N",
+      "norad": 41789,
+      "station": "EU1AEM",
+      "start_utc": "2026-12-18T03:04:56Z",
+      "end_utc": "2026-12-18T03:12:40Z",
+      "center_mhz": 437.65,
+      "waterfall_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/18/3/15664680/waterfall_15664680_2026-12-18T03-04-56.png",
+      "tracks": [],
+      "annotated_png": null
+    },
+    {
+      "observation_id": 15674956,
+      "satellite": "SHARJAHSAT-1",
+      "norad": 55104,
+      "station": "JF6FYI Nishikazu_KitaKyushu_QFH (UHF)",
+      "start_utc": "2026-12-18T03:04:26Z",
+      "end_utc": "2026-12-18T03:08:25Z",
+      "center_mhz": 437.325,
+      "waterfall_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/18/3/15674956/waterfall_15674956_2026-12-18T03-04-26.png",
+      "tracks": [],
+      "annotated_png": null
+    },
+    {
+      "observation_id": 15677264,
+      "satellite": "CONNECTA IOT-6",
+      "norad": 62709,
+      "station": "Jim UHF",
+      "start_utc": "2026-12-18T03:03:21Z",
+      "end_utc": "2026-12-18T03:07:53Z",
+      "center_mhz": 401.52,
+      "waterfall_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/18/3/15677264/waterfall_15677264_2026-12-18T03-03-21.png",
+      "tracks": [],
+      "annotated_png": null
+    },
+    {
+      "observation_id": 15677341,
+      "satellite": "ZACUBE",
+      "norad": 39417,
+      "station": "EC4K",
+      "start_utc": "2026-12-18T03:00:21Z",
+      "end_utc": "2026-12-18T03:06:37Z",
+      "center_mhz": 437.356,
+      "waterfall_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/18/3/15677341/waterfall_15677341_2026-12-18T03-00-21.png",
+      "tracks": [],
+      "annotated_png": null
+    },
+    {
+      "observation_id": 15678272,
+      "satellite": "AEPEX",
+      "norad": 68506,
+      "station": "PE0SAT-31",
+      "start_utc": "2026-12-18T02:58:49Z",
+      "end_utc": "2026-12-18T03:01:49Z",
+      "center_mhz": 437.325,
+      "waterfall_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/18/2/15678272/waterfall_15678272_2026-12-18T02-58-49.png",
+      "tracks": [],
+      "annotated_png": null
+    },
+    {
+      "observation_id": 15664846,
+      "satellite": "FRONTIERSAT",
+      "norad": 69015,
+      "station": "VE2DSK-VHF-UHF",
+      "start_utc": "2026-12-18T02:58:30Z",
+      "end_utc": "2026-12-18T03:01:33Z",
+      "center_mhz": 436.15,
+      "waterfall_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/18/2/15664846/waterfall_15664846_2026-12-18T02-58-30.png",
+      "tracks": [
+        {
+          "start_offset_khz": 24.24,
+          "end_offset_khz": 24.24,
+          "drift_hz_per_s": 0.0,
+          "duration_s": 182.9,
+          "points": 1539,
+          "max_excess": 166.2,
+          "identification": "near-stable carrier, unidentified in short known list"
+        }
+      ],
+      "annotated_png": "satnogs_15664846_annotated.png"
+    },
+    {
+      "observation_id": 15664833,
+      "satellite": "FRONTIERSAT",
+      "norad": 69015,
+      "station": "W2MMD GCARC Clubhouse",
+      "start_utc": "2026-12-18T02:58:25Z",
+      "end_utc": "2026-12-18T03:04:50Z",
+      "center_mhz": 436.15,
+      "waterfall_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/18/2/15664833/waterfall_15664833_2026-12-18T02-58-25.png",
+      "tracks": [
+        {
+          "start_offset_khz": -4.27,
+          "end_offset_khz": -3.84,
+          "drift_hz_per_s": 49.07,
+          "duration_s": 10.3,
+          "points": 30,
+          "max_excess": 15.0,
+          "identification": "UNIDENTIFIED drifting carrier (no match in short known list; LEO-satellite Doppler is the usual cause)"
+        },
+        {
+          "start_offset_khz": -6.02,
+          "end_offset_khz": -5.15,
+          "drift_hz_per_s": 45.74,
+          "duration_s": 19.5,
+          "points": 74,
+          "max_excess": 21.4,
+          "identification": "UNIDENTIFIED drifting carrier (no match in short known list; LEO-satellite Doppler is the usual cause)"
+        },
+        {
+          "start_offset_khz": -1.92,
+          "end_offset_khz": -1.22,
+          "drift_hz_per_s": 39.72,
+          "duration_s": 17.8,
+          "points": 60,
+          "max_excess": 23.2,
+          "identification": "UNIDENTIFIED drifting carrier (no match in short known list; LEO-satellite Doppler is the usual cause)"
+        },
+        {
+          "start_offset_khz": -10.38,
+          "end_offset_khz": -10.12,
+          "drift_hz_per_s": 17.16,
+          "duration_s": 7.8,
+          "points": 28,
+          "max_excess": 20.5,
+          "identification": "UNIDENTIFIED drifting carrier (no match in short known list; LEO-satellite Doppler is the usual cause)"
+        },
+        {
+          "start_offset_khz": 24.24,
+          "end_offset_khz": 24.24,
+          "drift_hz_per_s": 0.0,
+          "duration_s": 384.7,
+          "points": 1539,
+          "max_excess": 207.7,
+          "identification": "near-stable carrier, unidentified in short known list"
+        }
+      ],
+      "annotated_png": "satnogs_15664833_annotated.png"
+    },
+    {
+      "observation_id": 15668441,
+      "satellite": "AEPEX",
+      "norad": 68506,
+      "station": "EA5WA Pobla Llarga",
+      "start_utc": "2026-12-18T02:58:20Z",
+      "end_utc": "2026-12-18T03:07:03Z",
+      "center_mhz": 437.325,
+      "waterfall_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/18/2/15668441/waterfall_15668441_2026-12-18T02-58-20.png",
+      "tracks": [],
+      "annotated_png": null
+    },
+    {
+      "observation_id": 15677579,
+      "satellite": "AEPEX",
+      "norad": 68506,
+      "station": "KsiezeMale",
+      "start_utc": "2026-12-18T02:57:54Z",
+      "end_utc": "2026-12-18T03:01:55Z",
+      "center_mhz": 437.325,
+      "waterfall_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/18/2/15677579/waterfall_15677579_2026-12-18T02-57-54.png",
+      "tracks": [
+        {
+          "start_offset_khz": 24.24,
+          "end_offset_khz": 24.24,
+          "drift_hz_per_s": 0.0,
+          "duration_s": 240.8,
+          "points": 1539,
+          "max_excess": 178.0,
+          "identification": "near-stable carrier, unidentified in short known list"
+        }
+      ],
+      "annotated_png": "satnogs_15677579_annotated.png"
+    },
+    {
+      "observation_id": 15678263,
+      "satellite": "AEPEX",
+      "norad": 68506,
+      "station": "PE0SAT-21",
+      "start_utc": "2026-12-18T02:56:17Z",
+      "end_utc": "2026-12-18T03:02:16Z",
+      "center_mhz": 437.325,
+      "waterfall_url": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/18/2/15678263/waterfall_15678263_2026-12-18T02-56-17.png",
+      "tracks": [
+        {
+          "start_offset_khz": 24.24,
+          "end_offset_khz": 24.24,
+          "drift_hz_per_s": 0.0,
+          "duration_s": 358.8,
+          "points": 1539,
+          "max_excess": 171.4,
+          "identification": "near-stable carrier, unidentified in short known list"
+        }
+      ],
+      "annotated_png": "satnogs_15678263_annotated.png"
+    }
+  ],
+  "oh_doppler": [
+    {
+      "line": "1612.231",
+      "rest_mhz": 1612.231,
+      "earth_orbit_max": 1612.0697,
+      "W3(OH)_approx_lsr": 1612.473,
+      "OH231.8+4.2_approx_lsr": 1612.4999
+    },
+    {
+      "line": "1665.402",
+      "rest_mhz": 1665.402,
+      "earth_orbit_max": 1665.2353,
+      "W3(OH)_approx_lsr": 1665.652,
+      "OH231.8+4.2_approx_lsr": 1665.6798
+    },
+    {
+      "line": "1667.359",
+      "rest_mhz": 1667.359,
+      "earth_orbit_max": 1667.1921,
+      "W3(OH)_approx_lsr": 1667.6093,
+      "OH231.8+4.2_approx_lsr": 1667.6371
+    },
+    {
+      "line": "1720.530",
+      "rest_mhz": 1720.53,
+      "earth_orbit_max": 1720.3578,
+      "W3(OH)_approx_lsr": 1720.7883,
+      "OH231.8+4.2_approx_lsr": 1720.817
+    }
+  ],
+  "oh_live_status": "NOT LIVE TONIGHT: no CAMRAS band currently covers 1612/1665/1667/1720 MHz (live band list checked this run). Showing real archival Dwingeloo OH maser detections instead, labelled archival. No simulation used.",
+  "oh_archival_real": {
+    "source": "CAMRAS Dwingeloo OH maser test, 21 Jan 2024 (archival real data)",
+    "summary": "detected eight different maser sources in total. We detected six sources at 1612 MHz: these all belong to the class of &#x201C;circumstellar masers&#x201D; which are found around red giant stars. The other two sources are located in star forming regions, and were detected at 1665 and 1667 MHz. Share this entry Facebook Facebook Share on"
+  }
+}

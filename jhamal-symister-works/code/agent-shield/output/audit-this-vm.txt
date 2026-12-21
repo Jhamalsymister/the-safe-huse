@@ -1,0 +1,13 @@
+Agent Shield audit — htch-runtime (Linux 7.0.0-58-generic)
+Firewall: no active Linux firewall detected
+
+Remote-access ports listening on this machine:
+  none of the known remote-access ports are listening.
+
+Remote-control processes running:
+  ! teamviewer
+  ! anydesk
+  ! radmin
+
+All listening ports found: 0
+Next: `agent-shield plan` shows the exact block rules (dry-run). `agent-shield apply` installs them on THIS machine only, with your confirmation.

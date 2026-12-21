@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Wave Radio — Adjustment Panel</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0b1020; color: #e8ecf8; }
+  header { padding: 18px 20px 6px; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: .02em; }
+  .sub { color: #9fb0d8; font-size: 13px; margin-top: 4px; max-width: 760px; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid #2b3a66; color: #c9d6ff; }
+  .badge.real { border-color: #1f7a4d; color: #9fe8c0; }
+  .badge.research { border-color: #8a6d1f; color: #ffe39f; }
+  .badge.concept { border-color: #5b4a8a; color: #d3c4ff; }
+  main { display: grid; grid-template-columns: minmax(320px, 460px) 1fr; gap: 16px; padding: 14px 20px 24px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  section.card { background: #121a33; border: 1px solid #22315e; border-radius: 12px; padding: 14px 16px; }
+  section.card h2 { margin: 0 0 10px; font-size: 15px; color: #c9d6ff; }
+  .control { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; margin: 10px 0; }
+  .control label { font-size: 13px; color: #dbe4ff; }
+  .control .val { font-size: 12px; color: #9fb0d8; font-variant-numeric: tabular-nums; }
+  .control input[type="range"], .control input[type="number"], .control select { grid-column: 1 / -1; width: 100%; accent-color: #6ea8ff; }
+  .control input[type="number"], .control select { background: #0b1020; color: #e8ecf8; border: 1px solid #2b3a66; border-radius: 8px; padding: 7px 9px; }
+  .bands button { margin: 3px 4px 3px 0; background: #16224a; color: #dbe4ff; border: 1px solid #2b3a66; border-radius: 999px; padding: 5px 11px; font-size: 12px; cursor: pointer; }
+  .bands button:hover { background: #1d2f66; }
+  canvas { width: 100%; height: 260px; background: #0b1020; border: 1px solid #22315e; border-radius: 10px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .row button { background: #1d2f66; color: #fff; border: 1px solid #35509c; border-radius: 9px; padding: 8px 14px; font-size: 13px; cursor: pointer; }
+  .row button:hover { background: #27407f; }
+  pre { background: #0b1020; border: 1px solid #22315e; border-radius: 10px; padding: 10px 12px; font-size: 12px; overflow: auto; max-height: 240px; white-space: pre-wrap; }
+  .note { font-size: 12px; color: #9fb0d8; }
+  footer { padding: 0 20px 20px; font-size: 12px; color: #7d8fbc; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Quantum Wave Radio</h1>
+  <div class="sub" id="desc">Loading configuration…</div>
+  <div class="badges">
+    <span class="badge real">REAL — live CAMRAS band data</span>
+    <span class="badge research">RESEARCH — Born-rule wave-packet math (Erlang core)</span>
+    <span class="badge concept">CONCEPT — quantum tuning metaphor</span>
+    <span class="badge">Receive-only · no transmission</span>
+  </div>
+</header>
+<main>
+  <div>
+    <section class="card">
+      <h2>Preset bands</h2>
+      <div class="bands" id="bands"></div>
+      <p class="note">Protected bands are radio-astronomy allocations. This radio only receives.</p>
+    </section>
+    <div id="panel"></div>
+  </div>
+  <div>
+    <section class="card">
+      <h2>Wave-packet spectrum <span class="note">(RESEARCH model, Erlang core)</span></h2>
+      <canvas id="spectrum" width="900" height="260"></canvas>
+      <div class="row">
+        <button id="refresh">Refresh spectrum</button>
+        <button id="measure">Run measurement</button>
+        <button id="livebands">Fetch live CAMRAS bands</button>
+      </div>
+      <p class="note" id="peakline"></p>
+      <pre id="out">Adjust a control, then refresh the spectrum. Every control on this panel is generated from config/radio_config.json — edit the JSON, reload, and the panel rebuilds itself.</pre>
+    </section>
+  </div>
+</main>
+<footer>Quantum Wave Radio · Elixir/OTP server + Erlang math core + Python engineer tools · JSON-configured · Journalist Jhamal Symister</footer>
+<script>
+const $ = (s) => document.querySelector(s);
+let config = null;
+
+function getPath(obj, path) { return path.split('.').reduce((a, k) => (a == null ? a : a[k]), obj); }
+
+async function loadConfig() {
+  const res = await fetch('/api/config');
+  config = await res.json();
+  $('#title').textContent = config.panel.title;
+  $('#desc').textContent = config.radio.description;
+  renderBands();
+  renderPanel();
+  await refreshSpectrum();
+}
+
+function renderBands() {
+  const el = $('#bands');
+  el.innerHTML = '';
+  config.bands.forEach((b) => {
+    const btn = document.createElement('button');
+    btn.textContent = b.name + ' · ' + b.frequency_mhz + ' MHz' + (b.protected ? ' · protected' : '');
+    btn.title = b.note;
+    btn.onclick = async () => { await adjust('tuner.center_frequency_mhz', b.frequency_mhz); };
+    el.appendChild(btn);
+  });
+}
+
+function renderPanel() {
+  const root = $('#panel');
+  root.innerHTML = '';
+  config.panel.sections.forEach((section) => {
+    const card = document.createElement('section');
+    card.className = 'card';
+    const h = document.createElement('h2');
+    h.textContent = section.label;
+    card.appendChild(h);
+    section.controls.forEach((c) => card.appendChild(controlEl(c)));
+    root.appendChild(card);
+  });
+}
+
+function controlEl(c) {
+  const wrap = document.createElement('div');
+  wrap.className = 'control';
+  const label = document.createElement('label');
+  label.textContent = c.label + (c.unit ? ' (' + c.unit + ')' : '');
+  const val = document.createElement('span');
+  val.className = 'val';
+  const current = getPath(config, c.key);
+  val.textContent = String(current);
+  wrap.appendChild(label);
+  wrap.appendChild(val);
+
+  let input;
+  if (c.type === 'select') {
+    input = document.createElement('select');
+    c.options.forEach((o) => {
+      const opt = document.createElement('option');
+      opt.value = o; opt.textContent = o;
+      if (String(o) === String(current)) opt.selected = true;
+      input.appendChild(opt);
+    });
+    input.onchange = () => {
+      const v = isNaN(Number(input.value)) ? input.value : Number(input.value);
+      val.textContent = input.value;
+      adjust(c.key, v);
+    };
+  } else if (c.type === 'number') {
+    input = document.createElement('input');
+    input.type = 'number';
+    input.min = c.min; input.max = c.max; input.step = c.step; input.value = current;
+    input.onchange = () => { val.textContent = input.value; adjust(c.key, Number(input.value)); };
+  } else {
+    input = document.createElement('input');
+    input.type = 'range';
+    input.min = c.min; input.max = c.max; input.step = c.step; input.value = current;
+    input.oninput = () => { val.textContent = input.value; };
+    input.onchange = () => adjust(c.key, Number(input.value));
+  }
+  wrap.appendChild(input);
+  return wrap;
+}
+
+async function adjust(key, value) {
+  const res = await fetch('/api/adjust', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ key, value })
+  });
+  const data = await res.json();
+  if (data.ok) {
+    config = data.config;
+    renderPanel();
+    await refreshSpectrum();
+  } else {
+    $('#out').textContent = 'Adjustment rejected: ' + data.error;
+  }
+}
+
+async function refreshSpectrum() {
+  const res = await fetch('/api/spectrum');
+  const data = await res.json();
+  drawSpectrum(data);
+  $('#peakline').textContent =
+    'Peak ' + data.peak.probability_density + ' at ' + data.peak.frequency_mhz + ' MHz · ' +
+    'uncertainty floor ' + data.uncertainty_floor_us + ' µs at ' + data.bandwidth_khz + ' kHz bandwidth · ' +
+    data.labels.spectrum;
+}
+
+function drawSpectrum(data) {
+  const cv = $('#spectrum');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height, pad = 34;
+  ctx.clearRect(0, 0, W, H);
+  const samples = data.samples;
+  const maxP = Math.max(...samples.map((s) => s.probability_density), 1e-9);
+  ctx.strokeStyle = '#2b3a66';
+  ctx.beginPath(); ctx.moveTo(pad, H - pad); ctx.lineTo(W - 10, H - pad); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad, 10); ctx.lineTo(pad, H - pad); ctx.stroke();
+  ctx.strokeStyle = '#6ea8ff'; ctx.lineWidth = 2; ctx.beginPath();
+  samples.forEach((s, i) => {
+    const x = pad + (W - pad - 12) * i / (samples.length - 1);
+    const y = (H - pad) - (H - pad - 16) * (s.probability_density / maxP);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  ctx.fillStyle = '#9fb0d8'; ctx.font = '11px system-ui';
+  ctx.fillText(samples[0].frequency_mhz.toFixed(4) + ' MHz', pad, H - 12);
+  const last = samples[samples.length - 1];
+  ctx.fillText(last.frequency_mhz.toFixed(4) + ' MHz', W - 110, H - 12);
+  ctx.fillText('Born probability density |ψ|²', pad + 4, 20);
+}
+
+$('#refresh').onclick = refreshSpectrum;
+$('#measure').onclick = async () => {
+  const res = await fetch('/api/measure');
+  $('#out').textContent = JSON.stringify(await res.json(), null, 2);
+};
+$('#livebands').onclick = async () => {
+  $('#out').textContent = 'Fetching live CAMRAS band list…';
+  const res = await fetch('/api/bands');
+  $('#out').textContent = JSON.stringify(await res.json(), null, 2);
+};
+
+loadConfig();
+</script>
+</body>
+</html>

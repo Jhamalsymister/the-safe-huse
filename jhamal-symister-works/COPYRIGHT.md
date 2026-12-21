@@ -1,8 +1,8 @@
 # Copyright
 
-All works in this collection are created by **Jhamal Symister** (Journalist Jhamal Symister, Toronto, Canada).
+All works in this collection are created by **Jhamal Eric Micheal Symister** (Journalist Jhamal Symister, Toronto, Canada).
 
-Copyright © 2026 Jhamal Symister.
+Copyright © 2026 Jhamal Eric Micheal Symister.
 
 These works are free software / free works: you can redistribute and/or modify them under the terms of the **GNU General Public License as published by the Free Software Foundation, version 2** (see LICENSE.txt), provided you keep the copyright notice and license with every copy and derivative.
 

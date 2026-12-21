@@ -1,0 +1,4 @@
+include LICENSE README.md pyproject.toml test_mathvoxel.py
+global-exclude *.vox
+global-exclude *.pyc
+prune __pycache__
