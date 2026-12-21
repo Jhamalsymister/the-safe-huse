@@ -1,0 +1,23 @@
+# Apps by Jhamal Symister
+
+Copyright © 2026 Jhamal Symister. GNU General Public License v2.0 (see ../LICENSE.txt).
+
+All apps are free webapps by Jhamal Symister (Journalist Jhamal Symister, Toronto). Published apps live in the Foundry gallery (26 published) and the home-screen install hub (13 apps):
+
+- Foundry: https://muse.ai/s/foundry-by-jhamal-symister-aj6xcxrj7vxa3m/Vr1HpumcwPtTAf_5Qb-cGjV_5uiCQ23kCLyGhOVsxAQ
+- Install hub: https://muse.ai/s/install-jhamal-s-apps-xpxa6xexrpxhncxrxd/HGoxIQhqBnZhCbaF-fMyFCCz282nJ9QZUG5DuHXFpE8
+
+## Apps with public links
+
+- Muse Robot Factory — https://muse.ai/s/muse-robot-factory-exf6xjf3nxvrxo0/tPkTjjtKbTxF3dJjPqH1qx-LsaqPj04DHGXFfLzhSLM
+- God Creation World (game) — https://muse.ai/s/god-creation-world-txe6xjf4jrxxxc3/sTZAZawTpd5OZ0a4CR5dgE50I-aEInQxF2iCirvtIVc
+- Quantum Wave Radio — https://muse.ai/s/quantum-wave-radio-hxd6xixaxuxn4hrh/qn0BtQ86W2aO4L0mATrSKgr3jn70rgfAaCGnFIRiZCo
+- SDR Frequency Receiver — https://muse.ai/s/sdr-frequency-receiver-xrl6xeexwxesxsxzl/1gszAXxzctUipkxBmR6rUQs_BBYfHMaP-7j-HA4yETY
+- Plant Sitter Home Screen — https://muse.ai/s/plant-sitter-home-screen-2-xdh6xhx09ydjqd/hkuFMkqB8dCWZhnuSd5JnJNsBMVGdVybVTrYJLaQHTY
+- StarSpot Home Screen — https://muse.ai/s/starspot-home-screen-xpxi6xfmnxvxgrwxr/qksnfQ0zm8LDp37I4281AQjMAJ3nVVLQWe8uF0Mntr8
+
+## Full app catalogue (33 spaces)
+
+432 Derived · AI Blueprint Maker · Antigravity and Quantum Science · Bastion · Binary Laboratory · Binary Scripture Hologram · Digital Satellite · Earth Force Field Blueprint · Fan App for @jhamalericsymister · Foundry by Jhamal Symister · Fraud Protector · StarSpot — Star Spotting for Every City · God Creation World · Install Jhamal's Apps · .io Domain Finder · Jay's Muse Dash · News by Jhamal Symister · Muse Robot Factory · New App · Plant Sitter · Plant Sitter Home Screen · Quantum Antenna Lab · Quantum Force Field Blueprint · Quantum Wave Radio · SDR Frequency Receiver · StarSpot Home Screen · The Welding Division · TruckSpot TO · Vox Font Studio · Voxel Science Quest · Voxel Screensaver Studio · Voxel World by Jhamal Symister · WeldWorks Jobs
+
+Published apps are reachable through the Foundry gallery above; apps without a public link yet are private works in progress, still © Jhamal Symister under the GPL terms of this collection.
