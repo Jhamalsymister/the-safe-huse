@@ -22,7 +22,15 @@ Recent works:
 
 ## Code
 
-- MathVoxel (Python voxel math library, GPL-2.0) and the news tracker live in this repository's other folders.
+Source code for six works is published in `code/`:
+- `code/mathvoxel/` — MathVoxel, Python voxel math library (also prepared for PyPI; GitHub code only so far)
+- `code/agent-shield/` — Agent Shield, defensive laptop security tool
+- `code/quantum-wave-radio/` — Quantum Wave Radio engine (Elixir/OTP + Python)
+- `code/natural-telescope/` — hydrogen-line natural telescope program (real Bonn HI spectra)
+- `code/kiwisdr-ant-switch/` — KiwiSDR antenna-switch controller
+- `code/live-oh-drift/` — live hydroxyl-line and drifting-carrier detector
+
+The Jhamal Symister news tracker code lives in this repository's other folders.
 
 ## License
 

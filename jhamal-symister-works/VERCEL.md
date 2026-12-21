@@ -1,6 +1,6 @@
 # Vercel works by Jhamal Symister
 
-Copyright © 2026 Jhamal Symister. GNU General Public License v2.0 (see ../LICENSE.txt).
+Copyright © 2026 Jhamal Symister. GNU General Public License v2.0 (see LICENSE.txt).
 
 Vercel scope: `jhamalsymister`.
 

@@ -1,6 +1,6 @@
 # Apps by Jhamal Symister
 
-Copyright © 2026 Jhamal Symister. GNU General Public License v2.0 (see ../LICENSE.txt).
+Copyright © 2026 Jhamal Symister. GNU General Public License v2.0 (see LICENSE.txt).
 
 All apps are free webapps by Jhamal Symister (Journalist Jhamal Symister, Toronto). Published apps live in the Foundry gallery (26 published) and the home-screen install hub (13 apps):
 
