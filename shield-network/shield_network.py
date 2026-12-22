@@ -203,9 +203,12 @@ def main():
         json.dump(ledger, f, indent=2)
     print("\nProvenance ledger written: provenance_ledger.json "
           "(hash-chained, legally retraceable)")
-    assert validate_vox(good)[0]
-    assert not validate_vox(tests["bad magic"])[0]
-    assert not validate_vox(tests["truncated"])[0]
+    if not validate_vox(good)[0]:
+        raise AssertionError
+    if validate_vox(tests["bad magic"])[0]:
+        raise AssertionError
+    if validate_vox(tests["truncated"])[0]:
+        raise AssertionError
     print("All checks passed.")
 
 if __name__ == "__main__":
