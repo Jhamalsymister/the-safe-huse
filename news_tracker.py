@@ -36,6 +36,7 @@ import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as DefusedET
 from datetime import datetime
 from pathlib import Path
 
@@ -91,7 +92,7 @@ def feed_url(kind: str, value: str) -> str:
 def fetch_feed(category: str, kind: str, value: str, limit: int) -> list[dict]:
     req = urllib.request.Request(feed_url(kind, value), headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=30) as resp:
-        root = ET.fromstring(resp.read())
+        root = DefusedET.fromstring(resp.read())
     stories = []
     for item in root.findall(".//item")[:limit]:
         title = clean_text(item.findtext("title", ""))
