@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
 """
 Instant News Reporter — by Journalist Jhamal Symister
 Platform: Kubuntu / Ubuntu 24.04, Python 3.12+, standard library ONLY.

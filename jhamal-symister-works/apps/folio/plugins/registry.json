@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "plugins": [
+    {
+      "id": "github-repo-pulse",
+      "name": "GitHub Repository Telemetry",
+      "provider": "GitHub REST API",
+      "category": "GitHub Plugin",
+      "version": "1.2.0",
+      "entry": "./plugins/github-repo-pulse.js",
+      "description": "Connects to api.github.com/repos/{owner}/{repo} to hydrate KPIs, language composition, release milestones, contributor matrix, and activity heatmaps.",
+      "defaultRepo": "vercel/next.js",
+      "enabledByDefault": true
+    },
+    {
+      "id": "github-gist-loader",
+      "name": "GitHub Raw & Gist Dataset Loader",
+      "provider": "GitHub Raw / Gist",
+      "category": "GitHub Plugin",
+      "version": "1.1.0",
+      "entry": "./plugins/github-gist-loader.js",
+      "description": "Pulls version-controlled corporate JSON or CSV datasets directly from raw.githubusercontent.com or api.github.com/gists/{id}.",
+      "enabledByDefault": true
+    },
+    {
+      "id": "corporate-csv-mapper",
+      "name": "Corporate CSV & Spreadsheet Mapper",
+      "provider": "Local / Intranet",
+      "category": "Corporate ETL",
+      "version": "1.0.0",
+      "entry": "./plugins/corporate-csv-mapper.js",
+      "description": "Parses corporate market and KPI CSV exports client-side and updates the regional breakdown, scatter OLS regression, and searchable index table.",
+      "enabledByDefault": true
+    },
+    {
+      "id": "python-pipeline-bridge",
+      "name": "Python Folder ETL Bridge",
+      "provider": "python/folio_exporter.py",
+      "category": "Python Integration",
+      "version": "1.0.0",
+      "entry": "./plugins/python-pipeline-bridge.js",
+      "description": "Validates and hydrates Folio JSON payloads exported by python/folio_exporter.py, sample_corporate_etl.py, or github_plugin_sync.py.",
+      "enabledByDefault": true
+    }
+  ]
+}

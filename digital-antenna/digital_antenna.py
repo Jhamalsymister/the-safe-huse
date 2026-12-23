@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
 """Digital Antenna — antenna design and signal math in code.
 
 A legal, software-only antenna laboratory:

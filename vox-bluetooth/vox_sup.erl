@@ -1,3 +1,5 @@
+%% Copyright (C) 2026 Jhamal Symister
+%% Licensed under the GNU General Public License v2.0.
 -module(vox_sup).
 -behaviour(supervisor).
 -export([start_link/0, init/1]).

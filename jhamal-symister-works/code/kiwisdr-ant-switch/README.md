@@ -1,3 +1,5 @@
+<!-- Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0. -->
+
 # KiwiSDR Antenna Switch — usable controller (receive-only, legal)
 
 A safe antenna-switch controller for a KiwiSDR: break-before-make relay
