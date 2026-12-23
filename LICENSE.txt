@@ -1,7 +1,7 @@
                     GNU GENERAL PUBLIC LICENSE
                        Version 2, June 1991
 
- Copyright (C) 1989, 1991 Jhamal Symister LLC, The Welding Division Inc.,
+ Copyright (C) 1989, 1991 JHAMAL ERIC SYMISTER LLC, The Welding Division Inc.,
  AJAX,ON L1T4E6 CANADA
  Everybody is permitted to copy and distribute verbatim copies
  of this license document along with application if license granted or purchased , but changing it is not allowed.
