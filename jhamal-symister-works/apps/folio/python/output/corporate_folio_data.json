@@ -1,0 +1,427 @@
+{
+  "schemaVersion": "1.0",
+  "source": "Python ETL (corporate_metrics.csv)",
+  "corporateMeta": {
+    "company": "Acme Corp",
+    "title": "FY26 Review",
+    "year": "Q4",
+    "classification": "Corporate Internal \u00b7 Quarterly Executive Review",
+    "theme": "lavender-press",
+    "olsSummary": {
+      "slope": -1.149,
+      "intercept": 225.36,
+      "r2": 0.999
+    },
+    "kpis": [
+      {
+        "value": 274,
+        "decimals": 0,
+        "prefix": "",
+        "suffix": "",
+        "caption": "operating records aggregated via Python ETL"
+      },
+      {
+        "value": 13,
+        "decimals": 0,
+        "prefix": "",
+        "suffix": "",
+        "caption": "corporate markets tracked across 4 regions"
+      },
+      {
+        "value": 77,
+        "decimals": 0,
+        "prefix": "",
+        "suffix": "%",
+        "caption": "weighted policy & governance compliance index"
+      },
+      {
+        "value": 18.1,
+        "decimals": 1,
+        "prefix": "",
+        "suffix": "%",
+        "caption": "weighted corporate platform adoption rate",
+        "delta": "\u2191 4.2 pp YoY"
+      }
+    ]
+  },
+  "dataPatch": {
+    "heroMatrix": {
+      "total": 274,
+      "region": [
+        {
+          "name": "Europe",
+          "count": 117
+        },
+        {
+          "name": "Americas",
+          "count": 70
+        },
+        {
+          "name": "Asia-Pacific",
+          "count": 62
+        },
+        {
+          "name": "Middle East & Africa",
+          "count": 25
+        }
+      ]
+    },
+    "sampleRegion": [
+      {
+        "region": "Europe",
+        "n": 117,
+        "share": 42.7,
+        "medianBook": 45.2
+      },
+      {
+        "region": "Americas",
+        "n": 70,
+        "share": 25.5,
+        "medianBook": 24.5
+      },
+      {
+        "region": "Asia-Pacific",
+        "n": 62,
+        "share": 22.6,
+        "medianBook": 31.9
+      },
+      {
+        "region": "Middle East & Africa",
+        "n": 25,
+        "share": 9.1,
+        "medianBook": 21.5
+      }
+    ],
+    "regulationLine": [
+      {
+        "year": 2021,
+        "value": 5
+      },
+      {
+        "year": 2022,
+        "value": 7
+      },
+      {
+        "year": 2023,
+        "value": 9
+      },
+      {
+        "year": 2024,
+        "value": 12
+      },
+      {
+        "year": 2025,
+        "value": 14
+      },
+      {
+        "year": 2026,
+        "value": 18
+      }
+    ],
+    "markets": [
+      {
+        "market": "United Kingdom",
+        "region": "Europe",
+        "n": 34,
+        "policy": 88,
+        "share": 24.2,
+        "bps": 16,
+        "delta": 5.4,
+        "trend": [
+          7.1,
+          9.8,
+          13.2,
+          16.1,
+          18.8,
+          24.2
+        ]
+      },
+      {
+        "market": "Germany",
+        "region": "Europe",
+        "n": 29,
+        "policy": 84,
+        "share": 21.5,
+        "bps": 14,
+        "delta": 4.8,
+        "trend": [
+          5.8,
+          8.1,
+          11.0,
+          14.2,
+          16.7,
+          21.5
+        ]
+      },
+      {
+        "market": "France",
+        "region": "Europe",
+        "n": 25,
+        "policy": 87,
+        "share": 23.8,
+        "bps": 17,
+        "delta": 5.1,
+        "trend": [
+          7.0,
+          9.9,
+          13.1,
+          16.0,
+          18.7,
+          23.8
+        ]
+      },
+      {
+        "market": "Netherlands",
+        "region": "Europe",
+        "n": 16,
+        "policy": 91,
+        "share": 26.4,
+        "bps": 19,
+        "delta": 5.6,
+        "trend": [
+          8.4,
+          11.5,
+          14.9,
+          18.1,
+          20.8,
+          26.4
+        ]
+      },
+      {
+        "market": "Switzerland",
+        "region": "Europe",
+        "n": 13,
+        "policy": 79,
+        "share": 18.9,
+        "bps": 12,
+        "delta": 4.0,
+        "trend": [
+          4.9,
+          6.9,
+          9.4,
+          12.1,
+          14.9,
+          18.9
+        ]
+      },
+      {
+        "market": "Singapore",
+        "region": "Asia-Pacific",
+        "n": 21,
+        "policy": 82,
+        "share": 20.4,
+        "bps": 15,
+        "delta": 5.9,
+        "trend": [
+          4.5,
+          6.8,
+          9.5,
+          11.6,
+          14.5,
+          20.4
+        ]
+      },
+      {
+        "market": "Japan",
+        "region": "Asia-Pacific",
+        "n": 23,
+        "policy": 74,
+        "share": 14.1,
+        "bps": 9,
+        "delta": 3.5,
+        "trend": [
+          3.4,
+          5.0,
+          6.9,
+          8.7,
+          10.6,
+          14.1
+        ]
+      },
+      {
+        "market": "Australia",
+        "region": "Asia-Pacific",
+        "n": 18,
+        "policy": 77,
+        "share": 16.8,
+        "bps": 11,
+        "delta": 4.1,
+        "trend": [
+          4.0,
+          5.9,
+          8.2,
+          10.4,
+          12.7,
+          16.8
+        ]
+      },
+      {
+        "market": "United States",
+        "region": "Americas",
+        "n": 38,
+        "policy": 66,
+        "share": 12.9,
+        "bps": 8,
+        "delta": 2.4,
+        "trend": [
+          4.1,
+          5.7,
+          7.6,
+          9.1,
+          10.5,
+          12.9
+        ]
+      },
+      {
+        "market": "Canada",
+        "region": "Americas",
+        "n": 15,
+        "policy": 76,
+        "share": 15.3,
+        "bps": 10,
+        "delta": 3.6,
+        "trend": [
+          4.2,
+          5.9,
+          7.9,
+          9.8,
+          11.7,
+          15.3
+        ]
+      },
+      {
+        "market": "Brazil",
+        "region": "Americas",
+        "n": 17,
+        "policy": 56,
+        "share": 10.8,
+        "bps": 7,
+        "delta": 3.1,
+        "trend": [
+          2.3,
+          3.6,
+          5.1,
+          6.3,
+          7.7,
+          10.8
+        ]
+      },
+      {
+        "market": "United Arab Emirates",
+        "region": "Middle East & Africa",
+        "n": 14,
+        "policy": 61,
+        "share": 10.2,
+        "bps": 7,
+        "delta": 3.5,
+        "trend": [
+          1.5,
+          2.4,
+          3.6,
+          4.9,
+          6.7,
+          10.2
+        ]
+      },
+      {
+        "market": "South Africa",
+        "region": "Middle East & Africa",
+        "n": 11,
+        "policy": 68,
+        "share": 12.4,
+        "bps": 9,
+        "delta": 3.0,
+        "trend": [
+          3.3,
+          4.8,
+          6.4,
+          7.8,
+          9.4,
+          12.4
+        ]
+      }
+    ],
+    "pricing": {
+      "deals": [
+        {
+          "id": 1,
+          "sector": "Retail",
+          "score": 88,
+          "bps": 124
+        },
+        {
+          "id": 2,
+          "sector": "Logistics",
+          "score": 84,
+          "bps": 129
+        },
+        {
+          "id": 3,
+          "sector": "Energy",
+          "score": 87,
+          "bps": 125
+        },
+        {
+          "id": 4,
+          "sector": "SaaS",
+          "score": 91,
+          "bps": 121
+        },
+        {
+          "id": 5,
+          "sector": "Media",
+          "score": 79,
+          "bps": 135
+        },
+        {
+          "id": 6,
+          "sector": "Retail",
+          "score": 82,
+          "bps": 131
+        },
+        {
+          "id": 7,
+          "sector": "Logistics",
+          "score": 74,
+          "bps": 140
+        },
+        {
+          "id": 8,
+          "sector": "Energy",
+          "score": 77,
+          "bps": 137
+        },
+        {
+          "id": 9,
+          "sector": "SaaS",
+          "score": 66,
+          "bps": 150
+        },
+        {
+          "id": 10,
+          "sector": "Media",
+          "score": 76,
+          "bps": 138
+        },
+        {
+          "id": 11,
+          "sector": "Retail",
+          "score": 56,
+          "bps": 161
+        },
+        {
+          "id": 12,
+          "sector": "Logistics",
+          "score": 61,
+          "bps": 155
+        },
+        {
+          "id": 13,
+          "sector": "Energy",
+          "score": 68,
+          "bps": 147
+        }
+      ]
+    }
+  }
+}

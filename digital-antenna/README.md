@@ -1,3 +1,5 @@
+<!-- Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0. -->
+
 # Digital Antenna
 
 Antenna design and signal math in code — by Jhamal Symister.
