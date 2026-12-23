@@ -3,8 +3,8 @@
 
  Copyright (C) 1989, 1991 Jhamal Symister LLC, The Welding Division Inc.,
  AJAX,ON L1T4E6 CANADA
- Nobody is permitted to copy and distribute verbatim copies
- of this license document, but changing it is not allowed.
+ Everybody is permitted to copy and distribute verbatim copies
+ of this license document along with application if license granted or purchased , but changing it is not allowed.
 
                             Preamble
 
