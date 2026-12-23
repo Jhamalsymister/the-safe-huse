@@ -1,3 +1,5 @@
+%% Copyright (C) 2026 Jhamal Symister
+%% Licensed under the GNU General Public License v2.0.
 %% Shield Network — Erlang node coordinator.
 %% Three shield nodes (hologram satellite, fraud shield, quantum
 %% shield) as supervised gen_servers. Each node only accepts payloads

@@ -2,6 +2,8 @@
 
 A Python-based top-down video game set inside Michael's house from GTA V. Move around the house, interact with characters and items, and collect money!
 
+GTA V names and settings belong to their respective copyright holders.
+
 ## Features
 
 - **6 Interactive Rooms**: Living Room, Kitchen, Bedroom, Bathroom, Hallway, and Garage

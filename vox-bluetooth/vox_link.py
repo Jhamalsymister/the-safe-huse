@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
 """VOX Link — Bluetooth engineering math for .vox blueprint transfers.
 
 Python does the math/physics/engineering:

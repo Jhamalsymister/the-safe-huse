@@ -1,0 +1,443 @@
+<!doctype html>
+<!-- Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0. -->
+<html>
+<head>
+<meta charset="utf-8" />
+<title>World Builder — 3D code cities &amp; blueprints</title>
+<style>
+  :root { --status-bar-color: #0b1220; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b1220; color: #e2e8f0; font-family: var(--font-sans, system-ui, sans-serif); font-size: 13px; overflow: hidden; }
+  #bar { position: absolute; top: 0; left: 0; right: 0; display: flex; gap: 6px; padding: 8px; background: rgba(11,18,32,.85); backdrop-filter: blur(6px); z-index: 2; flex-wrap: wrap; align-items: center; }
+  input, textarea, button, select { background: #16213a; color: #e2e8f0; border: 1px solid #2c3b5c; border-radius: 6px; padding: 5px 8px; font: inherit; }
+  button { cursor: pointer; } button:hover { background: #22345a; }
+  #path { flex: 1; min-width: 160px; }
+  #bp { position: absolute; left: 8px; bottom: 8px; width: 300px; height: 150px; z-index: 2; font-family: var(--font-mono, monospace); font-size: 12px; display: none; flex-direction: column; gap: 4px; }
+  #bp textarea { flex: 1; resize: none; }
+  #info { position: absolute; right: 8px; bottom: 8px; background: rgba(11,18,32,.9); border: 1px solid #2c3b5c; border-radius: 8px; padding: 8px 10px; white-space: pre; z-index: 2; max-width: 50%; display: none; }
+  #title { position: absolute; left: 12px; top: 52px; font-size: 15px; font-weight: 600; z-index: 1; pointer-events: none; text-shadow: 0 1px 3px #000; }
+  #hint { position: absolute; right: 10px; top: 52px; opacity: .55; z-index: 1; pointer-events: none; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  label { display: flex; align-items: center; gap: 4px; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <select id="mode"><option value="codebase">Codebase city</option><option value="blueprint">Blueprint</option></select>
+  <button id="pick">Pick folder…</button><input type="file" id="files" webkitdirectory multiple hidden /><span id="path" style="flex:1;opacity:.7"></span>
+  <button id="go">Generate</button>
+  <label><input type="checkbox" id="links" checked />imports</label>
+  <button id="reset">Reset view</button>
+</div>
+<div id="title"></div><div id="hint">drag: orbit · right-drag: pan · wheel: zoom</div>
+<div id="bp"><textarea id="spec" spellcheck="false">title: Demo app
+Browser [client] -> API Gateway [edge] -> Auth Service [services]
+API Gateway -> Orders Service [services] -> Postgres [data]
+Orders Service -> Message Queue [data] -> Worker [services]
+Worker -> Postgres</textarea></div>
+<div id="info"></div>
+<canvas id="c"></canvas>
+<script>
+const $ = (id) => document.getElementById(id);
+const cv = $("c"), ctx = cv.getContext("2d");
+let world = null, W = 0, H = 0, dpr = window.devicePixelRatio || 1;
+const cam = { yaw: -0.7, pitch: 0.7, dist: 40, tx: 0, ty: 0, tz: 0 };
+let hover = null, selected = null, drawn = [], boxIndex = new Map();
+
+function resize() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+addEventListener("resize", () => { resize(); draw(); }); resize();
+
+function fit() {
+  if (!world) return;
+  let minx = 1e9, maxx = -1e9, minz = 1e9, maxz = -1e9;
+  for (const p of world.plates) { minx = Math.min(minx, p.x); maxx = Math.max(maxx, p.x + p.w); minz = Math.min(minz, p.z); maxz = Math.max(maxz, p.z + p.d); }
+  cam.tx = (minx + maxx) / 2; cam.tz = (minz + maxz) / 2; cam.ty = 0;
+  cam.dist = Math.max(maxx - minx, maxz - minz) * 1.3 + 10;
+}
+
+function setWorld(w) {
+  world = w; boxIndex = new Map(w.boxes.map((b) => [b.id, b]));
+  selected = null; $("info").style.display = "none";
+  $("title").textContent = `${w.title} — ${w.kind}` + (w.stats ? " · " + Object.entries(w.stats).map(([k, v]) => v + " " + k).join(", ") : "");
+  fit(); draw();
+}
+
+function project(x, y, z) {
+  let dx = x - cam.tx, dy = y - cam.ty, dz = z - cam.tz;
+  const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+  let rx = dx * cy - dz * sy, rz = dx * sy + dz * cy;
+  const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  let ry = dy * cp + rz * sp, rz2 = rz * cp - dy * sp;
+  const depth = cam.dist + rz2;
+  if (depth < 0.5) return null;
+  const f = Math.min(W, H) * 1.1 / depth * 1.0;
+  return { x: W / 2 + rx * f, y: H / 2 - ry * f, d: depth };
+}
+
+function shade(hex, k) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.min(255, Math.round(((n >> 16) & 255) * k)), g = Math.min(255, Math.round(((n >> 8) & 255) * k)), b = Math.min(255, Math.round((n & 255) * k));
+  return `rgb(${r},${g},${b})`;
+}
+
+function quad(pts, fill, stroke) {
+  if (pts.some((p) => !p)) return false;
+  ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+  return true;
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0b1220"); g.addColorStop(1, "#111c33");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  drawn = [];
+  if (!world) return;
+  const cyaw = Math.cos(cam.yaw), syaw = Math.sin(cam.yaw);
+  const camDepth = (x, z) => (x - cam.tx) * syaw + (z - cam.tz) * cyaw;
+
+  // Plates back to front.
+  const plates = [...world.plates].sort((a, b) => (a.y - b.y) || camDepth(b.x + b.w / 2, b.z + b.d / 2) - camDepth(a.x + a.w / 2, a.z + a.d / 2));
+  for (const p of plates) {
+    quad([project(p.x, p.y, p.z), project(p.x + p.w, p.y, p.z), project(p.x + p.w, p.y, p.z + p.d), project(p.x, p.y, p.z + p.d)], p.color, p.accent || "#3a4d73");
+  }
+  // Boxes: sort by distance from camera, far first.
+  const boxes = [...world.boxes].sort((a, b) => camDepth(b.x + b.w / 2, b.z + b.d / 2) - camDepth(a.x + a.w / 2, a.z + a.d / 2));
+  const faceLinks = [];
+  for (const b of boxes) {
+    const x0 = b.x, x1 = b.x + b.w, z0 = b.z, z1 = b.z + b.d, y0 = b.y, y1 = b.y + b.h;
+    const P = (x, y, z) => project(x, y, z);
+    const v = { a: P(x0, y0, z0), b: P(x1, y0, z0), c: P(x1, y0, z1), d: P(x0, y0, z1), e: P(x0, y1, z0), f: P(x1, y1, z0), g: P(x1, y1, z1), h: P(x0, y1, z1) };
+    const hot = b === selected || b === hover;
+    const base = hot ? "#ffffff" : b.color;
+    const faces = [
+      { pts: [v.a, v.b, v.f, v.e], k: 0.62, n: [0, 0, -1] }, { pts: [v.b, v.c, v.g, v.f], k: 0.78, n: [1, 0, 0] },
+      { pts: [v.c, v.d, v.h, v.g], k: 0.62, n: [0, 0, 1] }, { pts: [v.d, v.a, v.e, v.h], k: 0.78, n: [-1, 0, 0] },
+    ];
+    for (const f of faces) {
+      // Farther points have larger (syaw, cyaw) projection, so a face is visible when its normal opposes it.
+      if (f.n[0] * syaw + f.n[2] * cyaw < 0) quad(f.pts, shade(base, f.k), "rgba(0,0,0,.35)");
+    }
+    quad([v.e, v.f, v.g, v.h], shade(base, 1.08), "rgba(0,0,0,.4)");
+    if (v.e && v.g) drawn.push({ b, poly: [v.e, v.f, v.g, v.h], sideBox: [v.a, v.b, v.c, v.d, v.e, v.f, v.g, v.h] });
+  }
+  // Links
+  if ($("links").checked) {
+    const active = selected || hover;
+    for (const l of world.links) {
+      const A = boxIndex.get(l.from), B = boxIndex.get(l.to); if (!A || !B) continue;
+      const rel = active && (A === active || B === active);
+      if (active && !rel && world.links.length > 150) continue;
+      const p1 = project(A.x + A.w / 2, A.y + A.h, A.z + A.d / 2), p2 = project(B.x + B.w / 2, B.y + B.h, B.z + B.d / 2);
+      if (!p1 || !p2) continue;
+      const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2 - Math.hypot(p1.x - p2.x, p1.y - p2.y) * 0.25;
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.quadraticCurveTo(mx, my, p2.x, p2.y);
+      ctx.strokeStyle = rel ? (A === active ? "#fbbf24" : "#34d399") : "rgba(148,163,184,.28)"; ctx.lineWidth = rel ? 2 : 1; ctx.stroke();
+      if (rel || world.links.length <= 150) { ctx.beginPath(); ctx.arc(p2.x, p2.y, rel ? 3 : 2, 0, 7); ctx.fillStyle = ctx.strokeStyle; ctx.fill(); }
+    }
+  }
+  // Labels
+  ctx.font = "12px system-ui"; ctx.textAlign = "center";
+  for (const p of world.plates) {
+    if (p.depth > 2 && world.kind === "codebase" && p.w * (Math.min(W, H) / cam.dist) < 70) continue;
+    const q = project(p.x + p.w / 2, p.y, p.z + 0.2); if (!q) continue;
+    ctx.fillStyle = p.accent || "rgba(226,232,240,.75)"; ctx.fillText(p.label, q.x, q.y);
+  }
+  const showAll = world.kind === "blueprint" || world.boxes.length < 60;
+  for (const b of world.boxes) {
+    if (!showAll && b !== hover && b !== selected) continue;
+    const q = project(b.x + b.w / 2, b.y + b.h + 0.3, b.z + b.d / 2); if (!q) continue;
+    ctx.fillStyle = "#f8fafc"; ctx.fillText(b.label, q.x, q.y);
+  }
+}
+
+function inPoly(poly, x, y) {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    if (((poly[i].y > y) !== (poly[j].y > y)) && x < (poly[j].x - poly[i].x) * (y - poly[i].y) / (poly[j].y - poly[i].y) + poly[i].x) c = !c;
+  }
+  return c;
+}
+function pick(x, y) {
+  for (let i = drawn.length - 1; i >= 0; i--) {
+    const d = drawn[i], s = d.sideBox;
+    const hull = [s[0], s[1], s[5], s[6], s[7], s[3]];
+    if (inPoly(d.poly, x, y) || inPoly(hull, x, y)) return d.b;
+  }
+  return null;
+}
+
+let drag = null;
+cv.addEventListener("mousedown", (e) => { drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey, moved: 0 }; });
+addEventListener("mouseup", (e) => {
+  if (drag && drag.moved < 4) { selected = pick(e.clientX, e.clientY); showInfo(selected); draw(); }
+  drag = null;
+});
+cv.addEventListener("contextmenu", (e) => e.preventDefault());
+addEventListener("mousemove", (e) => {
+  if (drag) {
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy);
+    if (drag.pan) {
+      const k = cam.dist / Math.min(W, H) * 0.9, cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+      cam.tx += (-dx * cy + dy * sy) * k; cam.tz += (dx * sy + dy * cy) * k;
+    } else { cam.yaw += dx * 0.008; cam.pitch = Math.max(0.1, Math.min(1.5, cam.pitch + dy * 0.008)); }
+    draw();
+  } else {
+    const h = pick(e.clientX, e.clientY);
+    if (h !== hover) { hover = h; cv.style.cursor = h ? "pointer" : "default"; if (h && !selected) showInfo(h); draw(); }
+  }
+});
+cv.addEventListener("wheel", (e) => { e.preventDefault(); cam.dist = Math.max(4, cam.dist * (e.deltaY > 0 ? 1.1 : 0.9)); draw(); }, { passive: false });
+function showInfo(b) { const el = $("info"); if (!b) { el.style.display = "none"; return; } el.textContent = b.info || b.label; el.style.display = "block"; }
+
+$("reset").onclick = () => { cam.yaw = -0.7; cam.pitch = 0.7; fit(); draw(); };
+$("links").onchange = draw;
+$("mode").onchange = () => { const bp = $("mode").value === "blueprint"; $("bp").style.display = bp ? "flex" : "none"; $("path").style.display = bp ? "none" : ""; };
+
+
+
+const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "build", "out", "bin", "obj", ".next", "target", "__pycache__", ".venv", "venv", ".idea", ".vs", "coverage"]);
+const CODE_EXT = new Set([".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".py", ".go", ".rs", ".java", ".cs", ".cpp", ".c", ".h", ".hpp", ".rb", ".php", ".swift", ".kt", ".html", ".css", ".scss", ".json", ".md", ".yml", ".yaml", ".sh", ".ps1", ".sql", ".vue", ".svelte"]);
+const EXT_COLORS = {
+    ".js": "#f1c40f", ".mjs": "#f1c40f", ".cjs": "#f1c40f", ".jsx": "#f39c12", ".ts": "#3b82f6", ".tsx": "#06b6d4",
+    ".py": "#22c55e", ".go": "#14b8a6", ".rs": "#f97316", ".java": "#ef4444", ".cs": "#a855f7", ".cpp": "#6366f1",
+    ".c": "#6366f1", ".h": "#818cf8", ".rb": "#e11d48", ".php": "#8b5cf6", ".html": "#fb7185", ".css": "#ec4899",
+    ".scss": "#ec4899", ".json": "#94a3b8", ".md": "#cbd5e1", ".yml": "#a3a3a3", ".yaml": "#a3a3a3", ".sh": "#84cc16",
+    ".ps1": "#0ea5e9", ".sql": "#eab308", ".vue": "#10b981", ".svelte": "#f97316",
+};
+const LAYER_COLORS = ["#38bdf8", "#a78bfa", "#34d399", "#fbbf24", "#fb7185", "#f472b6", "#2dd4bf", "#c084fc"];
+
+const IMPORT_RES = [
+    /import\s+(?:[^'"]*?from\s+)?['"]([^'"]+)['"]/g,
+    /require\(\s*['"]([^'"]+)['"]\s*\)/g,
+    /export\s+[^'"]*?from\s+['"]([^'"]+)['"]/g,
+    /^\s*from\s+([.\w]+)\s+import/gm,
+    /^\s*import\s+([.\w]+)/gm,
+    /#include\s+"([^"]+)"/g,
+];
+
+function walk(root, dir) { return dir; }
+function weight(n) {
+    if (n.w !== undefined) return n.w;
+    n.w = n.files.reduce((s, f) => s + Math.sqrt(f.lines + 20), 0) + n.dirs.reduce((s, d) => s + weight(d), 0);
+    return n.w;
+}
+
+// Slice-and-dice treemap; every directory becomes a plate, every file a building.
+function layout(node, rect, depth, out, path) {
+    const pad = 0.5;
+    out.plates.push({ x: rect.x, z: rect.z, w: rect.w, d: rect.d, y: depth * 0.12, color: depth === 0 ? "#1e293b" : depth % 2 ? "#273449" : "#2f3e57", label: node.name, depth });
+    const inner = { x: rect.x + pad, z: rect.z + pad, w: Math.max(0.5, rect.w - pad * 2), d: Math.max(0.5, rect.d - pad * 2) };
+    const items = [
+        ...node.dirs.map((d) => ({ dir: d, weight: weight(d) })),
+        ...node.files.map((f) => ({ file: f, weight: Math.sqrt(f.lines + 20) })),
+    ].sort((a, b) => b.weight - a.weight);
+    const total = items.reduce((s, i) => s + i.weight, 0) || 1;
+    let cursor = 0;
+    const alongX = inner.w >= inner.d;
+    for (const it of items) {
+        const frac = it.weight / total;
+        const r = alongX
+            ? { x: inner.x + cursor * inner.w, z: inner.z, w: inner.w * frac, d: inner.d }
+            : { x: inner.x, z: inner.z + cursor * inner.d, w: inner.w, d: inner.d * frac };
+        cursor += frac;
+        if (it.dir) {
+            layout(it.dir, r, depth + 1, out, path ? `${path}/${it.dir.name}` : it.dir.name);
+        } else {
+            const f = it.file;
+            const m = 0.12;
+            const w = Math.max(0.3, r.w - m * 2), d = Math.max(0.3, r.d - m * 2);
+            const side = Math.min(w, d, 6);
+            out.boxes.push({
+                id: f.rel, x: r.x + (r.w - side) / 2, z: r.z + (r.d - side) / 2, w: side, d: side,
+                y: (depth + 1) * 0.12, h: Math.max(0.3, Math.log2(f.lines + 1) * 0.9),
+                color: EXT_COLORS[extname(f.name).toLowerCase()] || "#64748b",
+                label: f.name, info: `${f.rel}\n${f.lines} lines · ${(f.size / 1024).toFixed(1)} KB`,
+            });
+        }
+    }
+}
+
+function resolveImport(spec, fromRel, byRel, byBase) {
+    if (spec.startsWith(".") && /[\\/]/.test(spec) || spec.startsWith("./") || spec.startsWith("../")) {
+        const base = dirname(fromRel);
+        const joined = resolve("/", base, spec).replace(/\\/g, "/").replace(/^[A-Za-z]:/, "").slice(1);
+        const tries = [joined, ...[".js", ".mjs", ".ts", ".tsx", ".jsx", ".json", ".py"].map((e) => joined + e),
+            ...["index.js", "index.ts", "index.tsx", "__init__.py"].map((i) => `${joined}/${i}`)];
+        for (const t of tries) if (byRel.has(t)) return t;
+        return null;
+    }
+    const py = spec.replace(/^\.+/, "").replace(/\./g, "/");
+    if (py) {
+        for (const e of [".py", ".h", ""]) {
+            const cand = byBase.get(py + e) || byBase.get(basename(py) + e);
+            if (cand) return cand;
+        }
+    }
+    return null;
+}
+
+function scanCodebase(path, { maxFiles = 1200, links = true } = {}) {
+    const root = resolve(path);
+    const state = { count: 0, maxFiles, parseImports: links };
+    const tree = walk(root, root, state);
+    tree.name = basename(root) || root;
+    const total = weight(tree) || 1;
+    const side = Math.max(14, Math.sqrt(total) * 3.2);
+    const world = { kind: "codebase", title: tree.name, plates: [], boxes: [], links: [], stats: { files: state.count } };
+    layout(tree, { x: 0, z: 0, w: side, d: side * 0.75 }, 0, world, "");
+
+    if (links) {
+        const files = [];
+        (function collect(n) { files.push(...n.files); n.dirs.forEach(collect); })(tree);
+        const byRel = new Set(files.map((f) => f.rel));
+        const byBase = new Map();
+        for (const f of files) { byBase.set(f.rel, f.rel); if (!byBase.has(f.name)) byBase.set(f.name, f.rel); }
+        const seen = new Set();
+        for (const f of files) {
+            if (!f.text) continue;
+            for (const re of IMPORT_RES) {
+                re.lastIndex = 0;
+                let m;
+                while ((m = re.exec(f.text))) {
+                    const target = resolveImport(m[1], f.rel, byRel, byBase);
+                    if (target && target !== f.rel && !seen.has(f.rel + ">" + target)) {
+                        seen.add(f.rel + ">" + target);
+                        world.links.push({ from: f.rel, to: target });
+                    }
+                }
+            }
+        }
+        const indeg = new Map();
+        world.links.forEach((l) => indeg.set(l.to, (indeg.get(l.to) || 0) + 1));
+        for (const b of world.boxes) b.h += Math.min(6, (indeg.get(b.id) || 0) * 0.4);
+        world.stats.imports = world.links.length;
+    }
+    return world;
+}
+
+// Blueprint text: `A [layer] -> B [layer] -> C`, `A: description`, `title: Name`.
+function buildBlueprint(spec) {
+    const nodes = new Map();
+    const links = [];
+    let title = "Blueprint";
+    const touch = (raw) => {
+        const m = /^\s*(.+?)\s*(?:\[([^\]]+)\])?\s*$/.exec(raw);
+        const name = m[1].trim();
+        if (!nodes.has(name)) nodes.set(name, { name, layer: null, desc: "" });
+        if (m[2]) nodes.get(name).layer = m[2].trim();
+        return name;
+    };
+    for (const line0 of String(spec).split(/\r?\n/)) {
+        const line = line0.replace(/^[\s\-*•]+/, "").trim();
+        if (!line || line.startsWith("#") || line.startsWith("//")) continue;
+        const t = /^title\s*:\s*(.+)$/i.exec(line);
+        if (t) { title = t[1].trim(); continue; }
+        if (/->|→|=>/.test(line)) {
+            const parts = line.split(/\s*(?:->|→|=>)\s*/).filter(Boolean).map(touch);
+            for (let i = 0; i < parts.length - 1; i++) links.push({ from: parts[i], to: parts[i + 1] });
+        } else {
+            const d = /^([^:]+?)\s*:\s*(.+)$/.exec(line);
+            if (d) { const n = touch(d[1]); nodes.get(n).desc = d[2].trim(); } else touch(line);
+        }
+    }
+    // Depth by longest path from sources, bounded to survive cycles.
+    const depth = new Map([...nodes.keys()].map((k) => [k, 0]));
+    for (let i = 0; i < nodes.size; i++) {
+        let changed = false;
+        for (const l of links) {
+            if (depth.get(l.to) < depth.get(l.from) + 1 && depth.get(l.from) < nodes.size) { depth.set(l.to, depth.get(l.from) + 1); changed = true; }
+        }
+        if (!changed) break;
+    }
+    const layerKeys = [];
+    const layerOf = (n) => n.layer || `tier ${depth.get(n.name) + 1}`;
+    const groups = new Map();
+    for (const n of nodes.values()) {
+        const k = layerOf(n);
+        if (!groups.has(k)) { groups.set(k, []); layerKeys.push(k); }
+        groups.get(k).push(n);
+    }
+    layerKeys.sort((a, b) => {
+        const da = Math.min(...groups.get(a).map((n) => depth.get(n.name)));
+        const db = Math.min(...groups.get(b).map((n) => depth.get(n.name)));
+        return da - db;
+    });
+    const deg = new Map();
+    links.forEach((l) => { deg.set(l.from, (deg.get(l.from) || 0) + 1); deg.set(l.to, (deg.get(l.to) || 0) + 1); });
+    const world = { kind: "blueprint", title, plates: [], boxes: [], links: [], stats: { nodes: nodes.size, edges: links.length } };
+    const cell = 4;
+    let z = 0;
+    layerKeys.forEach((k, li) => {
+        const items = groups.get(k);
+        const cols = Math.ceil(Math.sqrt(items.length * 1.6));
+        const rows = Math.ceil(items.length / cols);
+        const w = cols * cell + 2, d = rows * cell + 2;
+        const color = LAYER_COLORS[li % LAYER_COLORS.length];
+        world.plates.push({ x: 0, z, w: Math.max(w, 14), d, y: 0, color: "#1e293b", label: k, depth: 1, accent: color });
+        items.forEach((n, i) => {
+            const c = i % cols, r = Math.floor(i / cols);
+            world.boxes.push({
+                id: n.name, x: 1 + c * cell + 0.4, z: z + 1 + r * cell + 0.4, w: cell - 0.8, d: cell - 0.8, y: 0.12,
+                h: 1.5 + Math.min(5, (deg.get(n.name) || 0) * 0.8), color, label: n.name,
+                info: `${n.name}\nlayer: ${k}${n.desc ? "\n" + n.desc : ""}`,
+            });
+        });
+        z += d + 3;
+    });
+    world.links = links;
+    return world;
+}
+
+const basename = (p) => (typeof p === "object" ? p.name : String(p).split("/").filter(Boolean).pop() || "");
+const dirname = (p) => p.split("/").slice(0, -1).join("/");
+const extname = (p) => { const i = p.lastIndexOf("."); return i > 0 ? p.slice(i) : ""; };
+const resolve = (...parts) => {
+  if (parts.length === 1 && typeof parts[0] === "object") return parts[0];
+  const segs = [];
+  for (const s of parts.join("/").split("/")) { if (!s || s === ".") continue; if (s === "..") segs.pop(); else segs.push(s); }
+  return "/" + segs.join("/");
+};
+const relative = (a, b) => b; const sep = "/"; const join = (...p) => p.join("/");
+
+const SKIP = new Set(["node_modules", ".git", "dist", "build", "out", "bin", "obj", ".next", "target", "__pycache__", ".venv", "venv", ".idea", ".vs", "coverage"]);
+$("pick").onclick = () => $("files").click();
+$("files").onchange = async () => {
+  const list = [...$("files").files];
+  if (!list.length) return;
+  $("title").textContent = "Scanning " + list.length + " files…";
+  const root = { name: list[0].webkitRelativePath.split("/")[0], dirs: [], files: [] };
+  const withText = $("links").checked;
+  let count = 0;
+  for (const f of list) {
+    if (count >= 1500) break;
+    const parts = f.webkitRelativePath.split("/").slice(1);
+    if (parts.some((p, i) => (i < parts.length - 1) && (SKIP.has(p) || p.startsWith(".")))) continue;
+    if (!CODE_EXT.has(extname(f.name).toLowerCase()) || f.size > 2000000) continue;
+    let node = root;
+    for (const d of parts.slice(0, -1)) {
+      let n = node.dirs.find((x) => x.name === d);
+      if (!n) { n = { name: d, dirs: [], files: [] }; node.dirs.push(n); }
+      node = n;
+    }
+    const text = await f.text();
+    node.files.push({ name: f.name, rel: parts.join("/"), lines: text.split("\n").length, size: f.size, text: withText ? text : "" });
+    count++;
+  }
+  const w = scanCodebase(Object.assign(root, { count }), { links: withText });
+  w.stats.files = count;
+  $("path").textContent = root.name;
+  setWorld(w);
+};
+$("go").onclick = () => {
+  if ($("mode").value === "blueprint") setWorld(buildBlueprint($("spec").value));
+  else $("pick").click();
+};
+$("mode").onchange = () => { const bp = $("mode").value === "blueprint"; $("bp").style.display = bp ? "flex" : "none"; $("pick").style.display = bp ? "none" : ""; $("path").style.display = bp ? "none" : ""; };
+$("mode").value = "blueprint"; $("mode").onchange();
+$("go").click();
+</script>
+</body>
+</html>

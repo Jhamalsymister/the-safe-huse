@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
 """Tests for MathVoxel: the math, the generators, and the VOX writer."""
 import os
 import struct
