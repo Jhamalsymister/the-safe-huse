@@ -11,7 +11,14 @@ import {
   signInWithPopup,
   signOut,
 } from "firebase/auth";
-import firebaseConfig from "../firebase-applet-config.json";
+import trackedFirebaseConfig from "../firebase-applet-config.json";
+
+const localFirebaseModules = import.meta.glob("../firebase-applet-config.local.json", {
+  eager: true,
+});
+const localFirebaseConfig = localFirebaseModules["../firebase-applet-config.local.json"]?.default;
+const firebaseConfig =
+  localFirebaseConfig && localFirebaseConfig.apiKey ? localFirebaseConfig : trackedFirebaseConfig;
 
 export const SCOPES = [
   "https://www.googleapis.com/auth/drive",

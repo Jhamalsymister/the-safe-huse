@@ -359,5 +359,11 @@ MigrationBackup/
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
 
+# Local secrets. Keep real keys out of git.
+.env
+**/.env
+!**/.env.example
+**/firebase-applet-config.local.json
+
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
