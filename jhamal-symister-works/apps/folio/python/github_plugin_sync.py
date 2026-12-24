@@ -15,10 +15,14 @@ import os
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 
 def github_get(url: str, token: str | None = None) -> Any:
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.netloc != "api.github.com":
+        raise ValueError("Folio GitHub sync only requests https://api.github.com")
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": "Folio-Corporate-Plugin-Sync/1.0",

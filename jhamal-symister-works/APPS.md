@@ -29,7 +29,7 @@ Copyright (C) 2026 Jhamal Symister.
 - World Builder — `apps/world-builder/`
 - Folio — `apps/folio/`
 - GeminIsland — `apps/geminisland/`
-- Flashwise — `flashwise/` (webapp and local desktop launcher source)
+- Flashwise — `flashwise/` (webapp, local desktop launcher source, and optional Windows Firewall script)
 - Frequency Analyzer, Digital Antenna, MathVoxel, Antipode Relay, Shield Network, VOX Link, and the news tracker in the repository root folders
 
 First-party plugins: see `PLUGINS.md`.

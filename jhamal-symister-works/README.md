@@ -35,7 +35,7 @@ Source code for six works is published in `code/`:
 - `apps/world-builder/` — World Builder 3D codebase and blueprint viewer
 - `apps/folio/` — Folio corporate dashboard, with first-party plugins in `apps/folio/plugins/`
 - `apps/geminisland/` — GeminIsland voxel island (API keys stay in local `.env` files)
-- `flashwise/` — Flashwise flashcard webapp for short study sessions, plus the local desktop launcher in `flashwise/main.go`
+- `flashwise/` — Flashwise flashcard webapp for short study sessions, plus the local desktop launcher in `flashwise/main.go` and the optional Windows Firewall script
 
 See `PLUGINS.md` for the plugin catalogue.
 
