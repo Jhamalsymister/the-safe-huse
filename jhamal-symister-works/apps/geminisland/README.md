@@ -31,3 +31,5 @@ Never commit real keys, and never paste them into chat or source files.
 npm install
 npm run dev
 ```
+
+`npm run dev` reads `GEMINI_API_KEY` and `CREATOR_HMAC_SECRET` from the gitignored `.env` file when those names are not already set in the environment. The environment start script keeps the app on port 3001.

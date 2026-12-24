@@ -2,6 +2,10 @@
  * Copyright (C) 2026 Jhamal Symister
  * Licensed under the GNU General Public License v2.0.
  */
+import fs from "node:fs";
+import path from "node:path";
+import url from "node:url";
+
 export interface AppEnv {
   GEMINI_API_KEY?: string;
   CREATOR_HMAC_SECRET?: string;
@@ -27,7 +31,36 @@ function sanitizeSecretApiKey(raw?: string | null): string {
   return trimmed;
 }
 
+const LOCAL_ENV_KEYS = new Set(["GEMINI_API_KEY", "CREATOR_HMAC_SECRET"]);
+
+function unquoteEnvValue(raw: string): string {
+  const value = raw.trim();
+  if (value.length >= 2) {
+    const quote = value[0];
+    if ((quote === '"' || quote === "'") && value.endsWith(quote)) {
+      return value.slice(1, -1);
+    }
+  }
+  return value;
+}
+
+/** Load gitignored `.env` values that the process does not already have. */
+export function loadLocalEnvFile(envPath = path.join(path.dirname(url.fileURLToPath(import.meta.url)), "..", ".env")): void {
+  if (!fs.existsSync(envPath)) return;
+  const text = fs.readFileSync(envPath, "utf8");
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#") || !line.includes("=")) continue;
+    const splitAt = line.indexOf("=");
+    const key = line.slice(0, splitAt).trim();
+    if (!LOCAL_ENV_KEYS.has(key)) continue;
+    if (process.env[key]?.trim()) continue;
+    process.env[key] = unquoteEnvValue(line.slice(splitAt + 1));
+  }
+}
+
 export function resolveRuntimeEnv(): AppEnv {
+  loadLocalEnvFile();
   const resolvedApiKey = sanitizeSecretApiKey(process.env.GEMINI_API_KEY);
 
   return {

@@ -13,6 +13,14 @@ if [ -f "$ENV_FILE" ]; then
     esac
     key="${line%%=*}"
     value="${line#*=}"
+    value="${value#"${value%%[![:space:]]*}"}"
+    value="${value%"${value##*[![:space:]]}"}"
+    if [ "${#value}" -ge 2 ]; then
+      case "$value" in
+        \"*\") value="${value#\"}"; value="${value%\"}" ;;
+        \'*\') value="${value#\'}"; value="${value%\'}" ;;
+      esac
+    fi
     case "$key" in
       GEMINI_API_KEY|CREATOR_HMAC_SECRET)
         export "$key=$value"
@@ -21,5 +29,6 @@ if [ -f "$ENV_FILE" ]; then
   done < "$ENV_FILE"
 fi
 
-export PORT="${PORT:-3001}"
+# The environment start path keeps GeminIsland on 3001, even if the login shell sets PORT.
+export PORT=3001
 exec npm run dev --prefix jhamal-symister-works/apps/geminisland
