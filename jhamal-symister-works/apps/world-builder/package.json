@@ -1,0 +1,25 @@
+{
+  "name": "world-builder",
+  "productName": "World Builder",
+  "version": "1.0.0",
+  "description": "Auto-generates interactive 3D worlds: code cities and architecture blueprints.",
+  "author": "jhamalsymister",
+  "license": "GPL-2.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.jhamalsymister.worldbuilder",
+    "productName": "World Builder",
+    "files": ["main.js", "index.html", "package.json"],
+    "mac": { "category": "public.app-category.developer-tools", "target": ["zip", "dmg"], "identity": null },
+    "win": { "target": ["portable"] },
+    "linux": { "target": ["AppImage"], "category": "Development" }
+  }
+}

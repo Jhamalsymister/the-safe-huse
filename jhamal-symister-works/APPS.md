@@ -21,3 +21,15 @@ All apps are free webapps by Jhamal Symister (Journalist Jhamal Symister, Toront
 432 Derived · AI Blueprint Maker · Antigravity and Quantum Science · Bastion · Binary Laboratory · Binary Scripture Hologram · Digital Satellite · Earth Force Field Blueprint · Fan App for @jhamalericsymister · Foundry by Jhamal Symister · Fraud Protector · StarSpot — Star Spotting for Every City · God Creation World · Install Jhamal's Apps · .io Domain Finder · Jay's Muse Dash · News by Jhamal Symister · Muse Robot Factory · New App · Plant Sitter · Plant Sitter Home Screen · Quantum Antenna Lab · Quantum Force Field Blueprint · Quantum Wave Radio · SDR Frequency Receiver · StarSpot Home Screen · The Welding Division · TruckSpot TO · Vox Font Studio · Voxel Science Quest · Voxel Screensaver Studio · Voxel World by Jhamal Symister · WeldWorks Jobs
 
 Published apps are reachable through the Foundry gallery above; apps without a public link yet are private works in progress, still © Jhamal Symister under the GPL terms of this collection.
+
+## Source published on this copyright branch
+
+Copyright (C) 2026 Jhamal Symister.
+
+- World Builder — `apps/world-builder/`
+- Folio — `apps/folio/`
+- GeminIsland — `apps/geminisland/`
+- Flashwise — `flashwise/` (webapp and local desktop launcher source)
+- Frequency Analyzer, Digital Antenna, MathVoxel, Antipode Relay, Shield Network, VOX Link, and the news tracker in the repository root folders
+
+First-party plugins: see `PLUGINS.md`.
