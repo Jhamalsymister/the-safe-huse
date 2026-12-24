@@ -1,3 +1,5 @@
+<!-- Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0. -->
+
 # Antipode Relay
 
 Elixir + Python, each doing what it is strong at — by Jhamal Symister.

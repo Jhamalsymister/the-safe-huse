@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
 # Kubuntu launcher for the Jhamal Symister news tracker
 # Works on Kubuntu / Ubuntu 24.04: Konsole -> ./run_on_kubuntu.sh
 set -e

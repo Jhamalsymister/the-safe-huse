@@ -30,6 +30,15 @@ Source code for six works is published in `code/`:
 - `code/kiwisdr-ant-switch/` — KiwiSDR antenna-switch controller
 - `code/live-oh-drift/` — live hydroxyl-line and drifting-carrier detector
 
+## Apps published on this copyright branch
+
+- `apps/world-builder/` — World Builder 3D codebase and blueprint viewer
+- `apps/folio/` — Folio corporate dashboard, with first-party plugins in `apps/folio/plugins/`
+- `apps/geminisland/` — GeminIsland voxel island (API keys stay in local `.env` files)
+- `flashwise/` — Flashwise flashcard webapp for short study sessions, plus the local desktop launcher in `flashwise/main.go`
+
+See `PLUGINS.md` for the plugin catalogue.
+
 The Jhamal Symister news tracker code lives in this repository's other folders.
 
 ## License
