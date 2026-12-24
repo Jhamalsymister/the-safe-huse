@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Jhamal Eric Micheal Symister
+# Copyright (C) 2026 Jhamal Symister
 # Licensed under the GNU General Public License v2.0 — see LICENSE.txt in the works collection root.
 
 """Tests for MathVoxel: the math, the generators, and the VOX writer."""
