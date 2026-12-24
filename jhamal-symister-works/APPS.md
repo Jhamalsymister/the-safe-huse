@@ -32,5 +32,6 @@ Copyright (C) 2026 Jhamal Symister.
 - Flashwise — `flashwise/` (webapp, local desktop launcher source, and optional Windows Firewall script)
 - Frequency Analyzer, Digital Antenna, MathVoxel, Antipode Relay, Shield Network, VOX Link, and the news tracker in the repository root folders
 - Environment install and start scripts — `.cursor/install.sh` and `.cursor/start.sh`
+- Local secret and GeminIsland launch scripts — `.cursor/create-secrets.sh` and `.cursor/run-geminisland.sh`
 
 First-party plugins: see `PLUGINS.md`.
