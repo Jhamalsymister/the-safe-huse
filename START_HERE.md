@@ -1,3 +1,5 @@
+<!-- Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0. -->
+
 # 🎉 COMPLETE SUMMARY - Your Frequency Analyzer is Ready!
 
 ## ✨ What You've Created

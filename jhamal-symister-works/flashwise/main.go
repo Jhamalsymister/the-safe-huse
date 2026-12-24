@@ -1,4 +1,7 @@
 // Flashwise desktop launcher — Drawn by Jhamal Symister
+// Copyright (C) 2026 Jhamal Symister
+// Licensed under the GNU General Public License v2.0.
+//
 // Serves the embedded Flashwise webapp on 127.0.0.1 only and opens it in
 // the default browser. No data leaves the machine; decks save in the
 // browser's local storage for this local address.

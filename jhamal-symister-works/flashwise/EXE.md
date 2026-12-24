@@ -1,5 +1,7 @@
 # Flashwise.exe — Windows desktop build
 
+Copyright (C) 2026 Jhamal Symister. GNU General Public License v2.0 (see LICENSE.txt).
+
 Build: `GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o Flashwise.exe .` with `index.html` beside `main.go`.
 
 The .exe serves Flashwise on 127.0.0.1 only and opens it in the default browser. No data leaves the machine.
