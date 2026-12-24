@@ -1,3 +1,5 @@
+<!-- Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0. -->
+
 # Live hydroxyl-line watch + drifting-carrier hunt — Dec. 17, 2026, 10:10 p.m. EST
 Real data only. No simulation was used anywhere in this work.
 

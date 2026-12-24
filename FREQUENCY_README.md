@@ -1,3 +1,5 @@
+<!-- Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0. -->
+
 # Frequency Analyzer - MHz Display
 
 A real-time frequency analyzer that measures and displays audio frequencies in MHz, detects WiFi networks, and shows common radio bands. No special hardware receiver required!

@@ -1,5 +1,7 @@
 # Protect Flashwise (and optionally your other Jhamal Symister apps) with
 # Windows Defender Firewall — legally and safely, on your own PC only.
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
 # Drawn by Jhamal Symister · jhamalsymister@gmail.com · 365-885-9347 · Ajax
 #
 # HOW TO RUN: right-click this file -> Run with PowerShell, approve the

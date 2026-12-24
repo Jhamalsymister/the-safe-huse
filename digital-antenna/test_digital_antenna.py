@@ -1,3 +1,5 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
 """Tests for Digital Antenna: design math, patterns, link, digital chain."""
 import math
 import random
