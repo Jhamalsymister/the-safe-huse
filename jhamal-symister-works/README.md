@@ -36,6 +36,7 @@ Source code for six works is published in `code/`:
 - `apps/folio/` — Folio corporate dashboard, with first-party plugins in `apps/folio/plugins/`
 - `apps/geminisland/` — GeminIsland voxel island (API keys stay in local `.env` files)
 - `flashwise/` — Flashwise flashcard webapp for short study sessions, plus the local desktop launcher in `flashwise/main.go` and the optional Windows Firewall script
+- `.cursor/install.sh` and `.cursor/start.sh` — environment install and start scripts for the published apps
 
 See `PLUGINS.md` for the plugin catalogue.
 
