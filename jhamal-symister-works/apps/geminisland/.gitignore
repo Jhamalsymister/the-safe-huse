@@ -3,6 +3,7 @@ dist/
 .env
 .env.*
 !.env.example
+firebase-applet-config.local.json
 .dev.vars
 *.zip
 .DS_Store

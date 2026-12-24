@@ -52,3 +52,5 @@ sudo chmod 755 /usr/local/bin/python /usr/local/bin/python3 /usr/local/bin/pip /
 npm install --prefix jhamal-symister-works/apps/folio
 npm install --prefix jhamal-symister-works/apps/geminisland
 npm install --prefix jhamal-symister-works/apps/world-builder
+
+bash .cursor/create-secrets.sh
