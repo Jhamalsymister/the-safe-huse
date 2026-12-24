@@ -1,3 +1,5 @@
+<!-- Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0. -->
+
 # Quadcopter Maglev Lift — Blueprint Package
 
 **Muse Robot Factory design study** · Drawn by Jhamal Symister, Welding Technician (Welding Technology diploma) · 2026-12-20 · Rev A

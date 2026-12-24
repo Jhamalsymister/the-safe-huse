@@ -1,0 +1,14 @@
+market,region,records,policy_pct,adoption_pct,efficiency_bps,yoy_delta,y2021,y2022,y2023,y2024,y2025,y2026
+United Kingdom,Europe,34,88,24.2,16,5.4,7.1,9.8,13.2,16.1,18.8,24.2
+Germany,Europe,29,84,21.5,14,4.8,5.8,8.1,11.0,14.2,16.7,21.5
+France,Europe,25,87,23.8,17,5.1,7.0,9.9,13.1,16.0,18.7,23.8
+Netherlands,Europe,16,91,26.4,19,5.6,8.4,11.5,14.9,18.1,20.8,26.4
+Switzerland,Europe,13,79,18.9,12,4.0,4.9,6.9,9.4,12.1,14.9,18.9
+Singapore,Asia-Pacific,21,82,20.4,15,5.9,4.5,6.8,9.5,11.6,14.5,20.4
+Japan,Asia-Pacific,23,74,14.1,9,3.5,3.4,5.0,6.9,8.7,10.6,14.1
+Australia,Asia-Pacific,18,77,16.8,11,4.1,4.0,5.9,8.2,10.4,12.7,16.8
+United States,Americas,38,66,12.9,8,2.4,4.1,5.7,7.6,9.1,10.5,12.9
+Canada,Americas,15,76,15.3,10,3.6,4.2,5.9,7.9,9.8,11.7,15.3
+Brazil,Americas,17,56,10.8,7,3.1,2.3,3.6,5.1,6.3,7.7,10.8
+United Arab Emirates,Middle East & Africa,14,61,10.2,7,3.5,1.5,2.4,3.6,4.9,6.7,10.2
+South Africa,Middle East & Africa,11,68,12.4,9,3.0,3.3,4.8,6.4,7.8,9.4,12.4

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
 """
 News Tracker + News Post Generator — ALL NEWS edition
 Journalist: Jhamal Symister

@@ -1,5 +1,7 @@
 # Flashwise — Build Blueprint
 
+Copyright (C) 2026 Jhamal Symister. GNU General Public License v2.0 (see LICENSE.txt).
+
 > Flashwise is a playful iOS app for students cramming for exams — built to learn in short sessions and track progress.
 
 Drawing BP-AI-001 Rev. A · Scale NTS
