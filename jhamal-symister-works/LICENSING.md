@@ -1,6 +1,6 @@
 # Licensing & commercial use
 
-Copyright © 2026 Jhamal Eric Micheal Symister.
+Copyright (C) 2026 Jhamal Symister.
 
 All works in this collection are **dual-licensed**:
 

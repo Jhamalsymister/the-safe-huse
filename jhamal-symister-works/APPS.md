@@ -1,6 +1,6 @@
 # Apps by Jhamal Symister
 
-Copyright © 2026 Jhamal Symister. GNU General Public License v2.0 (see LICENSE.txt).
+Copyright (C) 2026 Jhamal Symister. GNU General Public License v2.0 (see LICENSE.txt).
 
 All apps are free webapps by Jhamal Symister (Journalist Jhamal Symister, Toronto). Published apps live in the Foundry gallery (26 published) and the home-screen install hub (13 apps):
 
@@ -31,5 +31,6 @@ Copyright (C) 2026 Jhamal Symister.
 - GeminIsland — `apps/geminisland/`
 - Flashwise — `flashwise/` (webapp, local desktop launcher source, and optional Windows Firewall script)
 - Frequency Analyzer, Digital Antenna, MathVoxel, Antipode Relay, Shield Network, VOX Link, and the news tracker in the repository root folders
+- Environment install and start scripts — `.cursor/install.sh` and `.cursor/start.sh`
 
 First-party plugins: see `PLUGINS.md`.

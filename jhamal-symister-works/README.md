@@ -1,6 +1,6 @@
 # Works by Jhamal Symister
 
-Copyright © 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0 (see LICENSE.txt and COPYRIGHT.md).
+Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0 (see LICENSE.txt and COPYRIGHT.md).
 
 A public collection of works created by Jhamal Symister (Journalist Jhamal Symister, Toronto): free webapps, engineering blueprints, and code. Everything here is published legally and freely — use it, study it, share it, and build on it under the GPL, keeping the copyright notice with your copies.
 
@@ -36,6 +36,7 @@ Source code for six works is published in `code/`:
 - `apps/folio/` — Folio corporate dashboard, with first-party plugins in `apps/folio/plugins/`
 - `apps/geminisland/` — GeminIsland voxel island (API keys stay in local `.env` files)
 - `flashwise/` — Flashwise flashcard webapp for short study sessions, plus the local desktop launcher in `flashwise/main.go` and the optional Windows Firewall script
+- `.cursor/install.sh` and `.cursor/start.sh` — environment install and start scripts for the published apps
 
 See `PLUGINS.md` for the plugin catalogue.
 
@@ -43,4 +44,4 @@ The Jhamal Symister news tracker code lives in this repository's other folders.
 
 ## License
 
-GNU General Public License v2.0. Copyright © 2026 Jhamal Symister. See LICENSE.txt.
+GNU General Public License v2.0. Copyright (C) 2026 Jhamal Symister. See LICENSE.txt.
