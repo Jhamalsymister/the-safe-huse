@@ -744,13 +744,22 @@ export class WorldStore {
     return summarizeTelemetryStats(this.telemetry);
   }
 
-  public getBuildDiagnostics(): BuildDiagnosticsSummary {
+  public getBuildDiagnostics(cookieId: string): BuildDiagnosticsSummary {
     const fallbackCount = this.telemetry.filter((s) => s.usedFallback).length;
     const fallbackRate =
       this.telemetry.length > 0 ? Number((fallbackCount / this.telemetry.length).toFixed(3)) : 0;
 
+    const ownedJobs = cookieId ? this.jobs.filter((j) => j.cookieId === cookieId) : [];
+    if (!cookieId) {
+      return {
+        fallbackRate,
+        countsLast36h: { done: 0, failed: 0, active: 0, queued: 0 },
+        recentFailures: [],
+        recentCompleted: [],
+      };
+    }
     const counts = { done: 0, failed: 0, active: 0, queued: 0 };
-    for (const j of this.jobs) {
+    for (const j of ownedJobs) {
       if (j.status === "done") counts.done++;
       else if (j.status === "failed") counts.failed++;
       else if (j.status === "sculpting") counts.active++;
@@ -800,12 +809,12 @@ export class WorldStore {
       };
     };
 
-    const recentFailures = this.jobs
+    const recentFailures = ownedJobs
       .filter((j) => j.status === "failed")
       .slice(-10)
       .reverse()
       .map((j) => toDiag(j, "failed"));
-    const recentCompleted = this.jobs
+    const recentCompleted = ownedJobs
       .filter((j) => j.status === "done" && j.simDelayMs === null)
       .slice(-8)
       .reverse()
@@ -989,11 +998,13 @@ export class WorldStore {
     cookieId: string,
     dayKey: string,
   ): { job: BuildQueueJobInfo | null; world?: WorldStateSnapshot } {
+    if (!cookieId) return { job: null };
+
     let found: BuildJobRecord | null = null;
     if (jobId) {
-      found = this.jobs.find((j) => j.jobId === jobId) ?? null;
-    }
-    if (!found && cookieId && dayKey) {
+      found = this.jobs.find((j) => j.jobId === jobId && j.cookieId === cookieId) ?? null;
+      if (!found) return { job: null };
+    } else if (dayKey) {
       for (let i = this.jobs.length - 1; i >= 0; i--) {
         const j = this.jobs[i];
         if (j.cookieId === cookieId && j.dayKey === dayKey) {
@@ -1007,7 +1018,7 @@ export class WorldStore {
     if (job.status === "done") {
       return {
         job,
-        world: this.getWorldSnapshot(cookieId || found.cookieId, dayKey || found.dayKey),
+        world: this.getWorldSnapshot(cookieId, dayKey),
       };
     }
     return { job };
