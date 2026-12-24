@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Flashwise — Cram smarter in five minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1efff; --bg2:#e6e1ff; --card:#ffffff; --ink:#211a4d; --muted:#6b6396;
+  --violet:#6c3ce9; --violet-d:#5329c4; --yellow:#ffc531; --coral:#ff6b6b;
+  --teal:#00a896; --green:#22a06b; --blue:#2f7de1; --pink:#e94f9a;
+  --line:#ddd6ff; --shadow:0 10px 30px rgba(80,50,180,.14); --radius:22px;
+  --again:#e5484d; --hard:#e8890c; --good:#22a06b; --easy:#2f7de1;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141126; --bg2:#1c1738; --card:#221c42; --ink:#f2efff; --muted:#b3abdd;
+    --line:#38305f; --shadow:0 10px 30px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+h1,h2,h3,.display{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.08;margin:0}
+button,input,select,textarea{font:inherit}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 30px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Baloo 2";font-weight:800;font-size:22px}
+.brand .bolt{width:40px;height:40px;border-radius:13px;background:var(--yellow);display:grid;place-items:center;
+  box-shadow:0 4px 0 #d99a00;transform:rotate(-6deg)}
+.iconbtn{width:46px;height:46px;border-radius:15px;border:2px solid var(--line);background:var(--card);
+  display:grid;place-items:center;color:var(--ink);position:relative;flex:none}
+.iconbtn .dot{position:absolute;top:8px;right:9px;width:10px;height:10px;border-radius:50%;background:var(--coral);border:2px solid var(--card)}
+.hero{background:linear-gradient(135deg,var(--violet),#9b4de8 60%,var(--pink));color:#fff;border-radius:28px;
+  padding:24px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:190px;height:190px;border-radius:50%;
+  background:rgba(255,197,49,.35)}
+.hero::before{content:"";position:absolute;right:70px;bottom:-70px;width:140px;height:140px;border-radius:50%;
+  background:rgba(255,255,255,.16)}
+.hero h1{font-size:clamp(28px,6vw,42px);max-width:560px;position:relative;z-index:1}
+.hero p{margin:8px 0 0;font-weight:700;opacity:.94;max-width:520px;position:relative;z-index:1}
+.hero .cta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.btn{border:none;border-radius:16px;padding:13px 20px;font-weight:900;font-size:16px;display:inline-flex;
+  align-items:center;gap:8px;justify-content:center;text-decoration:none;transition:transform .12s}
+.btn:active{transform:translateY(2px)}
+.btn-yellow{background:var(--yellow);color:#4a3200;box-shadow:0 5px 0 #d99a00}
+.btn-ghost{background:rgba(255,255,255,.18);color:#fff;border:2px solid rgba(255,255,255,.55)}
+.btn-primary{background:var(--violet);color:#fff;box-shadow:0 5px 0 var(--violet-d)}
+.btn-soft{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn-danger{background:#ffe3e3;color:#b4232a;border:2px solid #ffb3b3}
+@media (prefers-color-scheme:dark){.btn-danger{background:#3d1c28;color:#ff9aa2;border-color:#6b2a3a}}
+.btn-sm{padding:9px 14px;font-size:14px;border-radius:13px;min-height:42px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 10px;text-align:center}
+.stat .num{font-family:"Baloo 2";font-size:28px;font-weight:800;line-height:1}
+.stat .lbl{font-size:12.5px;font-weight:800;color:var(--muted);margin-top:4px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px;flex-wrap:wrap}
+.sectionhead h2{font-size:24px}
+.sub{color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.deck{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:18px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.deck .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.deck .glyph{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;flex:none}
+.deck h3{font-size:20px}
+.deck p{margin:0;color:var(--muted);font-weight:700;font-size:14px;flex:1}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:900;padding:4px 10px;border-radius:999px}
+.pill-level{background:var(--bg2);color:var(--violet-d)}
+@media (prefers-color-scheme:dark){.pill-level{color:#c9baff}}
+.pill-due{background:#ffe9c9;color:#8a5a00}
+.pill-starter{background:#d9f5e8;color:#0d6b45}
+@media (prefers-color-scheme:dark){.pill-due{background:#453310;color:#ffd88a}.pill-starter{background:#123c2a;color:#7fe3b6}}
+.bar{height:11px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--green));transition:width .4s}
+.deckmeta{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--muted)}
+.deckactions{display:flex;gap:8px;margin-top:4px}
+.deckactions .btn{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:9px 16px;font-weight:900;min-height:42px}
+.chip.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.search{width:100%;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);
+  color:var(--ink);font-weight:700;min-height:50px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.view{display:none}
+.view.on{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}.flip-inner{transition:none!important}}
+/* flashcard */
+.flip{perspective:1200px;margin:16px auto;max-width:640px}
+.flip-inner{position:relative;width:100%;min-height:320px;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;
+  padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;
+  box-shadow:var(--shadow);border:3px solid var(--line)}
+.face.front{background:var(--card)}
+.face.back{background:linear-gradient(150deg,var(--violet),#8b46e0);color:#fff;transform:rotateY(180deg);border-color:transparent}
+.face .tag{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.face .q{font-family:"Baloo 2";font-size:clamp(24px,5.5vw,34px);font-weight:700;line-height:1.2}
+.face .hint{font-weight:700;color:var(--muted)}
+.face.back .hint{color:#e6dcff}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:640px;margin:0 auto}
+.grade{border:none;border-radius:18px;padding:14px 6px;color:#fff;font-weight:900;font-size:16px}
+.grade small{display:block;font-size:12px;font-weight:800;opacity:.9;margin-top:2px}
+.g-again{background:var(--again);box-shadow:0 5px 0 #b4232a}.g-hard{background:var(--hard);box-shadow:0 5px 0 #b96a00}
+.g-good{background:var(--good);box-shadow:0 5px 0 #157a4c}.g-easy{background:var(--easy);box-shadow:0 5px 0 #1c5cae}
+.sessionbar{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto}
+.sessionbar .bar{flex:1}
+.timer{font-family:"Baloo 2";font-weight:800;font-size:20px;background:var(--card);border:2px solid var(--line);
+  border-radius:14px;padding:6px 14px;min-width:86px;text-align:center}
+.quizopt{display:block;width:100%;text-align:left;background:var(--card);border:2.5px solid var(--line);
+  border-radius:16px;padding:16px;font-weight:800;color:var(--ink);margin-bottom:10px;font-size:16px}
+.quizopt.right{border-color:var(--green);background:#e2f7ec;color:#0d5c39}
+.quizopt.wrong{border-color:var(--again);background:#ffe7e7;color:#8f1d22}
+@media (prefers-color-scheme:dark){.quizopt.right{background:#123c2a;color:#7fe3b6}.quizopt.wrong{background:#3d1c28;color:#ff9aa2}}
+.list{display:flex;flex-direction:column;gap:10px}
+.rowitem{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;
+  display:flex;gap:12px;align-items:center}
+.rowitem .grow{flex:1;min-width:0}
+.rowitem b{display:block}
+.rowitem span{color:var(--muted);font-weight:700;font-size:14px}
+label.f{display:block;font-weight:900;margin:14px 0 6px}
+input[type=text],input[type=date],input[type=time],input[type=number],textarea,select{
+  width:100%;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);
+  color:var(--ink);font-weight:700;min-height:50px}
+textarea{min-height:84px;resize:vertical}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:46px;height:46px;border-radius:15px;border:3px solid transparent;padding:0}
+.swatch.on{border-color:var(--ink);transform:scale(1.08)}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:2px solid var(--line)}
+.toggle:last-child{border-bottom:none}
+.switch{width:58px;height:34px;border-radius:99px;background:var(--bg2);border:2px solid var(--line);position:relative;flex:none;padding:0;min-height:34px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:left .18s}
+.switch.on{background:var(--green);border-color:var(--green)}
+.switch.on::after{left:27px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:2px solid var(--line);
+  padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.tabbar nav{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.tab{background:none;border:none;border-radius:16px;padding:8px 2px 6px;color:var(--muted);font-weight:900;font-size:12px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;min-height:56px}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--violet);background:var(--bg2)}
+@media (prefers-color-scheme:dark){.tab.on{color:#c9baff}}
+.modal{position:fixed;inset:0;background:rgba(20,12,50,.55);z-index:80;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal.on{display:flex}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:92dvh;overflow:auto;
+  border-radius:28px 28px 0 0;padding:24px 22px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:640px){.modal{align-items:center;padding:20px}.sheet{border-radius:28px}}
+.sheet h2{font-size:26px;margin-bottom:6px}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--ink);color:var(--bg);font-weight:900;padding:13px 20px;border-radius:16px;z-index:90;opacity:0;
+  pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{text-align:center;padding:36px 20px;color:var(--muted);font-weight:700}
+.empty .big{font-size:46px;display:block;margin-bottom:8px}
+.week{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:14px}
+.week .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.week .colbar{width:100%;max-width:44px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--yellow),#ff9d2e);min-height:6px}
+.week .col.today .colbar{background:linear-gradient(180deg,#9b4de8,var(--violet))}
+.week small{font-weight:900;color:var(--muted)}
+.credit{text-align:center;color:var(--muted);font-weight:700;font-size:14px;margin:34px 0 6px;line-height:1.7}
+.credit a{color:var(--violet);font-weight:900;padding:6px 2px}
+.badge-ai{display:inline-flex;gap:6px;align-items:center;background:#e8e2ff;color:#4b2bb3;font-weight:900;
+  font-size:12.5px;padding:6px 12px;border-radius:999px}
+@media (prefers-color-scheme:dark){.badge-ai{background:#322a5e;color:#d3c8ff}}
+.helpout{background:var(--bg);border:2px dashed var(--line);border-radius:18px;padding:16px;margin-top:14px;font-weight:700;line-height:1.6}
+.helpout:empty{display:none}
+.helpout li{margin-bottom:8px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.grades{gap:7px}.grade{font-size:14px;padding:12px 2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toprow">
+    <div class="brand"><span class="bolt" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#7a5200"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>Flashwise</div>
+    <button class="iconbtn" id="bellBtn" aria-label="Reminders and notifications">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+      <span class="dot" id="bellDot" hidden></span>
+    </button>
+  </div>
+
+  <!-- HOME -->
+  <section class="view on" id="view-home">
+    <div class="hero">
+      <h1 id="heroTitle">Cram smarter, five minutes at a time.</h1>
+      <p id="heroSub">Flip cards, grade yourself honestly, and spaced repetition brings each card back right before you'd forget it.</p>
+      <div class="cta">
+        <button class="btn btn-yellow" id="heroStudy">▶ Start 5-minute session</button>
+        <button class="btn btn-ghost" id="heroQuiz">Take a quick quiz</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num" id="stDue">0</div><div class="lbl">Due today</div></div>
+      <div class="stat"><div class="num" id="stStreak">0 🔥</div><div class="lbl">Day streak</div></div>
+      <div class="stat"><div class="num" id="stToday">0</div><div class="lbl">Reviewed today</div></div>
+      <div class="stat"><div class="num" id="stMastered">0%</div><div class="lbl">Mastered</div></div>
+    </div>
+    <div class="card" id="goalCard"></div>
+    <div class="sectionhead"><h2>Jump back in</h2><button class="btn btn-soft btn-sm" data-go="learn">All decks →</button></div>
+    <div class="grid" id="homeDecks"></div>
+    <div class="sectionhead"><h2>How it works</h2></div>
+    <div class="grid">
+      <div class="card"><h3>1 · Flip &amp; recall</h3><p class="sub">Read the front, say the answer out loud, then flip. Trying to recall is where the learning happens.</p></div>
+      <div class="card"><h3>2 · Grade honestly</h3><p class="sub">Again, Hard, Good or Easy. Honest grades are what make the schedule work — no one sees them but you.</p></div>
+      <div class="card"><h3>3 · Come back tomorrow</h3><p class="sub">Cards you know stretch out to days and weeks. Cards you miss return soon. Five minutes a day beats an all-nighter.</p></div>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section class="view" id="view-learn">
+    <div class="sectionhead" style="margin-top:4px"><h2>Your decks</h2>
+      <button class="btn btn-primary btn-sm" id="newDeckBtn">＋ New deck</button></div>
+    <input class="search" id="deckSearch" type="text" placeholder="Search decks…" aria-label="Search decks">
+    <div class="chips" id="levelChips" style="margin:12px 0 16px">
+      <button class="chip on" data-level="all">All levels</button>
+      <button class="chip" data-level="beginner">Beginner</button>
+      <button class="chip" data-level="intermediate">Intermediate</button>
+      <button class="chip" data-level="advanced">Advanced</button>
+    </div>
+    <div class="grid" id="deckGrid"></div>
+    <p class="sub" style="margin-top:16px">Starter decks are yours to keep, edit or delete — everything lives only on this device.</p>
+  </section>
+
+  <!-- DECK DETAIL -->
+  <section class="view" id="view-deck">
+    <button class="btn btn-soft btn-sm" data-go="learn">← All decks</button>
+    <div id="deckDetail" style="margin-top:14px"></div>
+  </section>
+
+  <!-- STUDY -->
+  <section class="view" id="view-study">
+    <div class="sessionbar">
+      <button class="btn btn-soft btn-sm" id="quitStudy">✕ End</button>
+      <div class="bar"><i id="studyBar" style="width:0%"></i></div>
+      <div class="timer" id="studyTimer">5:00</div>
+    </div>
+    <p class="sub" id="studyMeta" style="text-align:center;margin:12px 0 0"></p>
+    <div id="studyArea"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="view" id="view-quiz">
+    <div class="sessionbar">
+      <button class="btn btn-soft btn-sm" id="quitQuiz">✕ End</button>
+      <div class="bar"><i id="quizBar" style="width:0%"></i></div>
+      <div class="timer" id="quizScore">0 ✓</div>
+    </div>
+    <div id="quizArea" style="max-width:640px;margin:18px auto 0"></div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="view" id="view-progress">
+    <div class="sectionhead" style="margin-top:4px"><h2>Your progress</h2></div>
+    <div class="stats" id="progStats"></div>
+    <div class="card"><h3>This week</h3><p class="sub">Cards reviewed per day. Small and daily wins.</p>
+      <div class="week" id="weekChart"></div></div>
+    <div class="sectionhead"><h2>By deck</h2></div>
+    <div class="list" id="progDecks"></div>
+    <div class="sectionhead"><h2>Needs work</h2></div>
+    <div class="list" id="progWeak"></div>
+  </section>
+
+  <!-- ASSISTANT -->
+  <section class="view" id="view-assistant">
+    <div class="sectionhead" style="margin-top:4px"><h2>Study assistant</h2><span class="badge-ai">✦ On-device study help</span></div>
+    <div class="card">
+      <p style="margin-top:0;font-weight:700">Honest label: this helper runs <b>entirely on your device</b> from your own cards — it is <b>not a live AI model</b> and nothing you type is sent anywhere. It reviews the cards you keep missing, builds memory hooks, and turns your decks into practice questions.</p>
+      <div class="chips">
+        <button class="chip" id="helpMistakes">Explain my mistakes</button>
+        <button class="chip" id="helpTips">Memory tips</button>
+        <button class="chip" id="helpPractice">Practice questions</button>
+        <button class="chip" id="helpPlan">Exam cram plan</button>
+      </div>
+      <div id="helpPlanForm" hidden>
+        <label class="f" for="examDate">Exam date</label>
+        <input type="date" id="examDate">
+        <label class="f" for="examMins">Minutes you can study per day</label>
+        <input type="number" id="examMins" value="20" min="5" max="300">
+        <button class="btn btn-primary" id="makePlan" style="margin-top:14px;width:100%">Build my plan</button>
+      </div>
+      <div class="helpout" id="helpOut"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>Ask about a card</h3>
+      <p class="sub">Type a word from any card and the helper pulls up matching cards with a memory hook for each.</p>
+      <input class="search" id="askInput" type="text" placeholder="e.g. mitochondria, confederation, quadratic…">
+      <button class="btn btn-primary" id="askBtn" style="margin-top:12px;width:100%">Find &amp; explain</button>
+      <div class="helpout" id="askOut"></div>
+    </div>
+  </section>
+
+  <!-- NOTIFICATIONS -->
+  <section class="view" id="view-notifications">
+    <div class="sectionhead" style="margin-top:4px"><h2>Reminders</h2>
+      <button class="btn btn-soft btn-sm" id="markAllRead">Mark all read</button></div>
+    <p class="sub">In-app only — Flashwise never sends push notifications or email. Turn reminders on in Settings and they'll appear here when you open the app.</p>
+    <div class="list" id="notifList" style="margin-top:14px"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="view-settings">
+    <div class="sectionhead" style="margin-top:4px"><h2>Settings</h2></div>
+    <div class="card">
+      <h3>Study</h3>
+      <label class="f" for="goalInput">Daily goal (cards per day)</label>
+      <input type="number" id="goalInput" min="5" max="500" step="5">
+      <div class="toggle"><div><b>Session timer</b><br><span class="sub">Show the 5-minute countdown while studying</span></div>
+        <button class="switch" id="timerToggle" aria-label="Toggle session timer"></button></div>
+      <div class="toggle"><div><b>In-app reminders</b><br><span class="sub">Due cards &amp; streak nudges in the Reminders list</span></div>
+        <button class="switch" id="remindToggle" aria-label="Toggle in-app reminders"></button></div>
+      <label class="f" for="remindTime">Reminder time (shown in-app)</label>
+      <input type="time" id="remindTime">
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>Your data — on this device only</h3>
+      <p class="sub">Decks, cards and progress are saved in this browser on this device. No account, no server, nothing uploaded. Export a backup before switching devices or clearing browser data.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn btn-primary btn-sm" id="exportBtn">⬇ Export decks (JSON)</button>
+        <button class="btn btn-soft btn-sm" id="importBtn">⬆ Import decks</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <button class="btn btn-soft btn-sm" id="restoreBtn">Restore starter decks</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>Free, no account wall</h3>
+      <p class="sub">Flashwise is a free webapp — every deck, quiz and the study helper are included. There is no subscription and nothing to cancel. Add it to your home screen from your browser menu to use it like an app; it keeps working offline after it loads.</p>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>Danger zone</h3>
+      <p class="sub">Erase every deck, card and all progress from this device. This cannot be undone — export first if you want a backup.</p>
+      <button class="btn btn-danger btn-sm" id="resetBtn" style="margin-top:10px">Reset everything…</button>
+    </div>
+  </section>
+
+  <footer class="credit">
+    <b>Drawn by Jhamal Symister</b> · Ajax<br>
+    <a href="mailto:jhamalsymister@gmail.com">jhamalsymister@gmail.com</a> ·
+    <a href="tel:+13658859347">365-885-9347</a><br>
+    Drawing BP-AI-001 Rev. A · Flashwise — learn in short sessions, track your progress.
+  </footer>
+</div>
+
+<nav class="tabbar" aria-label="Main">
+  <nav>
+    <button class="tab on" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
+    <button class="tab" data-go="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="15" height="15" rx="3"/><path d="M8 3h10a3 3 0 0 1 3 3v10"/></svg>Learn</button>
+    <button class="tab" data-go="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Progress</button>
+    <button class="tab" data-go="assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>Assistant</button>
+    <button class="tab" data-go="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Settings</button>
+  </nav>
+</nav>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+var KEY="flashwise_v1";
+function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function todayKey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function mkCard(f,b,h){return{id:uid(),front:f,back:b,hint:h||"",ease:2.5,interval:0,reps:0,lapses:0,due:Date.now(),last:0}}
+function starterDecks(){return[
+ {id:uid(),title:"Biology Basics",desc:"Cells, energy and the building blocks of life — the greatest hits for your next bio test.",level:"beginner",color:"#22a06b",glyph:"🧬",starter:true,createdAt:Date.now(),cards:[
+  mkCard("What organelle is known as the powerhouse of the cell?","The mitochondrion — it produces most of the cell's ATP, its usable energy.","Think: power plant"),
+  mkCard("What molecule carries genetic instructions in most organisms?","DNA (deoxyribonucleic acid), arranged in a double helix of base pairs A–T and C–G.",""),
+  mkCard("What is photosynthesis, in one line?","Plants convert light energy, water and CO₂ into glucose and oxygen: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.",""),
+  mkCard("Which organelle controls what enters and leaves the cell?","The cell membrane (plasma membrane) — it is selectively permeable.",""),
+  mkCard("What are the four bases in DNA?","Adenine (A), thymine (T), cytosine (C) and guanine (G). A pairs with T; C pairs with G.",""),
+  mkCard("What does ATP stand for, and what does it do?","Adenosine triphosphate — the cell's main energy currency, spent to power cellular work.",""),
+  mkCard("What is the difference between mitosis and meiosis?","Mitosis makes 2 identical body cells; meiosis makes 4 genetically varied sex cells with half the chromosomes.","Mitosis = copies, meiosis = mixing"),
+  mkCard("Where does protein synthesis happen?","On ribosomes, which read messenger RNA and link amino acids into proteins.",""),
+  mkCard("What pigment makes plants green and captures light?","Chlorophyll, found in chloroplasts.",""),
+  mkCard("What is an ecosystem?","A community of living organisms interacting with each other and their non-living environment.","")]},
+ {id:uid(),title:"Canadian History",desc:"Confederation to the Charter — key dates and turning points every Canadian student should know.",level:"intermediate",color:"#e5484d",glyph:"🍁",starter:true,createdAt:Date.now(),cards:[
+  mkCard("In what year did Canada become a country, and with which provinces?","1867 — Ontario, Quebec, New Brunswick and Nova Scotia formed the Dominion of Canada on July 1.",""),
+  mkCard("Who was Canada's first prime minister?","Sir John A. Macdonald, who led the first federal government in 1867.",""),
+  mkCard("When did Newfoundland join Confederation?","1949, becoming the tenth province after a close referendum.","Last province to join"),
+  mkCard("What did the Statute of Westminster (1931) do?","It gave Canada full legislative independence from Britain — Parliament in London could no longer make laws for Canada.",""),
+  mkCard("When was the Canadian Charter of Rights and Freedoms adopted?","1982, as part of patriating the Constitution under Prime Minister Pierre Trudeau.",""),
+  mkCard("What was the significance of Vimy Ridge (1917)?","Canadian troops captured the ridge in WWI where others had failed — a defining moment of Canadian national identity.",""),
+  mkCard("When did women first win the federal vote in Canada?","1918 — most women 21+ could vote federally, though Indigenous women were excluded until 1960.",""),
+  mkCard("What year did Canada adopt its current maple leaf flag?","1965 — the red-and-white maple leaf flag was first raised on February 15, 1965.",""),
+  mkCard("Who was the first Canadian in space?","Marc Garneau, who flew aboard the Space Shuttle Challenger in 1984.",""),
+  mkCard("What is the significance of the War of 1812 for Canada?","British North America repelled American invasion attempts, helping shape a distinct Canadian identity separate from the U.S.","")]},
+ {id:uid(),title:"Math Formulas",desc:"The formulas that show up on every exam — geometry, algebra and a little trig.",level:"intermediate",color:"#2f7de1",glyph:"∑",starter:true,createdAt:Date.now(),cards:[
+  mkCard("Area of a circle?","A = πr², where r is the radius.",""),
+  mkCard("Pythagorean theorem?","a² + b² = c², where c is the hypotenuse of a right triangle.",""),
+  mkCard("Quadratic formula?","x = (−b ± √(b² − 4ac)) / 2a, for ax² + bx + c = 0.",""),
+  mkCard("Slope of a line through two points?","m = (y₂ − y₁) / (x₂ − x₁) — rise over run.",""),
+  mkCard("Circumference of a circle?","C = 2πr (or πd, using diameter).",""),
+  mkCard("Area of a triangle?","A = ½ × base × height.",""),
+  mkCard("What is SOH-CAH-TOA?","sin = Opposite/Hypotenuse, cos = Adjacent/Hypotenuse, tan = Opposite/Adjacent.",""),
+  mkCard("Volume of a sphere?","V = (4/3)πr³.",""),
+  mkCard("What does the discriminant b² − 4ac tell you?","Positive: two real roots. Zero: one repeated root. Negative: no real roots.",""),
+  mkCard("Compound interest formula?","A = P(1 + r/n)^(nt) — principal P, rate r, compounded n times a year for t years.","")]}
+]}
+var S=null;
+function freshState(){return{decks:starterDecks(),stats:{totalReviews:0,totalCorrect:0,history:{}},settings:{dailyGoal:20,showTimer:true,reminders:true,reminderTime:"19:00"},notifications:[],seeded:true}}
+function load(){try{var raw=localStorage.getItem(KEY);if(raw){S=JSON.parse(raw);if(S&&S.decks)return}}catch(e){}S=freshState();save()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function allCards(){var out=[];S.decks.forEach(function(d){d.cards.forEach(function(c){out.push({deck:d,card:c})})});return out}
+function dueCards(deck){var now=Date.now();var list=deck?deck.cards.map(function(c){return{deck:deck,card:c}}):allCards();
+  return list.filter(function(x){return x.card.due<=now}).sort(function(a,b){return a.card.due-b.card.due})}
+function masteredPct(cards){if(!cards.length)return 0;var m=cards.filter(function(c){return c.interval>=21}).length;return Math.round(m/cards.length*100)}
+function deckProgress(d){if(!d.cards.length)return 0;var seen=d.cards.filter(function(c){return c.reps>0}).length;
+  return Math.round((seen/d.cards.length*0.5+masteredPct(d.cards)/100*0.5)*100)}
+function streak(){var h=S.stats.history,d=new Date(),n=0;
+  if(!h[todayKey(d)])d.setDate(d.getDate()-1);
+  while(h[todayKey(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");
+  clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},2600)}
+var currentView="home",currentDeckId=null,levelFilter="all";
+function go(view){currentView=view;
+  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="view-"+view)});
+  document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.go===view)});
+  window.scrollTo({top:0});
+  if(view==="home")renderHome();if(view==="learn")renderLearn();if(view==="progress")renderProgress();
+  if(view==="notifications")renderNotifs();if(view==="settings")renderSettings();if(view==="deck")renderDeckDetail();
+  updateBell()}
+document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});
+function deckCardHTML(d){
+  var due=dueCards(d).length,p=deckProgress(d);
+  return '<article class="deck"><div class="top"><div class="glyph" style="background:'+d.color+'22">'+esc(d.glyph||"🃏")+'</div>'+
+  '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="pill pill-level">'+esc(d.level)+'</span>'+
+  (d.starter?'<span class="pill pill-starter">Starter deck</span>':'')+
+  (due?'<span class="pill pill-due">'+due+' due</span>':'')+'</div></div>'+
+  '<h3>'+esc(d.title)+'</h3><p>'+esc(d.desc||"")+'</p>'+
+  '<div class="bar"><i style="width:'+p+'%"></i></div>'+
+  '<div class="deckmeta"><span>'+d.cards.length+' cards</span><span>'+p+'% progress</span></div>'+
+  '<div class="deckactions"><button class="btn btn-primary btn-sm" data-study="'+d.id+'">Study</button>'+
+  '<button class="btn btn-soft btn-sm" data-open="'+d.id+'">Open</button></div></article>'}
+function bindDeckButtons(root){
+  root.querySelectorAll("[data-study]").forEach(function(b){b.onclick=function(){startStudy(b.dataset.study)}});
+  root.querySelectorAll("[data-open]").forEach(function(b){b.onclick=function(){currentDeckId=b.dataset.open;go("deck")}})}
+function renderHome(){
+  var due=dueCards().length,total=allCards().length;
+  var mastered=total?Math.round(allCards().filter(function(x){return x.card.interval>=21}).length/total*100):0;
+  document.getElementById("stDue").textContent=due;
+  document.getElementById("stStreak").textContent=streak()+" 🔥";
+  document.getElementById("stToday").textContent=S.stats.history[todayKey()]||0;
+  document.getElementById("stMastered").textContent=mastered+"%";
+  document.getElementById("heroTitle").textContent=due>0?due+" card"+(due===1?"":"s")+" due — five minutes clears the deck.":"All caught up. Future you says thanks. 🎉";
+  document.getElementById("heroSub").textContent=due>0?
+    "Flip, recall, grade honestly. Spaced repetition brings each card back right before you'd forget it.":
+    "Nothing is due right now. Study ahead, take a quiz, or build a deck for your next exam.";
+  var goal=S.settings.dailyGoal,done=S.stats.history[todayKey()]||0;
+  document.getElementById("goalCard").innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Daily goal</b><span class="sub">'+done+' / '+goal+' cards</span></div>'+
+    '<div class="bar" style="margin-top:10px"><i style="width:'+Math.min(100,goal?done/goal*100:0)+'%"></i></div>'+
+    '<p class="sub" style="margin:10px 0 0">'+(done>=goal?"Goal smashed — streak protected. 🔥":"Just "+(goal-done)+" more to hit today's goal and keep the streak alive.")+'</p>';
+  var sorted=S.decks.slice().sort(function(a,b){return dueCards(b).length-dueCards(a).length}).slice(0,3);
+  var el=document.getElementById("homeDecks");
+  el.innerHTML=sorted.length?sorted.map(deckCardHTML).join(""):'<div class="empty"><span class="big">🃏</span>No decks yet — create your first one in Learn.</div>';
+  bindDeckButtons(el)}
+function renderLearn(){
+  var q=(document.getElementById("deckSearch").value||"").toLowerCase();
+  var list=S.decks.filter(function(d){return(levelFilter==="all"||d.level===levelFilter)&&
+    (d.title+" "+(d.desc||"")).toLowerCase().indexOf(q)>-1});
+  var el=document.getElementById("deckGrid");
+  el.innerHTML=list.length?list.map(deckCardHTML).join(""):
+    '<div class="empty" style="grid-column:1/-1"><span class="big">🔍</span>No decks match. Try another search, or create a new deck.</div>';
+  bindDeckButtons(el)}
+document.getElementById("deckSearch").addEventListener("input",renderLearn);
+document.getElementById("levelChips").addEventListener("click",function(e){
+  var b=e.target.closest("[data-level]");if(!b)return;levelFilter=b.dataset.level;
+  this.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",c===b)});renderLearn()});
+function getDeck(id){return S.decks.find(function(d){return d.id===id})}
+function dueLabel(c){var ms=c.due-Date.now();if(ms<=0)return"Due now";
+  var mins=Math.round(ms/60000);if(mins<60)return"Due in "+mins+"m";
+  var hrs=Math.round(mins/60);if(hrs<24)return"Due in "+hrs+"h";
+  return"Due in "+Math.round(hrs/24)+"d"}
+function renderDeckDetail(){
+  var d=getDeck(currentDeckId),el=document.getElementById("deckDetail");
+  if(!d){el.innerHTML='<div class="empty"><span class="big">🃏</span>That deck is gone.</div>';return}
+  var due=dueCards(d).length;
+  el.innerHTML='<div class="card"><div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">'+
+    '<div class="glyph" style="width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:'+d.color+'22">'+esc(d.glyph||"🃏")+'</div>'+
+    '<div style="flex:1;min-width:200px"><h2 style="font-size:28px">'+esc(d.title)+'</h2><p class="sub" style="margin:6px 0">'+esc(d.desc||"")+'</p>'+
+    '<span class="pill pill-level">'+esc(d.level)+'</span> '+(d.starter?'<span class="pill pill-starter">Starter deck — edit or delete freely</span>':'')+
+    (due?' <span class="pill pill-due">'+due+' due now</span>':'')+'</div></div>'+
+    '<div class="bar" style="margin-top:16px"><i style="width:'+deckProgress(d)+'%"></i></div>'+
+    '<div class="deckmeta" style="margin-top:6px"><span>'+d.cards.length+' cards · '+masteredPct(d.cards)+'% mastered</span><span>'+deckProgress(d)+'% progress</span></div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">'+
+    '<button class="btn btn-primary btn-sm" id="ddStudy">▶ Study due cards</button>'+
+    '<button class="btn btn-soft btn-sm" id="ddStudyAll">Study all</button>'+
+    '<button class="btn btn-soft btn-sm" id="ddQuiz">Quiz me</button>'+
+    '<button class="btn btn-soft btn-sm" id="ddAdd">＋ Add card</button>'+
+    '<button class="btn btn-soft btn-sm" id="ddEdit">Edit deck</button>'+
+    '<button class="btn btn-danger btn-sm" id="ddDelete">Delete deck</button></div></div>'+
+    '<div class="sectionhead"><h2>Cards</h2><span class="sub">'+d.cards.length+' total</span></div>'+
+    '<div class="list">'+(d.cards.length?d.cards.map(function(c){
+      return '<div class="rowitem"><div class="grow"><b>'+esc(c.front)+'</b><span>'+esc(c.back)+'</span><br><span>'+dueLabel(c)+(c.lapses?' · missed '+c.lapses+'×':'')+'</span></div>'+
+      '<button class="btn btn-soft btn-sm" data-editcard="'+c.id+'">Edit</button>'+
+      '<button class="btn btn-danger btn-sm" data-delcard="'+c.id+'">Delete</button></div>'}).join(""):
+      '<div class="empty"><span class="big">✏️</span>No cards yet. Add your first one above.</div>')+'</div>';
+  document.getElementById("ddStudy").onclick=function(){startStudy(d.id)};
+  document.getElementById("ddStudyAll").onclick=function(){startStudy(d.id,true)};
+  document.getElementById("ddQuiz").onclick=function(){startQuiz(d.id)};
+  document.getElementById("ddAdd").onclick=function(){cardForm(d.id,null)};
+  document.getElementById("ddEdit").onclick=function(){deckForm(d)};
+  document.getElementById("ddDelete").onclick=function(){confirmModal("Delete “"+d.title+"”?",
+    "All "+d.cards.length+" cards and their progress will be erased from this device. This cannot be undone.",
+    "Delete deck",function(){S.decks=S.decks.filter(function(x){return x.id!==d.id});save();toast("Deck deleted");go("learn")})};
+  el.querySelectorAll("[data-editcard]").forEach(function(b){b.onclick=function(){cardForm(d.id,b.dataset.editcard)}});
+  el.querySelectorAll("[data-delcard]").forEach(function(b){b.onclick=function(){
+    d.cards=d.cards.filter(function(c){return c.id!==b.dataset.delcard});save();renderDeckDetail();toast("Card deleted")}})}
+/* ---- modal ---- */
+var modal=document.getElementById("modal"),sheet=document.getElementById("sheet");
+function openSheet(html){sheet.innerHTML=html;modal.classList.add("on");
+  var f=sheet.querySelector("input,textarea,select,button");if(f)setTimeout(function(){f.focus()},60)}
+function closeSheet(){modal.classList.remove("on");sheet.innerHTML=""}
+modal.addEventListener("click",function(e){if(e.target===modal)closeSheet()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+function confirmModal(title,body,action,onYes){
+  openSheet('<h2>'+esc(title)+'</h2><p class="sub">'+esc(body)+'</p>'+
+  '<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">'+
+  '<button class="btn btn-danger" id="cfYes" style="flex:1">'+esc(action)+'</button>'+
+  '<button class="btn btn-soft" id="cfNo" style="flex:1">Keep it</button></div>');
+  document.getElementById("cfYes").onclick=function(){closeSheet();onYes()};
+  document.getElementById("cfNo").onclick=closeSheet}
+var COLORS=["#6c3ce9","#22a06b","#e5484d","#2f7de1","#e94f9a","#e8890c","#00a896","#ffc531"];
+var GLYPHS=["🃏","🧬","🍁","∑","🌍","📚","⚗️","🏛️","💻","🎨","🗣️","⚽"];
+function deckForm(existing){
+  var d=existing||{title:"",desc:"",level:"beginner",color:COLORS[0],glyph:"🃏"};
+  openSheet('<h2>'+(existing?"Edit deck":"New deck")+'</h2><p class="sub">One deck per course or exam works best.</p>'+
+  '<label class="f" for="dfTitle">Title</label><input type="text" id="dfTitle" value="'+esc(d.title)+'" placeholder="e.g. Chemistry — Unit 3">'+
+  '<label class="f" for="dfDesc">Description</label><textarea id="dfDesc" placeholder="What is this deck for?">'+esc(d.desc||"")+'</textarea>'+
+  '<label class="f" for="dfLevel">Level</label><select id="dfLevel">'+
+  ["beginner","intermediate","advanced"].map(function(l){return '<option value="'+l+'"'+(d.level===l?" selected":"")+'>'+l[0].toUpperCase()+l.slice(1)+'</option>'}).join("")+'</select>'+
+  '<label class="f">Colour</label><div class="swatches" id="dfColors">'+
+  COLORS.map(function(c){return '<button type="button" class="swatch'+(d.color===c?" on":"")+'" data-color="'+c+'" style="background:'+c+'" aria-label="Colour '+c+'"></button>'}).join("")+'</div>'+
+  '<label class="f">Icon</label><div class="chips" id="dfGlyphs">'+
+  GLYPHS.map(function(g){return '<button type="button" class="chip'+(d.glyph===g?" on":"")+'" data-glyph="'+g+'" style="font-size:18px">'+g+'</button>'}).join("")+'</div>'+
+  '<div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn btn-primary" id="dfSave" style="flex:1">'+(existing?"Save changes":"Create deck")+'</button>'+
+  '<button class="btn btn-soft" id="dfCancel">Cancel</button></div>');
+  var color=d.color,glyph=d.glyph||"🃏";
+  sheet.querySelector("#dfColors").addEventListener("click",function(e){var b=e.target.closest("[data-color]");if(!b)return;
+    color=b.dataset.color;this.querySelectorAll(".swatch").forEach(function(s){s.classList.toggle("on",s===b)})});
+  sheet.querySelector("#dfGlyphs").addEventListener("click",function(e){var b=e.target.closest("[data-glyph]");if(!b)return;
+    glyph=b.dataset.glyph;this.querySelectorAll(".chip").forEach(function(s){s.classList.toggle("on",s===b)})});
+  document.getElementById("dfCancel").onclick=closeSheet;
+  document.getElementById("dfSave").onclick=function(){
+    var title=document.getElementById("dfTitle").value.trim();
+    if(!title){toast("Give your deck a title first");return}
+    if(existing){existing.title=title;existing.desc=document.getElementById("dfDesc").value.trim();
+      existing.level=document.getElementById("dfLevel").value;existing.color=color;existing.glyph=glyph;save();closeSheet();renderDeckDetail();toast("Deck saved")}
+    else{var nd={id:uid(),title:title,desc:document.getElementById("dfDesc").value.trim(),
+      level:document.getElementById("dfLevel").value,color:color,glyph:glyph,starter:false,createdAt:Date.now(),cards:[]};
+      S.decks.unshift(nd);save();closeSheet();currentDeckId=nd.id;go("deck");toast("Deck created — add your first card")}}}
+document.getElementById("newDeckBtn").onclick=function(){deckForm(null)};
+function cardForm(deckId,cardId){
+  var d=getDeck(deckId);if(!d)return;
+  var c=cardId?d.cards.find(function(x){return x.id===cardId}):null;
+  openSheet('<h2>'+(c?"Edit card":"Add a card")+'</h2><p class="sub">Front = the prompt. Back = the answer you must recall. Short beats thorough.</p>'+
+  '<label class="f" for="cfFront">Front (question)</label><textarea id="cfFront" placeholder="e.g. What year did Canada become a country?">'+esc(c?c.front:"")+'</textarea>'+
+  '<label class="f" for="cfBack">Back (answer)</label><textarea id="cfBack" placeholder="e.g. 1867">'+esc(c?c.back:"")+'</textarea>'+
+  '<label class="f" for="cfHint">Hint (optional)</label><input type="text" id="cfHint" value="'+esc(c?c.hint||"":"")+'" placeholder="A nudge, not the answer">'+
+  '<div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn btn-primary" id="cfSave" style="flex:1">'+(c?"Save card":"Add card")+'</button>'+
+  (c?'':'<button class="btn btn-soft" id="cfSaveMore">Add &amp; another</button>')+
+  '<button class="btn btn-soft" id="cfCancel">Cancel</button></div>');
+  function doSave(again){
+    var f=document.getElementById("cfFront").value.trim(),b=document.getElementById("cfBack").value.trim();
+    if(!f||!b){toast("Both front and back are needed");return false}
+    if(c){c.front=f;c.back=b;c.hint=document.getElementById("cfHint").value.trim()}
+    else d.cards.push(mkCard(f,b,document.getElementById("cfHint").value.trim()));
+    save();toast(c?"Card saved":"Card added to "+d.title);
+    if(again){document.getElementById("cfFront").value="";document.getElementById("cfBack").value="";
+      document.getElementById("cfHint").value="";document.getElementById("cfFront").focus()}
+    else{closeSheet();renderDeckDetail()}
+    return true}
+  document.getElementById("cfSave").onclick=function(){doSave(false)};
+  var more=document.getElementById("cfSaveMore");if(more)more.onclick=function(){doSave(true)};
+  document.getElementById("cfCancel").onclick=function(){closeSheet();renderDeckDetail()}}
+</script>
+<script>
+"use strict";
+/* ---- spaced repetition (SM-2 style) ---- */
+function gradeCard(c,g){
+  var day=86400000;
+  if(g==="again"){c.lapses++;c.reps=0;c.ease=Math.max(1.3,c.ease-0.2);c.interval=0;c.due=Date.now()+10*60000}
+  else if(g==="hard"){c.ease=Math.max(1.3,c.ease-0.15);c.interval=c.reps===0?1:Math.max(1,Math.round(c.interval*1.2));c.reps++;c.due=Date.now()+c.interval*day}
+  else if(g==="good"){c.interval=c.reps===0?1:(c.reps===1?3:Math.round(c.interval*c.ease));c.reps++;c.due=Date.now()+c.interval*day}
+  else{c.ease=Math.min(2.8,c.ease+0.15);c.interval=c.reps===0?4:Math.max(4,Math.round(c.interval*c.ease*1.3));c.reps++;c.due=Date.now()+c.interval*day}
+  c.last=Date.now();
+  S.stats.totalReviews++;if(g!=="again")S.stats.totalCorrect++;
+  var k=todayKey();S.stats.history[k]=(S.stats.history[k]||0)+1;save()}
+function intervalLabel(c,g){
+  if(g==="again")return"10 min";
+  if(g==="hard")return(c.reps===0?1:Math.max(1,Math.round(c.interval*1.2)))+"d";
+  if(g==="good")return(c.reps===0?1:(c.reps===1?3:Math.round(c.interval*c.ease)))+"d";
+  return(c.reps===0?4:Math.max(4,Math.round(c.interval*c.ease*1.3)))+"d"}
+/* ---- study session ---- */
+var session=null,timerInt=null;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function startStudy(deckId,all){
+  var queue;
+  if(deckId){var d=getDeck(deckId);if(!d)return;
+    queue=all?shuffle(d.cards.slice()).map(function(c){return{deck:d,card:c}}):dueCards(d);
+    if(!queue.length){toast("Nothing due in "+d.title+" — studying all cards instead");
+      queue=shuffle(d.cards.slice()).map(function(c){return{deck:d,card:c}})}}
+  else{queue=dueCards();
+    if(!queue.length){queue=shuffle(allCards()).slice(0,20);
+      if(queue.length)toast("Nothing due — here's a mixed review of 20")}}
+  if(!queue.length){toast("Add a deck with cards first");go("learn");return}
+  session={queue:queue,idx:0,done:0,again:0,total:queue.length,flipped:false,secs:300,deckId:deckId||null};
+  go("study");startTimer();renderStudyCard()}
+function startTimer(){clearInterval(timerInt);
+  var el=document.getElementById("studyTimer");
+  el.style.display=S.settings.showTimer?"":"none";
+  function tick(){if(!session)return;var m=Math.floor(session.secs/60),s=session.secs%60;
+    el.textContent=m+":"+String(s).padStart(2,"0");
+    el.style.color=session.secs<=30?"var(--again)":""}
+  tick();
+  timerInt=setInterval(function(){if(!session){clearInterval(timerInt);return}
+    if(session.secs>0){session.secs--;tick()}
+    else{clearInterval(timerInt);toast("⏰ Five minutes up — finish this card or end the session")}},1000)}
+function renderStudyCard(){
+  var area=document.getElementById("studyArea");
+  document.getElementById("studyBar").style.width=(session.total?session.done/session.total*100:0)+"%";
+  if(session.idx>=session.queue.length){finishSession();return}
+  var item=session.queue[session.idx],c=item.card;
+  session.flipped=false;
+  document.getElementById("studyMeta").textContent=item.deck.title+" · card "+(session.done+1)+" of "+session.total+(session.again?" · "+session.again+" to retry":"");
+  area.innerHTML='<div class="flip" id="flipCard" role="button" tabindex="0" aria-label="Flashcard. Activate to flip."><div class="flip-inner">'+
+    '<div class="face front"><span class="tag">Question · tap to flip</span><div class="q">'+esc(c.front)+'</div>'+
+    (c.hint?'<div class="hint">Hint: '+esc(c.hint)+'</div>':'')+'</div>'+
+    '<div class="face back"><span class="tag">Answer</span><div class="q" style="font-size:clamp(20px,4.5vw,28px)">'+esc(c.back)+'</div>'+
+    '<div class="hint">How well did you recall it?</div></div></div></div>'+
+    '<div id="gradeRow" style="visibility:hidden"><div class="grades">'+
+    '<button class="grade g-again" data-grade="again">Again<small>'+intervalLabel(c,"again")+'</small></button>'+
+    '<button class="grade g-hard" data-grade="hard">Hard<small>'+intervalLabel(c,"hard")+'</small></button>'+
+    '<button class="grade g-good" data-grade="good">Good<small>'+intervalLabel(c,"good")+'</small></button>'+
+    '<button class="grade g-easy" data-grade="easy">Easy<small>'+intervalLabel(c,"easy")+'</small></button></div>'+
+    '<p class="sub" style="text-align:center;margin-top:10px">Keys: Space flips · 1 Again · 2 Hard · 3 Good · 4 Easy</p></div>';
+  var flip=document.getElementById("flipCard");
+  function doFlip(){if(session.flipped)return;session.flipped=true;flip.classList.add("flipped");
+    document.getElementById("gradeRow").style.visibility="visible"}
+  flip.onclick=doFlip;
+  flip.onkeydown=function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();doFlip()}};
+  area.querySelectorAll("[data-grade]").forEach(function(b){b.onclick=function(){applyGrade(b.dataset.grade)}})}
+function applyGrade(g){
+  if(!session||!session.flipped)return;
+  var item=session.queue[session.idx];
+  gradeCard(item.card,g);
+  if(g==="again"){session.again++;session.queue.push(item);session.total++}
+  session.done++;session.idx++;
+  if(session.idx>=session.queue.length)finishSession();else renderStudyCard()}
+function finishSession(){
+  clearInterval(timerInt);
+  var reviewed=session.done,retries=session.again;
+  document.getElementById("studyBar").style.width="100%";
+  document.getElementById("studyMeta").textContent="";
+  document.getElementById("studyArea").innerHTML='<div class="card" style="max-width:560px;margin:24px auto;text-align:center">'+
+    '<div style="font-size:54px">🎉</div><h2 style="font-size:30px">Session complete!</h2>'+
+    '<p class="sub">You reviewed <b>'+reviewed+' cards</b>'+(retries?' ('+retries+' needed a retry — those come back in 10 minutes)':' with no retries')+
+    '. Streak: <b>'+streak()+' day'+(streak()===1?"":"s")+' 🔥</b></p>'+
+    '<p class="sub">'+dueCards().length+' cards still due today across all decks.</p>'+
+    '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">'+
+    '<button class="btn btn-primary" id="fsAgain">Study more</button>'+
+    '<button class="btn btn-soft" data-go="progress">See progress</button>'+
+    '<button class="btn btn-soft" data-go="home">Home</button></div></div>';
+  session=null;
+  var again=document.getElementById("fsAgain");
+  if(again)again.onclick=function(){startStudy(null)};
+  maybeNotify()}
+document.getElementById("quitStudy").onclick=function(){clearInterval(timerInt);session=null;go("home")};
+document.getElementById("heroStudy").onclick=function(){startStudy(null)};
+document.addEventListener("keydown",function(e){
+  if(currentView!=="study"||!session)return;
+  if(e.key===" "&&!session.flipped){e.preventDefault();var f=document.getElementById("flipCard");if(f)f.click()}
+  var map={"1":"again","2":"hard","3":"good","4":"easy"};
+  if(map[e.key]&&session.flipped)applyGrade(map[e.key])});
+/* ---- quiz ---- */
+var quiz=null;
+function startQuiz(deckId){
+  var pool;
+  if(deckId){var d=getDeck(deckId);if(!d||d.cards.length<4){toast("A quiz needs a deck with at least 4 cards");return}
+    pool=d.cards.map(function(c){return{deck:d,card:c}})}
+  else{pool=allCards().filter(function(x){return x.deck.cards.length>=4});
+    if(pool.length<4){toast("Add more cards first — quizzes need 4+ cards in a deck");return}}
+  var qs=shuffle(pool.slice()).slice(0,Math.min(10,pool.length)).map(function(item){
+    var others=shuffle(item.deck.cards.filter(function(c){return c.id!==item.card.id})).slice(0,3);
+    var opts=shuffle([item.card].concat(others));
+    return{item:item,opts:opts}});
+  quiz={qs:qs,idx:0,score:0,answered:false};
+  go("quiz");renderQuiz()}
+function renderQuiz(){
+  var area=document.getElementById("quizArea");
+  document.getElementById("quizBar").style.width=(quiz.qs.length?quiz.idx/quiz.qs.length*100:0)+"%";
+  document.getElementById("quizScore").textContent=quiz.score+" ✓";
+  if(quiz.idx>=quiz.qs.length){
+    var pct=Math.round(quiz.score/quiz.qs.length*100);
+    area.innerHTML='<div class="card" style="text-align:center"><div style="font-size:54px">'+(pct>=80?"🏆":pct>=50?"💪":"🌱")+'</div>'+
+      '<h2 style="font-size:30px">'+quiz.score+" / "+quiz.qs.length+" — "+pct+'%</h2>'+
+      '<p class="sub">'+(pct>=80?"Exam-ready. Keep the streak going with a study session.":pct>=50?"Solid. A quick study session will lock in the misses.":"Everyone starts somewhere — flip through the deck, then quiz again.")+'</p>'+
+      '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">'+
+      '<button class="btn btn-primary" id="qzAgain">Quiz again</button><button class="btn btn-soft" data-go="home">Home</button></div></div>';
+    document.getElementById("qzAgain").onclick=function(){startQuiz(null)};
+    quiz=null;return}
+  var q=quiz.qs[quiz.idx];quiz.answered=false;
+  area.innerHTML='<p class="sub" style="text-align:center">'+esc(q.item.deck.title)+' · question '+(quiz.idx+1)+' of '+quiz.qs.length+'</p>'+
+    '<div class="card" style="text-align:center;margin-bottom:16px"><div class="q display" style="font-size:clamp(22px,5vw,30px);font-weight:700">'+esc(q.item.card.front)+'</div></div>'+
+    q.opts.map(function(o,i){return '<button class="quizopt" data-opt="'+o.id+'">'+esc(o.back)+'</button>'}).join("")+
+    '<div id="quizFeed"></div>';
+  area.querySelectorAll("[data-opt]").forEach(function(b){b.onclick=function(){
+    if(quiz.answered)return;quiz.answered=true;
+    var right=b.dataset.opt===q.item.card.id;
+    if(right)quiz.score++;
+    area.querySelectorAll("[data-opt]").forEach(function(x){
+      if(x.dataset.opt===q.item.card.id)x.classList.add("right");
+      else if(x===b)x.classList.add("wrong")});
+    document.getElementById("quizScore").textContent=quiz.score+" ✓";
+    document.getElementById("quizFeed").innerHTML='<div class="helpout" style="margin-top:6px">'+
+      (right?"✅ <b>Correct!</b> ":"❌ <b>Not quite.</b> The answer is: <b>"+esc(q.item.card.back)+"</b>")+
+      (q.item.card.hint?'<br><span class="sub">Hint for next time: '+esc(q.item.card.hint)+'</span>':'')+
+      '</div><button class="btn btn-primary" id="qzNext" style="width:100%;margin-top:12px">'+(quiz.idx+1>=quiz.qs.length?"See my score":"Next question →")+'</button>';
+    document.getElementById("qzNext").onclick=function(){quiz.idx++;renderQuiz()}}})}
+document.getElementById("quitQuiz").onclick=function(){quiz=null;go("home")};
+document.getElementById("heroQuiz").onclick=function(){startQuiz(null)};
+/* ---- progress ---- */
+function renderProgress(){
+  var total=allCards().length,due=dueCards().length;
+  var mastered=allCards().filter(function(x){return x.card.interval>=21}).length;
+  var retention=S.stats.totalReviews?Math.round(S.stats.totalCorrect/S.stats.totalReviews*100):0;
+  document.getElementById("progStats").innerHTML=
+    '<div class="stat"><div class="num">'+streak()+' 🔥</div><div class="lbl">Day streak</div></div>'+
+    '<div class="stat"><div class="num">'+S.stats.totalReviews+'</div><div class="lbl">Total reviews</div></div>'+
+    '<div class="stat"><div class="num">'+retention+'%</div><div class="lbl">Recall rate</div></div>'+
+    '<div class="stat"><div class="num">'+mastered+'/'+total+'</div><div class="lbl">Mastered cards</div></div>';
+  var days=[],max=1;
+  for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);
+    var n=S.stats.history[todayKey(d)]||0;max=Math.max(max,n);
+    days.push({label:"SMTWTFS"[d.getDay()],n:n,today:i===0})}
+  document.getElementById("weekChart").innerHTML=days.map(function(x){
+    return '<div class="col'+(x.today?" today":"")+'"><small>'+x.n+'</small><div class="colbar" style="height:'+Math.max(5,x.n/max*78)+'px"></div><small>'+x.label+'</small></div>'}).join("");
+  document.getElementById("progDecks").innerHTML=S.decks.length?S.decks.map(function(d){
+    return '<div class="rowitem"><div class="grow"><b>'+esc(d.glyph||"🃏")+' '+esc(d.title)+'</b>'+
+    '<span>'+d.cards.length+' cards · '+dueCards(d).length+' due · '+masteredPct(d.cards)+'% mastered</span>'+
+    '<div class="bar" style="margin-top:8px"><i style="width:'+deckProgress(d)+'%"></i></div></div>'+
+    '<button class="btn btn-soft btn-sm" data-progstudy="'+d.id+'">Study</button></div>'}).join(""):
+    '<div class="empty"><span class="big">🃏</span>No decks yet.</div>';
+  document.querySelectorAll("[data-progstudy]").forEach(function(b){b.onclick=function(){startStudy(b.dataset.progstudy)}});
+  var weak=allCards().filter(function(x){return x.card.lapses>0})
+    .sort(function(a,b){return b.card.lapses-a.card.lapses}).slice(0,8);
+  document.getElementById("progWeak").innerHTML=weak.length?weak.map(function(x){
+    return '<div class="rowitem"><div class="grow"><b>'+esc(x.card.front)+'</b><span>'+esc(x.deck.title)+' · missed '+x.card.lapses+'× · '+dueLabel(x.card)+'</span></div></div>'}).join(""):
+    '<div class="card"><b>Nothing flagged yet.</b><p class="sub" style="margin:6px 0 0">Cards you grade “Again” will show up here so you can target them. The Assistant can explain them, too.</p></div>'}
+/* ---- assistant (on-device, honest) ---- */
+function memoryHook(c){
+  var words=c.back.replace(/[^A-Za-zÀ-ÿ0-9 ]/g," ").split(/\s+/).filter(function(w){return w.length>2}).slice(0,6);
+  var initials=words.map(function(w){return w[0].toUpperCase()}).join("");
+  var hooks=[];
+  if(initials.length>=3)hooks.push("Initials hook: the answer starts <b>"+esc(initials)+"</b> — say the letters, then rebuild the phrase.");
+  hooks.push("Picture it: imagine the answer written huge on your classroom wall, in a silly colour. Absurd images stick.");
+  hooks.push("Teach it: explain “"+esc(c.front.replace(/\?$/,""))+"” out loud in one sentence, as if to a friend. If you can teach it, you know it.");
+  return hooks}
+function weakCards(){return allCards().filter(function(x){return x.card.lapses>0||(x.card.reps>0&&x.card.interval<3)})
+  .sort(function(a,b){return b.card.lapses-a.card.lapses})}
+document.getElementById("helpMistakes").onclick=function(){
+  document.getElementById("helpPlanForm").hidden=true;
+  var weak=weakCards().slice(0,6),out=document.getElementById("helpOut");
+  if(!weak.length){out.innerHTML="<b>No mistakes on record yet.</b> Study a session and grade honestly — anything you mark “Again” lands here with an explanation and a memory hook.";return}
+  out.innerHTML="<b>Your trickiest cards, explained:</b><ul style='padding-left:20px;margin:10px 0'>"+
+    weak.map(function(x){return "<li><b>"+esc(x.card.front)+"</b> ("+esc(x.deck.title)+")<br>Answer: <b>"+esc(x.card.back)+"</b>"+
+      (x.card.hint?"<br>Hint you saved: "+esc(x.card.hint):"")+"<br>"+memoryHook(x.card)[0]+"</li>"}).join("")+
+    "</ul>These return sooner in your schedule automatically — that's the system working, not failing."};
+document.getElementById("helpTips").onclick=function(){
+  document.getElementById("helpPlanForm").hidden=true;
+  var pool=weakCards().slice(0,3);
+  if(!pool.length)pool=shuffle(allCards()).slice(0,3);
+  document.getElementById("helpOut").innerHTML="<b>Memory tips that actually work:</b><ul style='padding-left:20px;margin:10px 0'>"+
+    "<li><b>Recall, don't re-read.</b> Cover the answer and force your brain to produce it. Struggle is the signal that builds memory.</li>"+
+    "<li><b>Space it out.</b> Three 5-minute sessions across a day beat one 15-minute cram — that's why due dates exist.</li>"+
+    "<li><b>Sleep on it.</b> Reviewing right before sleep helps consolidation. A short evening session is high-value.</li>"+
+    "<li><b>Mix decks.</b> Interleaving subjects feels harder but transfers better to exam day.</li></ul>"+
+    (pool.length?"<b>Hooks for cards in your decks:</b><ul style='padding-left:20px;margin:10px 0'>"+
+    pool.map(function(x){return "<li><b>"+esc(x.card.front)+"</b><br>"+memoryHook(x.card).join("<br>")+"</li>"}).join("")+"</ul>":"")};
+document.getElementById("helpPractice").onclick=function(){
+  document.getElementById("helpPlanForm").hidden=true;
+  var pool=shuffle(allCards()).slice(0,5),out=document.getElementById("helpOut");
+  if(!pool.length){out.innerHTML="Add some cards first — practice questions are built from your own decks.";return}
+  out.innerHTML="<b>Practice round</b> — answer out loud, then tap to reveal:<div style='margin-top:12px'>"+
+    pool.map(function(x,i){return '<div class="rowitem" style="margin-bottom:8px"><div class="grow"><b>'+(i+1)+'. '+esc(x.card.front)+'</b>'+
+      '<span class="sub">'+esc(x.deck.title)+'</span><div class="ans" hidden style="margin-top:6px">✅ '+esc(x.card.back)+'</div></div>'+
+      '<button class="btn btn-soft btn-sm reveal">Reveal</button></div>'}).join("")+"</div>";
+  out.querySelectorAll(".reveal").forEach(function(b){b.onclick=function(){
+    var a=b.parentElement.querySelector(".ans");a.hidden=!a.hidden;b.textContent=a.hidden?"Reveal":"Hide"}})};
+document.getElementById("helpPlan").onclick=function(){
+  document.getElementById("helpPlanForm").hidden=false;
+  var d=new Date();d.setDate(d.getDate()+7);
+  document.getElementById("examDate").value=todayKey(d);
+  document.getElementById("helpOut").innerHTML="Tell me the exam date and your daily minutes — I'll spread your due cards and weak spots across the days left."};
+document.getElementById("makePlan").onclick=function(){
+  var val=document.getElementById("examDate").value;
+  var mins=Math.max(5,parseInt(document.getElementById("examMins").value,10)||20);
+  var out=document.getElementById("helpOut");
+  if(!val){out.innerHTML="Pick an exam date first.";return}
+  var exam=new Date(val+"T12:00:00"),now=new Date();
+  var days=Math.max(0,Math.ceil((exam-now)/86400000));
+  var total=allCards().length,due=dueCards().length,weak=weakCards().length;
+  var perDay=days>0?Math.ceil(total/Math.max(1,days)):total;
+  var capacity=Math.round(mins*4);
+  out.innerHTML="<b>Your cram plan</b><ul style='padding-left:20px;margin:10px 0'>"+
+    "<li><b>"+(days===0?"Exam is today":days+" day"+(days===1?"":"s")+" to go")+"</b> · "+total+" cards across "+S.decks.length+" decks · "+due+" due now · "+weak+" weak spots.</li>"+
+    "<li>At ~4 cards a minute, "+mins+" min/day covers about <b>"+capacity+" reviews a day</b>. You need roughly <b>"+perDay+" new-or-due cards a day</b> to cycle everything before the exam.</li>"+
+    (capacity>=perDay?"<li>✅ That fits. Do one session in the morning (due cards) and one in the evening (weak spots).</li>":
+      "<li>⚠️ That's tight. Prioritize: due cards first, then weak spots, then new cards. Consider adding a second short session rather than one long one.</li>")+
+    "<li><b>Last 24 hours:</b> no new cards. Only due + weak, then sleep — memory consolidates overnight.</li>"+
+    "<li><b>Exam morning:</b> one light 5-minute flip-through of weak spots, then stop. Confidence beats cramming.</li></ul>"};
+document.getElementById("askBtn").onclick=function(){
+  var q=document.getElementById("askInput").value.trim().toLowerCase(),out=document.getElementById("askOut");
+  if(!q){out.innerHTML="Type a word from a card you're stuck on.";return}
+  var hits=allCards().filter(function(x){return(x.card.front+" "+x.card.back+" "+x.deck.title).toLowerCase().indexOf(q)>-1}).slice(0,5);
+  if(!hits.length){out.innerHTML="No card mentions “"+esc(q)+"” yet. Add it as a card in Learn — writing the question yourself is half the learning.";return}
+  out.innerHTML=hits.map(function(x){return "<div style='margin-bottom:14px'><b>"+esc(x.card.front)+"</b> <span class='sub'>("+esc(x.deck.title)+")</span><br>"+
+    "Answer: <b>"+esc(x.card.back)+"</b><br>"+memoryHook(x.card).join("<br>")+"</div>"}).join("")};
+/* ---- notifications ---- */
+function updateBell(){
+  var unread=S.notifications.filter(function(n){return!n.read}).length;
+  document.getElementById("bellDot").hidden=unread===0}
+function maybeNotify(){
+  if(!S.settings.reminders)return;
+  var due=dueCards().length,k=todayKey();
+  var has=S.notifications.some(function(n){return n.day===k&&n.kind==="due"});
+  if(due>0&&!has){S.notifications.unshift({id:uid(),kind:"due",day:k,read:false,at:Date.now(),
+    title:due+" cards due today",body:"A five-minute session at "+S.settings.reminderTime+" keeps your "+streak()+"-day streak alive."});save()}
+  var goal=S.settings.dailyGoal,done=S.stats.history[k]||0;
+  var hasGoal=S.notifications.some(function(n){return n.day===k&&n.kind==="goal"});
+  if(done>=goal&&!hasGoal){S.notifications.unshift({id:uid(),kind:"goal",day:k,read:false,at:Date.now(),
+    title:"Daily goal smashed 🎉",body:"You reviewed "+done+" cards today. Tomorrow's due cards will be waiting."});save()}
+  updateBell()}
+function renderNotifs(){
+  maybeNotify();
+  var el=document.getElementById("notifList");
+  el.innerHTML=S.notifications.length?S.notifications.slice(0,30).map(function(n){
+    return '<div class="rowitem" style="'+(n.read?"opacity:.65":"")+'"><div style="font-size:24px">'+(n.kind==="goal"?"🎉":"⏰")+'</div>'+
+    '<div class="grow"><b>'+esc(n.title)+'</b><span>'+esc(n.body)+'</span><br><span>'+new Date(n.at).toLocaleDateString(undefined,{month:"short",day:"numeric"})+'</span></div>'+
+    (n.read?"":'<button class="btn btn-soft btn-sm" data-read="'+n.id+'">Read</button>')+'</div>'}).join(""):
+    '<div class="empty"><span class="big">🔔</span>All quiet. Reminders about due cards and streaks will appear here.</div>';
+  el.querySelectorAll("[data-read]").forEach(function(b){b.onclick=function(){
+    var n=S.notifications.find(function(x){return x.id===b.dataset.read});if(n)n.read=true;save();renderNotifs()}})}
+document.getElementById("bellBtn").onclick=function(){go("notifications")};
+document.getElementById("markAllRead").onclick=function(){
+  S.notifications.forEach(function(n){n.read=true});save();renderNotifs();updateBell()};
+/* ---- settings ---- */
+function renderSettings(){
+  document.getElementById("goalInput").value=S.settings.dailyGoal;
+  document.getElementById("remindTime").value=S.settings.reminderTime;
+  document.getElementById("timerToggle").classList.toggle("on",!!S.settings.showTimer);
+  document.getElementById("remindToggle").classList.toggle("on",!!S.settings.reminders)}
+document.getElementById("goalInput").addEventListener("change",function(){
+  S.settings.dailyGoal=Math.min(500,Math.max(5,parseInt(this.value,10)||20));save();toast("Daily goal set to "+S.settings.dailyGoal)});
+document.getElementById("remindTime").addEventListener("change",function(){
+  S.settings.reminderTime=this.value||"19:00";save();toast("Reminder time saved")});
+document.getElementById("timerToggle").onclick=function(){
+  S.settings.showTimer=!S.settings.showTimer;save();renderSettings()};
+document.getElementById("remindToggle").onclick=function(){
+  S.settings.reminders=!S.settings.reminders;save();renderSettings();
+  toast(S.settings.reminders?"In-app reminders on":"Reminders off — no nudges, ever")};
+document.getElementById("exportBtn").onclick=function(){
+  var payload={app:"Flashwise",version:1,exportedAt:new Date().toISOString(),
+    credit:"Drawn by Jhamal Symister · jhamalsymister@gmail.com · 365-885-9347 · Ajax",
+    decks:S.decks,stats:S.stats,settings:S.settings};
+  var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="flashwise-decks-"+todayKey()+".json";document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400);
+  toast("Decks exported — keep that file safe")};
+document.getElementById("importBtn").onclick=function(){document.getElementById("importFile").click()};
+document.getElementById("importFile").addEventListener("change",function(){
+  var file=this.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{var data=JSON.parse(reader.result);
+      var decks=Array.isArray(data)?data:data.decks;
+      if(!Array.isArray(decks)||!decks.length)throw new Error("no decks");
+      var clean=decks.filter(function(d){return d&&d.title&&Array.isArray(d.cards)}).map(function(d){
+        return{id:uid(),title:String(d.title),desc:String(d.desc||""),
+          level:["beginner","intermediate","advanced"].indexOf(d.level)>-1?d.level:"beginner",
+          color:/^#[0-9a-fA-F]{6}$/.test(d.color||"")?d.color:"#6c3ce9",glyph:String(d.glyph||"🃏").slice(0,4),
+          starter:!!d.starter,createdAt:Date.now(),
+          cards:d.cards.filter(function(c){return c&&c.front&&c.back}).map(function(c){
+            var nc=mkCard(String(c.front),String(c.back),String(c.hint||""));
+            if(typeof c.ease==="number")nc.ease=Math.min(2.8,Math.max(1.3,c.ease));
+            if(typeof c.interval==="number")nc.interval=Math.max(0,c.interval);
+            if(typeof c.reps==="number")nc.reps=Math.max(0,c.reps);
+            if(typeof c.lapses==="number")nc.lapses=Math.max(0,c.lapses);
+            if(typeof c.due==="number")nc.due=c.due;
+            return nc})}});
+      if(!clean.length)throw new Error("no valid decks");
+      S.decks=clean.concat(S.decks);save();
+      toast("Imported "+clean.length+" deck"+(clean.length===1?"":"s"));go("learn")}
+    catch(e){toast("That file doesn't look like a Flashwise export")}};
+  reader.readAsText(file);this.value=""});
+document.getElementById("restoreBtn").onclick=function(){
+  var have=S.decks.map(function(d){return d.title});
+  var missing=starterDecks().filter(function(d){return have.indexOf(d.title)===-1});
+  if(!missing.length){toast("Starter decks are already here");return}
+  S.decks=S.decks.concat(missing);save();toast("Restored "+missing.length+" starter deck"+(missing.length===1?"":"s"));go("learn")};
+document.getElementById("resetBtn").onclick=function(){
+  confirmModal("Reset everything?","Every deck, card, streak and setting on this device will be erased and replaced with fresh starter decks. Export first if you want a backup.",
+    "Erase everything",function(){S=freshState();save();toast("Fresh start — starter decks restored");go("home")})};
+/* ---- init ---- */
+load();renderHome();maybeNotify();updateBell();
+</script>
+</body>
+</html>

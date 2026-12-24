@@ -1,0 +1,9 @@
+# Flashwise
+
+Playful flashcard webapp for students cramming for exams: decks per course, five-minute spaced-repetition sessions, quiz mode, progress and streaks. Free, no account, data saved only on your device.
+
+Open `index.html` in a browser, or serve this folder with any static host.
+
+Drawn by Jhamal Symister · jhamalsymister@gmail.com · 365-885-9347 · Ajax
+
+© 2026 Jhamal Eric Micheal Symister. Licensed under GNU GPL v2.0 (see repository licence).
