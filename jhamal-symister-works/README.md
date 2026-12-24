@@ -19,6 +19,7 @@ Recent works:
 ## Blueprints
 
 - `blueprints/quadcopter-maglev-lift/` — Quadcopter Maglev Lift engineering blueprint (DXF for AutoCAD/Fusion 360 + notes). Drawn by Jhamal Symister, Welding Technician (Welding Technology diploma). Design study only — check local laws and safety standards before building or flying anything.
+- `blueprints/rogers-centre-legal-plan/` — Rogers Centre legal plan blueprint: original schematic sheets, renovation overlay, advancement zones, and Toronto/Ontario compliance roadmap. Drawn by Jhamal Symister. Unofficial design study — not for construction or permit, and not affiliated with the stadium owner or operator.
 
 ## Code
 
