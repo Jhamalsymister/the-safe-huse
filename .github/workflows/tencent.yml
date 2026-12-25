@@ -37,7 +37,7 @@ jobs:
     steps:
 
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
     # Build
     - name: Build Docker image
@@ -59,7 +59,7 @@ jobs:
         chmod u+x ./kustomize
 
     - name: Set up ~/.kube/config for connecting TKE cluster
-      uses: TencentCloud/tke-cluster-credential-action@v1
+      uses: TencentCloud/tke-cluster-credential-action@b1071cab5dd4cebc26a6b7905cb42ac66156b29e # v1
       with:
         secret_id: ${{ secrets.TENCENT_CLOUD_SECRET_ID }}
         secret_key: ${{ secrets.TENCENT_CLOUD_SECRET_KEY }}
