@@ -102,9 +102,12 @@ def main():
           "interval, LE Secure Connections pairing, bonding, RPA privacy.")
 
     # checks
-    assert vox_file_bytes(197) == 1884
-    assert abs(transfer_seconds(792_288, 2_000_000) - 4.88) < 0.1
-    assert chunks_needed(1884)[0] == 8
+    if not vox_file_bytes(197) == 1884:
+        raise AssertionError
+    if not abs(transfer_seconds(792_288, 2_000_000) - 4.88) < 0.1:
+        raise AssertionError
+    if not chunks_needed(1884)[0] == 8:
+        raise AssertionError
     print("\nAll checks passed.")
 
 if __name__ == "__main__":
