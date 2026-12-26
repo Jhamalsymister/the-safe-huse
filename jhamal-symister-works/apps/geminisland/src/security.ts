@@ -322,31 +322,18 @@ function resolveVisitorDayKey(request: Request): string {
   return formatDayKeyInTz(Date.now(), tz);
 }
 
-export async function resolveVisitorIdentity(
-  request: Request,
-  env: AppEnv,
-  remoteAddress?: string | null,
-): Promise<{
+export type VisitorIdentity = {
   ipHash: string;
   cookieId: string;
   dayKey: string;
   visitorToken: string;
   setCookieHeader?: string;
-}> {
-  const isHttps =
-    new URL(request.url).protocol === "https:" ||
-    request.headers.get("x-forwarded-proto") === "https";
-  const secret = getRuntimeHmacSecret(env);
+};
 
-  const dayKey = resolveVisitorDayKey(request);
-  const trustedIp = extractTrustedClientIp(
-    request.headers.get("x-forwarded-for"),
-    remoteAddress,
-  );
-
-  const normalizedIp = normalizeClientIp(trustedIp);
-  const ipHash = hmacSha256Hex(secret, `ip:${normalizedIp}`).slice(0, 32);
-
+function readVerifiedVisitorToken(
+  request: Request,
+  secret: string,
+): { cookieId: string; visitorToken: string } | null {
   const cookies = parseCookies(request.headers.get("Cookie"));
   const headerToken = request.headers.get("X-Meadow-Visitor")?.trim();
   const candidates = [
@@ -363,14 +350,68 @@ export async function resolveVisitorIdentity(
     const expectedFull = hmacSha256Hex(secret, `cid:${cid}`);
     const expected = sig.length === 28 ? expectedFull.slice(0, 28) : expectedFull.slice(0, 32);
     if (safeEqualStrings(sig, expected)) {
-      const canonicalToken = `${cid}.${expectedFull.slice(0, 32)}`;
       return {
-        ipHash,
         cookieId: cid,
-        dayKey,
-        visitorToken: canonicalToken,
+        visitorToken: `${cid}.${expectedFull.slice(0, 32)}`,
       };
     }
+  }
+  return null;
+}
+
+function visitorNetworkIdentity(
+  request: Request,
+  env: AppEnv,
+  remoteAddress?: string | null,
+): { ipHash: string; dayKey: string; secret: string } {
+  const secret = getRuntimeHmacSecret(env);
+  const dayKey = resolveVisitorDayKey(request);
+  const trustedIp = extractTrustedClientIp(
+    request.headers.get("x-forwarded-for"),
+    remoteAddress,
+  );
+  const normalizedIp = normalizeClientIp(trustedIp);
+  const ipHash = hmacSha256Hex(secret, `ip:${normalizedIp}`).slice(0, 32);
+  return { ipHash, dayKey, secret };
+}
+
+/**
+ * Requires a previously issued HMAC visitor token (cookie or `X-Meadow-Visitor`).
+ * Unlike `resolveVisitorIdentity`, this never mints a new identity.
+ */
+export async function requireVisitorIdentity(
+  request: Request,
+  env: AppEnv,
+  remoteAddress?: string | null,
+): Promise<VisitorIdentity | null> {
+  const { ipHash, dayKey, secret } = visitorNetworkIdentity(request, env, remoteAddress);
+  const verified = readVerifiedVisitorToken(request, secret);
+  if (!verified) return null;
+  return {
+    ipHash,
+    cookieId: verified.cookieId,
+    dayKey,
+    visitorToken: verified.visitorToken,
+  };
+}
+
+export async function resolveVisitorIdentity(
+  request: Request,
+  env: AppEnv,
+  remoteAddress?: string | null,
+): Promise<VisitorIdentity> {
+  const isHttps =
+    new URL(request.url).protocol === "https:" ||
+    request.headers.get("x-forwarded-proto") === "https";
+  const { ipHash, dayKey, secret } = visitorNetworkIdentity(request, env, remoteAddress);
+  const verified = readVerifiedVisitorToken(request, secret);
+  if (verified) {
+    return {
+      ipHash,
+      cookieId: verified.cookieId,
+      dayKey,
+      visitorToken: verified.visitorToken,
+    };
   }
 
   const freshCid = nodeCrypto.randomUUID().replace(/-/g, "");

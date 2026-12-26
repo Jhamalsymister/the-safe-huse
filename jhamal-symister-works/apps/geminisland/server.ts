@@ -16,6 +16,7 @@ import { MultiplayerHub } from "./src/multiplayer_hub";
 import {
   buildSecurityHeaders,
   readBoundedJsonBody,
+  requireVisitorIdentity,
   resolveVisitorIdentity,
   safeLogError,
   sanitizePlainText,
@@ -255,7 +256,10 @@ export async function startServer(customPort?: number) {
         if (request.method !== "GET") {
           return jsonResponse(request, { ok: false, error: "Method not allowed." }, 405);
         }
-        const id = await resolveVisitorIdentity(request, env, remoteAddress);
+        const id = await requireVisitorIdentity(request, env, remoteAddress);
+        if (!id) {
+          return jsonResponse(request, { ok: false, error: "Visitor authentication required." }, 401);
+        }
         const jobId = sanitizePlainText(url.searchParams.get("id") ?? "", 64, true);
         const statusRes = worldStore.getBuildJobStatus(jobId || null, id.cookieId, id.dayKey);
         const feeds = statusRes.world
@@ -271,7 +275,6 @@ export async function startServer(customPort?: number) {
             ...(feeds ? { feeds } : {}),
           },
           200,
-          id.setCookieHeader ? { "Set-Cookie": id.setCookieHeader } : undefined,
         );
       }
 
@@ -290,24 +293,25 @@ export async function startServer(customPort?: number) {
         if (request.method !== "GET") {
           return jsonResponse(request, { ok: false, error: "Method not allowed." }, 405);
         }
+        const id = await requireVisitorIdentity(request, env, remoteAddress);
+        if (!id) {
+          return jsonResponse(request, { ok: false, error: "Visitor authentication required." }, 401);
+        }
         const report = worldStore.getWorldAuditReport();
-        return jsonResponse(request, report, 200, {
-          "cache-control": "public, max-age=10",
-        });
+        return jsonResponse(request, report, 200);
       }
 
       if (url.pathname === "/api/eta") {
         if (request.method !== "GET") {
           return jsonResponse(request, { ok: false, error: "Method not allowed." }, 405);
         }
+        const id = await requireVisitorIdentity(request, env, remoteAddress);
+        if (!id) {
+          return jsonResponse(request, { ok: false, error: "Visitor authentication required." }, 401);
+        }
         const telemetry = worldStore.getBuildEtaTelemetry();
-        const diagnostics = worldStore.getBuildDiagnostics();
-        return jsonResponse(
-          request,
-          { ok: true, telemetry, diagnostics },
-          200,
-          { "cache-control": "public, max-age=5" },
-        );
+        const diagnostics = worldStore.getBuildDiagnostics(id.cookieId);
+        return jsonResponse(request, { ok: true, telemetry, diagnostics }, 200);
       }
 
       if (url.pathname === "/api/traffic-incident") {
