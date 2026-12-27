@@ -1,0 +1,13 @@
+{
+  "pack": "Jhamal Symister Gold Space Graphics Pack (original, Unreal-ready)",
+  "engine": "Unreal Engine 5.x",
+  "materials": [
+    {"name":"M_GoldWaves","baseColor":"Textures/T_GoldWaves_BC.png","emissive":"Textures/T_GoldWaves_E.png","emissiveIntensity":1.4,"roughness":0.35,"metallic":0.65,"tiling":[1,1]},
+    {"name":"M_QuantumOrbits","baseColor":"Textures/T_QuantumOrbits_BC.png","emissive":"Textures/T_QuantumOrbits_E.png","emissiveIntensity":1.8,"roughness":0.3,"metallic":0.7,"tiling":[1,1]},
+    {"name":"M_GeoArcs","baseColor":"Textures/T_GeoArcs_BC.png","emissive":"Textures/T_GeoArcs_E.png","emissiveIntensity":1.5,"roughness":0.4,"metallic":0.5,"tiling":[1,1]},
+    {"name":"M_NebulaGold","baseColor":"Textures/T_NebulaGold_BC.png","emissive":"Textures/T_NebulaGold_E.png","emissiveIntensity":1.1,"roughness":0.85,"metallic":0.0,"tiling":[1,1],"suggestedUse":"skybox / backdrop plane, Unlit shading model"},
+    {"name":"M_BinaryRain","baseColor":"Textures/T_BinaryRain_BC.png","emissive":"Textures/T_BinaryRain_E.png","emissiveIntensity":2.0,"roughness":0.5,"metallic":0.2,"tiling":[2,2],"pannerSpeed":[0,-0.25]},
+    {"name":"M_AshSwirl","baseColor":"Textures/T_AshSwirl_BC.png","emissive":"Textures/T_AshSwirl_E.png","emissiveIntensity":1.3,"roughness":0.7,"metallic":0.1,"tiling":[1,1]}
+  ],
+  "textureSettings": {"compression":"Default (BC7 on Windows)","sRGB":true,"mipGen":"FromTextureGroup","textureGroup":"World"}
+}
