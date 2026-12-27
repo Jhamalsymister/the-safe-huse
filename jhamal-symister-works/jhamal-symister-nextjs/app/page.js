@@ -1,3 +1,4 @@
+import SplitText from "../components/SplitText";
 const FOUNDRY_HUB =
   "https://muse.ai/s/install-jhamal-s-apps-xpxa6xexrpxhncxrxd/HGoxIQhqBnZhCbaF-fMyFCCz282nJ9QZUG5DuHXFpE8";
 const GITHUB_WORKS =
@@ -35,7 +36,7 @@ export default function Home() {
   return (
     <main>
       <p className="kicker">Ajax · Ontario · Canada</p>
-      <h1>Jhamal Symister</h1>
+      <h1><SplitText text="Jhamal Symister" delay={60} duration={0.8} /></h1>
       <p className="lede">
         Journalist and app builder shipping real, legal, honestly labelled
         tools — satellite link models, live monitors, and free webapps.
