@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEO Satellite QKD Lab — Architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#17130a;--ink:#f7ecd2;--muted:#c9b48a;--accent:#d4af37}
+body{font-family:'Geist',system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:3rem 2rem}
+.frame{max-width:1200px;width:100%}.diagram-container{width:100%;overflow-x:auto}
+.eyebrow{font-family:'Geist Mono',monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+h1{font-family:'Instrument Serif',serif;font-size:clamp(1.5rem,2.4vw+.75rem,2rem);font-weight:400;margin-bottom:.5rem}
+.sub{color:var(--muted);font-size:.9rem;margin-bottom:1.5rem}
+svg{width:100%;min-width:1000px;display:block}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1rem;color:var(--muted);font-family:'Geist Mono',monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+@media print{.diagram-container{overflow-x:visible}svg{min-width:0}}
+</style></head><body><div class="frame">
+<p class="eyebrow">Architecture · GEO Satellite QKD Lab</p>
+<h1>Real keys from a modelled sky</h1>
+<p class="sub">Public satellite geometry drives the link budget; the QBER guard decides whether a key may exist. Receive/model only — no uplink, not quantum-secured.</p>
+<div class="diagram-container">
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="qkd-architecture-title qkd-architecture-desc">
+<title id="qkd-architecture-title">GEO Satellite QKD Lab architecture</title>
+<desc id="qkd-architecture-desc">Public GOES-19, ISS and weather feeds drive a link budget and QBER guard that gate BB84 key generation into local key files, with a separate volcanic ash monitor.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a68d5f"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d4af37"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e8c766"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#17130a"/>
+<rect x="24" y="40" width="232" height="364" rx="8" fill="rgba(247,236,210,0.02)" stroke="rgba(247,236,210,0.12)" stroke-width="0.8"/>
+<rect x="40" y="44" width="104" height="12" rx="2" fill="#17130a"/><text x="92" y="53" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" text-anchor="middle" letter-spacing="0.14em">PUBLIC FEEDS</text>
+<rect x="324" y="100" width="252" height="284" rx="8" fill="rgba(247,236,210,0.02)" stroke="rgba(212,175,55,0.35)" stroke-width="0.8"/>
+<rect x="340" y="104" width="64" height="12" rx="2" fill="#17130a"/><text x="372" y="113" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" text-anchor="middle" letter-spacing="0.14em">QKD LAB</text>
+<path d="M240,108 H340" fill="none" stroke="#a68d5f" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="258" y="90" width="64" height="14" rx="2" fill="#17130a"/>
+<text x="290" y="100" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" text-anchor="middle" letter-spacing="0.1em">GEOMETRY</text><path d="M240,228 H292 Q300,228 300,220 V180 Q300,172 308,172 H340" fill="none" stroke="#a68d5f" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="259" y="197" width="82" height="14" rx="2" fill="#17130a"/>
+<text x="300" y="207" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" text-anchor="middle" letter-spacing="0.1em">PASS WINDOW</text><path d="M240,348 H292 Q300,348 300,340 V320 Q300,312 308,312 H340" fill="none" stroke="#a68d5f" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+<rect x="262" y="327" width="76" height="14" rx="2" fill="#17130a"/>
+<text x="300" y="337" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" text-anchor="middle" letter-spacing="0.1em">CLOUD LOSS</text><path d="M450,212 V272" fill="none" stroke="#d4af37" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="409" y="237" width="82" height="14" rx="2" fill="#17130a"/>
+<text x="450" y="247" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" text-anchor="middle" letter-spacing="0.1em">SLANT RANGE</text><path d="M560,296 H596 Q604,296 604,288 V116 Q604,108 612,108 H660" fill="none" stroke="#a68d5f" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="600" y="197" width="40" height="14" rx="2" fill="#17130a"/>
+<text x="604" y="207" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" text-anchor="middle" letter-spacing="0.1em">QBER</text><path d="M560,328 H612 Q620,328 620,320 V236 Q620,228 628,228 H660" fill="none" stroke="#d4af37" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="591" y="277" width="58" height="14" rx="2" fill="#17130a"/>
+<text x="620" y="287" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" text-anchor="middle" letter-spacing="0.1em">CHANNEL</text><path d="M790,144 V192" fill="none" stroke="#a68d5f" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="746" y="162" width="88" height="14" rx="2" fill="#17130a"/>
+<text x="790" y="172" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" text-anchor="middle" letter-spacing="0.1em">PASS / ABORT</text><path d="M790,264 V312" fill="none" stroke="#d4af37" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="752" y="282" width="76" height="14" rx="2" fill="#17130a"/>
+<text x="790" y="292" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" text-anchor="middle" letter-spacing="0.1em">SECRET KEY</text>
+<g><rect x="40" y="72" width="200" height="72" rx="6" fill="#211a0e" stroke="#8a744a" stroke-width="1"/>
+<rect x="56" y="84" width="60" height="14" rx="2" fill="#17130a" stroke="#8a744a" stroke-width="0.6"/>
+<text x="62" y="94" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" letter-spacing="0.12em">GEO FEED</text>
+<text x="56" y="118" fill="#f7ecd2" font-size="15" font-weight="600" font-family="Geist,sans-serif">GOES-19 East</text>
+<text x="56" y="134" fill="#c9b48a" font-size="9" font-family="Geist Mono,monospace">75.2°W · NOAA public</text></g><g><rect x="40" y="192" width="200" height="72" rx="6" fill="#211a0e" stroke="#8a744a" stroke-width="1"/>
+<rect x="56" y="204" width="60" height="14" rx="2" fill="#17130a" stroke="#8a744a" stroke-width="0.6"/>
+<text x="62" y="214" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" letter-spacing="0.12em">LEO FEED</text>
+<text x="56" y="238" fill="#f7ecd2" font-size="15" font-weight="600" font-family="Geist,sans-serif">ISS Position</text>
+<text x="56" y="254" fill="#c9b48a" font-size="9" font-family="Geist Mono,monospace">NORAD 25544 · live</text></g><g><rect x="40" y="312" width="200" height="72" rx="6" fill="#211a0e" stroke="#8a744a" stroke-width="1"/>
+<rect x="56" y="324" width="78" height="14" rx="2" fill="#17130a" stroke="#8a744a" stroke-width="0.6"/>
+<text x="62" y="334" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" letter-spacing="0.12em">PUBLIC DATA</text>
+<text x="56" y="358" fill="#f7ecd2" font-size="15" font-weight="600" font-family="Geist,sans-serif">Weather Scan</text>
+<text x="56" y="374" fill="#c9b48a" font-size="9" font-family="Geist Mono,monospace">Open-Meteo · MET Norway</text></g><g><rect x="340" y="132" width="220" height="80" rx="6" fill="#211a0e" stroke="#8a744a" stroke-width="1"/>
+<rect x="356" y="144" width="96" height="14" rx="2" fill="#17130a" stroke="#8a744a" stroke-width="0.6"/>
+<text x="362" y="154" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" letter-spacing="0.12em">GROUND STATION</text>
+<text x="356" y="178" fill="#f7ecd2" font-size="15" font-weight="600" font-family="Geist,sans-serif">Ajax, Ontario</text>
+<text x="356" y="194" fill="#c9b48a" font-size="9" font-family="Geist Mono,monospace">43.85°N 79.02°W</text></g><g><rect x="340" y="272" width="220" height="80" rx="6" fill="#2a2110" stroke="#d4af37" stroke-width="1.6"/>
+<rect x="356" y="284" width="48" height="14" rx="2" fill="#17130a" stroke="#8a744a" stroke-width="0.6"/>
+<text x="362" y="294" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" letter-spacing="0.12em">ENGINE</text>
+<text x="356" y="318" fill="#f7ecd2" font-size="15" font-weight="600" font-family="Geist,sans-serif">Link Budget</text>
+<text x="356" y="334" fill="#c9b48a" font-size="9" font-family="Geist Mono,monospace">loss dB · QBER · key rate</text></g><g><rect x="660" y="72" width="260" height="72" rx="6" fill="#211a0e" stroke="#8a744a" stroke-width="1"/>
+<rect x="676" y="84" width="42" height="14" rx="2" fill="#17130a" stroke="#8a744a" stroke-width="0.6"/>
+<text x="682" y="94" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" letter-spacing="0.12em">GUARD</text>
+<text x="676" y="118" fill="#f7ecd2" font-size="15" font-weight="600" font-family="Geist,sans-serif">QBER Guard</text>
+<text x="676" y="134" fill="#c9b48a" font-size="9" font-family="Geist Mono,monospace">abort above 11% · no key</text></g><g><rect x="660" y="192" width="260" height="72" rx="6" fill="#2a2110" stroke="#d4af37" stroke-width="1.6"/>
+<rect x="676" y="204" width="60" height="14" rx="2" fill="#17130a" stroke="#8a744a" stroke-width="0.6"/>
+<text x="682" y="214" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" letter-spacing="0.12em">PROTOCOL</text>
+<text x="676" y="238" fill="#f7ecd2" font-size="15" font-weight="600" font-family="Geist,sans-serif">BB84 Key Generation</text>
+<text x="676" y="254" fill="#c9b48a" font-size="9" font-family="Geist Mono,monospace">CSPRNG · sift · amplify</text></g><g><rect x="660" y="312" width="260" height="72" rx="6" fill="#211a0e" stroke="#8a744a" stroke-width="1"/>
+<rect x="676" y="324" width="72" height="14" rx="2" fill="#17130a" stroke="#8a744a" stroke-width="0.6"/>
+<text x="682" y="334" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" letter-spacing="0.12em">LOCAL ONLY</text>
+<text x="676" y="358" fill="#f7ecd2" font-size="15" font-weight="600" font-family="Geist,sans-serif">Key Files</text>
+<text x="676" y="374" fill="#c9b48a" font-size="9" font-family="Geist Mono,monospace">0600 · never transmitted</text></g><g><rect x="660" y="452" width="260" height="72" rx="6" fill="#211a0e" stroke="#8a744a" stroke-width="1"/>
+<rect x="676" y="464" width="60" height="14" rx="2" fill="#17130a" stroke="#8a744a" stroke-width="0.6"/>
+<text x="682" y="474" fill="#c9b48a" font-size="7" font-family="Geist Mono,monospace" letter-spacing="0.12em">SEPARATE</text>
+<text x="676" y="498" fill="#f7ecd2" font-size="15" font-weight="600" font-family="Geist,sans-serif">Volcanic Ash Monitor</text>
+<text x="676" y="514" fill="#c9b48a" font-size="9" font-family="Geist Mono,monospace">VAAC · USGS · alert engine</text></g>
+<text x="40" y="560" fill="#c9b48a" font-size="8" font-family="Geist Mono,monospace" letter-spacing="0.1em">— HEADLINE PATH   - - ESTIMATE   GOLD = FOCAL</text>
+</svg></div>
+<div class="foot"><span>Drawn by Jhamal Symister · Ajax</span><span>Real CSPRNG keys · Not quantum-secured · No uplink</span></div>
+</div></body></html>

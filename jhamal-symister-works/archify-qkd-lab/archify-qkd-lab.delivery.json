@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "9c548751-1813-41b3-88fb-180e0b40eed9",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/hatch/workspace/your_files/archify-qkd-lab/candidate.json",
+  "output": "/home/hatch/workspace/your_files/archify-qkd-lab/archify-qkd-lab.html",
+  "specification": {
+    "sha256": "fd07ea36c5971a0b55b7d45d50e251a09bfc8571bafc1323b490e42bc63b4f26",
+    "bytes": 3419
+  },
+  "artifact": {
+    "sha256": "2dbf8eeaa203c64064fb1cb9c765164ebdc99435804efcd115ef07a4dade9f52",
+    "bytes": 1232732
+  }
+}

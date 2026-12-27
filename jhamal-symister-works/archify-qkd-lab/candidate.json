@@ -1,0 +1,38 @@
+{"schema_version":1,"diagram_type":"architecture","meta":{"title":"GEO Satellite QKD Lab — Drawn by Jhamal Symister, Ajax","locale":"en-CA","output":"archify-qkd-lab.html","quality_profile":"showcase"},"layout":{"mode":"auto"},
+"components":[
+{"id":"ajax","type":"frontend","label":"Ground Station Ajax","sublabel":"43.85N 79.02W · opt-in location","icon":"globe"},
+{"id":"goes","type":"external","label":"GOES-19 East","sublabel":"75.2W GEO · public NOAA data","icon":"star"},
+{"id":"iss","type":"external","label":"ISS NORAD 25544","sublabel":"Live public position feed","icon":"star"},
+{"id":"budget","type":"backend","label":"Link Budget Engine","sublabel":"Slant · diffraction · loss dB","icon":"chart"},
+{"id":"guard","type":"security","label":"Safety Guards","sublabel":"QBER>11% abort · window closed","icon":"lock"},
+{"id":"browser","type":"frontend","label":"Browser QKD Lab","sublabel":"WebCrypto BB84 · download key","icon":"key"},
+{"id":"python","type":"backend","label":"Python Lab Computer","sublabel":"qkd_lab · all cores · 0600 keys","icon":"terminal"},
+{"id":"elixir","type":"backend","label":"Elixir Photo Capture","sublabel":"GOES GeoColor · NOAA credit","icon":"download"},
+{"id":"weather","type":"backend","label":"Weather Scan","sublabel":"Open-Meteo / MET Norway · 16d","icon":"cloud"},
+{"id":"ash","type":"frontend","label":"Volcanic Ash Monitor","sublabel":"Separate app · USGS + SIGMET","icon":"bell"},
+{"id":"alerts","type":"security","label":"Alert Engine","sublabel":"FL300+ · sensor threshold","icon":"bell"},
+{"id":"keys","type":"database","label":"Local Key Files","sublabel":"Real CSPRNG · never transmitted","icon":"key"}
+],
+"connections":[
+{"id":"c1","from":"goes","to":"budget","label":"Geometry 37,839 km","variant":"emphasis"},
+{"id":"c2","from":"iss","to":"budget","label":"Pass el/az/range","variant":"emphasis"},
+{"id":"c3","from":"ajax","to":"budget","label":"Station coordinates"},
+{"id":"c4","from":"budget","to":"guard","label":"Loss + QBER"},
+{"id":"c5","from":"guard","to":"browser","label":"Pass: distill key","variant":"emphasis"},
+{"id":"c6","from":"guard","to":"python","label":"Pass: live/gen/bench"},
+{"id":"c7","from":"browser","to":"keys","label":"Download .bin"},
+{"id":"c8","from":"python","to":"keys","label":"Append 0600","variant":"emphasis"},
+{"id":"c9","from":"goes","to":"elixir","label":"Public imagery"},
+{"id":"c10","from":"weather","to":"budget","label":"Cloud extra loss est.","variant":"dashed"},
+{"id":"c11","from":"ash","to":"alerts","label":"Advisory + IR sensor"},
+{"id":"c12","from":"alerts","to":"ajax","label":"Alert banner/log","variant":"dashed"}
+],
+"boundaries":[
+{"kind":"region","label":"QKD Lab system (receive/model only — no uplink)","wraps":["ajax","budget","guard","browser","python","elixir","weather","keys"]},
+{"kind":"security-group","label":"Separate monitor","wraps":["ash","alerts"]}
+],
+"cards":[
+{"dot":"amber","title":"Honest labels","items":["Real CSPRNG keys, NOT quantum-secured — no quantum hardware.","No uplink, transmission, or satellite-system access. Public data only."]},
+{"dot":"rose","title":"Guards decide","items":["QBER above 11% aborts — no key is produced.","ISS below 10° elevation: window closed, zero key bits."]},
+{"dot":"emerald","title":"Verified tonight","items":["GOES-19: 39.3° el, 51.5 dB, ~627 bps modelled.","Python selftest 7/7 · bench 66.3M photons/s (4 cores)."]}
+]}

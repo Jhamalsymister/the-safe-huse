@@ -1,0 +1,13 @@
+{
+  "band":"geocolor",
+  "bytes":1788881,
+  "captured_at_utc":"2026-12-27T04:00:49.075870Z",
+  "credit":"Imagery: NOAA/NESDIS STAR / NOAA Open Data (GOES). Public open data.",
+  "file":"goes19-fulldisk-bandgeocolor-20261227T040049Z.jpg",
+  "legal":"Downloaded from public NOAA open data. No uplink/transmission/satellite access.",
+  "path":"captures/goes19-fulldisk-bandgeocolor-20261227T040049Z.jpg",
+  "product":"fulldisk",
+  "satellite":"GOES19",
+  "sha256":"6a459d3a52c22939bb6b85c1c076de29ca70ec9255fc337e143f90526a311e1d",
+  "source_url":"https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/GEOCOLOR/1808x1808.jpg"
+}

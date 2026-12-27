@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-27T06:09:13.353Z",
+  "specification": {
+    "path": "/home/hatch/workspace/your_files/archify-qkd-lab/candidate.json",
+    "sha256": "fd07ea36c5971a0b55b7d45d50e251a09bfc8571bafc1323b490e42bc63b4f26",
+    "bytes": 3419
+  },
+  "artifact": {
+    "path": "/home/hatch/workspace/your_files/archify-qkd-lab/archify-qkd-lab.html",
+    "sha256": "2dbf8eeaa203c64064fb1cb9c765164ebdc99435804efcd115ef07a4dade9f52",
+    "bytes": 1232732
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/usr/bin/node",
+        "/home/hatch/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/hatch/workspace/your_files/archify-qkd-lab/candidate.json",
+        "/home/hatch/workspace/your_files/archify-qkd-lab/archify-qkd-lab.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "fd07ea36c5971a0b55b7d45d50e251a09bfc8571bafc1323b490e42bc63b4f26",
+          "bytes": 3419
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 5958,
+      "command": [
+        "/usr/bin/node",
+        "/home/hatch/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/hatch/workspace/your_files/archify-qkd-lab/candidate.json",
+        "/home/hatch/workspace/your_files/archify-qkd-lab/archify-qkd-lab.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "4774b3ae-a92f-4228-a3be-6badcaa346a6",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/home/hatch/workspace/your_files/archify-qkd-lab/candidate.json",
+        "output": "/home/hatch/workspace/your_files/archify-qkd-lab/archify-qkd-lab.html",
+        "specification": {
+          "sha256": "fd07ea36c5971a0b55b7d45d50e251a09bfc8571bafc1323b490e42bc63b4f26",
+          "bytes": 3419
+        },
+        "artifact": {
+          "sha256": "2dbf8eeaa203c64064fb1cb9c765164ebdc99435804efcd115ef07a4dade9f52",
+          "bytes": 1232732
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "diagnostics": [
+          {
+            "code": "i18n/locale-fallback",
+            "severity": "warning",
+            "message": "meta.locale \"en-CA\" has no bundled catalog and no usable meta.translations; the Viewer chrome and <html lang> fall back to English.",
+            "subject": {
+              "diagramType": "architecture",
+              "path": "/meta/locale"
+            },
+            "evidence": {
+              "locale": "en-CA",
+              "bundledLocales": [
+                "en",
+                "zh-CN",
+                "zh-TW",
+                "es",
+                "ko",
+                "ar",
+                "ru",
+                "th",
+                "ja",
+                "pt-BR"
+              ]
+            },
+            "supportedFixes": [
+              "Supply meta.translations for this locale.",
+              "Use a bundled locale: en, zh-CN, zh-TW, es, ko, ar, ru, th, ja, pt-BR."
+            ]
+          }
+        ],
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "stderr": "archify: meta.locale \"en-CA\" has no bundled catalog and no usable meta.translations; the Viewer chrome and <html lang> fall back to English."
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 341,
+      "command": [
+        "/usr/bin/node",
+        "/home/hatch/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/home/hatch/workspace/your_files/archify-qkd-lab/archify-qkd-lab.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/hatch/workspace/your_files/archify-qkd-lab/archify-qkd-lab.html",
+        "artifact": {
+          "sha256": "2dbf8eeaa203c64064fb1cb9c765164ebdc99435804efcd115ef07a4dade9f52",
+          "bytes": 1232732
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 10.5,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 10,
+            "maxBends": 2,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 19,
+            "minInteriorSegmentPx": 150,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 27,
+            "emptyTopRatio": 0.04,
+            "occupiedTop": 27,
+            "viewBoxTop": 0,
+            "canvasHeight": 675,
+            "typicalNodeHeight": 72,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 1340.1960784313726,
+            "actualBudgetPx": 1340.1960784313726,
+            "actualReaderWidth": 1370.1960784313726,
+            "desiredReaderWidth": 1370.1960784313726,
+            "viewportCap": 1376,
+            "limit": "source-size",
+            "requestedTargetPx": 10,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "boundary",
+              "id": null
+            },
+            "minimumSourceTextPx": 10.2,
+            "minimumProjectedTextPx": 10,
+            "semanticTextCount": 38
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "4774b3ae-a92f-4228-a3be-6badcaa346a6"
+      }
+    },
+    "browser-check": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 277,
+      "command": [
+        "/usr/bin/node",
+        "/home/hatch/.agents/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/home/hatch/workspace/your_files/archify-qkd-lab/archify-qkd-lab.html",
+        "--json",
+        "--require-provenance",
+        "--out-dir",
+        "/home/hatch/workspace/your_files/archify-qkd-lab/review-1"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "fail",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "4774b3ae-a92f-4228-a3be-6badcaa346a6",
+        "artifact": {
+          "path": "/home/hatch/workspace/your_files/archify-qkd-lab/archify-qkd-lab.html",
+          "sha256": "2dbf8eeaa203c64064fb1cb9c765164ebdc99435804efcd115ef07a4dade9f52",
+          "bytes": 1232732
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "/opt/meta-chromium/chrome"
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/browser-check-runtime",
+            "severity": "error",
+            "message": "browser-check could not complete its Chrome inspection.",
+            "subject": {
+              "artifact": "/home/hatch/workspace/your_files/archify-qkd-lab/archify-qkd-lab.html"
+            },
+            "evidence": {
+              "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome stderr:\n[1227/060920.126072:ERROR:chrome/app/chrome_main_delegate.cc:1292] Hatch WebGL domain policy is required for browser startup\nChrome transport: Node v24.22.1, libuv 1.52.1, linux; pid=3369, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+            },
+            "supportedFixes": [
+              "resolve the reported Chrome inspection error, then rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "fail",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "fail",
+          "viewports": []
+        },
+        "readability": {
+          "status": "fail",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "fail",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "directory": "/home/hatch/workspace/your_files/archify-qkd-lab/review-1",
+          "receipt": "archify-qkd-lab.browser-check.json",
+          "files": []
+        },
+        "error": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome stderr:\n[1227/060920.126072:ERROR:chrome/app/chrome_main_delegate.cc:1292] Hatch WebGL domain policy is required for browser startup\nChrome transport: Node v24.22.1, libuv 1.52.1, linux; pid=3369, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "/home/hatch/workspace/your_files/archify-qkd-lab/archify-qkd-lab.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome stderr:\n[1227/060920.126072:ERROR:chrome/app/chrome_main_delegate.cc:1292] Hatch WebGL domain policy is required for browser startup\nChrome transport: Node v24.22.1, libuv 1.52.1, linux; pid=3369, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/hatch/workspace/your_files/archify-qkd-lab/review-1/archify-qkd-lab.finalize.json",
+    "summaryReceipt": "/home/hatch/workspace/your_files/archify-qkd-lab/review-1/archify-qkd-lab.finalize-summary.json",
+    "browserCheckReceipt": "/home/hatch/workspace/your_files/archify-qkd-lab/review-1/archify-qkd-lab.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-27T06:09:20.163Z",
+  "durationMs": 6810,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.4.0",
+    "availableVersion": "3.4.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-27T06:09:01.286Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

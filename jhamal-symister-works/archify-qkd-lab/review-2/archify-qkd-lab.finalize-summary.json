@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/hatch/workspace/your_files/archify-qkd-lab/candidate.json",
+    "sha256": "fd07ea36c5971a0b55b7d45d50e251a09bfc8571bafc1323b490e42bc63b4f26",
+    "bytes": 3419
+  },
+  "artifact": {
+    "path": "/home/hatch/workspace/your_files/archify-qkd-lab/archify-qkd-lab.html",
+    "sha256": "2dbf8eeaa203c64064fb1cb9c765164ebdc99435804efcd115ef07a4dade9f52",
+    "bytes": 1232732
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "/home/hatch/workspace/your_files/archify-qkd-lab/archify-qkd-lab.html"
+      },
+      "evidence": {
+        "reason": "Chrome navigation failed: net::ERR_FILE_NOT_FOUND"
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/hatch/workspace/your_files/archify-qkd-lab/review-2/archify-qkd-lab.finalize.json",
+    "summaryReceipt": "/home/hatch/workspace/your_files/archify-qkd-lab/review-2/archify-qkd-lab.finalize-summary.json",
+    "browserCheckReceipt": "/home/hatch/workspace/your_files/archify-qkd-lab/review-2/archify-qkd-lab.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.4.0",
+    "availableVersion": "3.4.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-27T06:09:01.286Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 9630,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}
