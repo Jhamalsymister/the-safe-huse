@@ -1,0 +1,1 @@
+{"author":"Jhamal Symister","dependencies":{"next":"^16.5.3","react":"^19.3.1","react-dom":"^19.3.1"},"description":"Jhamal Symister Next.js starter — Drawn by Jhamal Symister, Ajax","license":"GPL-2.0-or-later","name":"jhamal-symister-nextjs","private":true,"scripts":{"build":"next build","dev":"next dev","open":"node open.js","start":"next start"},"version":"0.1.0"}
