@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build-wsl.sh — preview</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #080d16;
+    --panel: #101a2b;
+    --panel-2: #0c1422;
+    --text: #e8eefc;
+    --muted: #8ea3c0;
+    --line: #22304a;
+    --accent: #5aa9ff;
+    --green: #35d07f;
+    --yellow: #ffcc66;
+    --red: #ff5c6c;
+    --purple: #c792ea;
+    --orange: #ffab70;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px 20px 40px;
+    color: var(--text);
+    background:
+      radial-gradient(circle at 15% 0%, #16263f 0, transparent 45%),
+      var(--bg);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .page { max-width: 1180px; margin: 0 auto; }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .title {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: -.01em;
+  }
+  .title code {
+    color: var(--accent);
+    font: 700 15px ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .meta {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    padding: 7px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .03);
+    color: var(--muted);
+    font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: nowrap;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, .75fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .35);
+  }
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .panel-head h2 {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .actions { display: flex; gap: 8px; }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 8px 11px;
+    color: var(--text);
+    background: rgba(255, 255, 255, .04);
+    font: 700 11px/1 ui-sans-serif, system-ui, sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn:hover { background: rgba(255, 255, 255, .08); }
+  .btn.primary {
+    color: #06101f;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .code-wrap { overflow: auto; max-height: 78vh; }
+  pre.code {
+    margin: 0;
+    padding: 16px 0 18px;
+    font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #dce6f5;
+  }
+  .line { display: block; white-space: pre; }
+  .ln {
+    display: inline-block;
+    width: 3.2em;
+    margin-right: 1em;
+    text-align: right;
+    color: #4d6079;
+    user-select: none;
+  }
+  .com { color: #7f93ad; font-style: italic; }
+  .cmd { color: #8ecbff; }
+  .str { color: #ffab70; }
+  .var { color: #c792ea; }
+  .builtin { color: #ff9acb; }
+  .kw { color: #c792ea; }
+  .fn { color: #7fd1c1; }
+  .side { display: grid; gap: 14px; }
+  .side .panel { overflow: hidden; }
+  .side h3 {
+    margin: 0;
+    padding: 14px 16px 10px;
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .side ul, .side ol { margin: 0; padding: 0 16px 16px 34px; }
+  .side li { margin: 9px 0; font-size: 13px; line-height: 1.5; color: #c9d6e8; }
+  .side li code, code inline {
+    color: var(--accent);
+    font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .warn {
+    margin: 0 16px 16px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--yellow);
+    border-radius: 10px;
+    background: rgba(255, 204, 102, .07);
+    color: #f0d9a8;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .warn strong { color: var(--yellow); }
+  .run {
+    margin: 0;
+    padding: 14px 16px;
+    font: 12.5px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #b9f6cf;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .note {
+    margin-top: 16px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .code-wrap { max-height: 60vh; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar">
+    <div>
+      <h1 class="title"><code>build-wsl.sh</code> — preview</h1>
+      <div class="meta">Elixir / Azure AI Foundry Wheat Agent · 20 lines · 611 bytes</div>
+    </div>
+    <div class="badges">
+      <span class="badge">bash</span>
+      <span class="badge">WSL</span>
+      <span class="badge">Elixir</span>
+      <span class="badge">mix</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Script</h2>
+        <div class="actions">
+          <button class="btn" id="copy" type="button">Copy</button>
+          <a class="btn primary" href="build-wsl.sh" download>Download .sh</a>
+        </div>
+      </div>
+      <div class="code-wrap">
+<pre class="code"><code><span class="line"><span class="ln">1</span><span class="src"><span class="com">#!/usr/bin/env bash</span></span></span>
+<span class="line"><span class="ln">2</span><span class="src"><span class="com"># WSL build/install script for Azure AI Foundry Wheat Agent (Elixir)</span></span></span>
+<span class="line"><span class="ln">3</span><span class="src"><span class="kw">set</span> <span class="builtin">-uo pipefail</span></span></span>
+<span class="line"><span class="ln">4</span><span class="src"></span></span>
+<span class="line"><span class="ln">5</span><span class="src"><span class="builtin">SCRIPT_DIR</span>=<span class="str">"$(<span class="fn">cd</span> <span class="str">"$(<span class="fn">dirname</span> <span class="str">"${BASH_SOURCE[0]}"</span>)"</span> <span class="builtin">&amp;&amp;</span> <span class="fn">pwd</span>)"</span></span></span>
+<span class="line"><span class="ln">6</span><span class="src"><span class="builtin">cd</span> <span class="str">"$SCRIPT_DIR"</span></span></span>
+<span class="line"><span class="ln">7</span><span class="src"></span></span>
+<span class="line"><span class="ln">8</span><span class="src"><span class="builtin">echo</span> <span class="str">"==&gt; Ensuring Hex and Rebar are installed"</span></span></span>
+<span class="line"><span class="ln">9</span><span class="src"><span class="fn">mix</span> <span class="builtin">local.hex</span> <span class="builtin">--force</span></span></span>
+<span class="line"><span class="ln">10</span><span class="src"><span class="fn">mix</span> <span class="builtin">local.rebar</span> <span class="builtin">--force</span></span></span>
+<span class="line"><span class="ln">11</span><span class="src"></span></span>
+<span class="line"><span class="ln">12</span><span class="src"><span class="builtin">echo</span> <span class="str">"==&gt; Fetching Elixir dependencies (poison)"</span></span></span>
+<span class="line"><span class="ln">13</span><span class="src"><span class="fn">mix</span> <span class="builtin">deps.get</span></span></span>
+<span class="line"><span class="ln">14</span><span class="src"></span></span>
+<span class="line"><span class="ln">15</span><span class="src"><span class="builtin">echo</span> <span class="str">"==&gt; Compiling Elixir project"</span></span></span>
+<span class="line"><span class="ln">16</span><span class="src"><span class="fn">mix</span> <span class="builtin">compile</span> <span class="builtin">--force</span></span></span>
+<span class="line"><span class="ln">17</span><span class="src"></span></span>
+<span class="line"><span class="ln">18</span><span class="src"><span class="builtin">echo</span> <span class="str">"==&gt; Build completed successfully"</span></span></span>
+<span class="line"><span class="ln">19</span><span class="src"><span class="builtin">echo</span> <span class="str">"==&gt; Run with: WHEAT_AGENT_ENDPOINT=&lt;endpoint&gt; WHEAT_AGENT_NAME=&lt;agent&gt; AZURE_ACCESS_TOKEN=&lt;token&gt; mix run"</span></span></span>
+<span class="line"><span class="ln">20</span><span class="src"><span class="builtin">echo</span> <span class="str">"==&gt; DONE: WSL build/install finished with no errors"</span></span></span></code></pre>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h3>What it does</h3>
+        <ol>
+          <li>Resolves its own directory and changes into it, so relative paths stay stable.</li>
+          <li>Installs or refreshes Hex and ReBAR with <code>mix local.hex --force</code> and <code>mix local.rebar --force</code>.</li>
+          <li>Fetches project dependencies with <code>mix deps.get</code> (currently <code>poison</code>).</li>
+          <li>Force-compiles the Elixir project with <code>mix compile --force</code>.</li>
+        </ol>
+      </section>
+
+      <section class="panel">
+        <h3>Before you run</h3>
+        <ul>
+          <li>Run in WSL or a Linux shell, not Windows PowerShell.</li>
+          <li>Requires Elixir/Mix and network access for dependency downloads.</li>
+          <li>Set <code>WHEAT_AGENT_ENDPOINT</code>, <code>WHEAT_AGENT_NAME</code>, and <code>AZURE_ACCESS_TOKEN</code> (or run <code>az login</code>) before calling the agent.</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h3>Things to check</h3>
+        <p class="warn"><strong>No <code>-e</code>.</strong> The script uses <code>set -uo pipefail</code>, not <code>set -euo pipefail</code>. A failing <code>mix</code> step may not stop execution, and the final “DONE … no errors” line can still print. Consider adding <code>-e</code> or explicit status checks.</p>
+        <p class="warn"><strong>No escript build.</strong> <code>mix.exs</code> defines an escript, but this script never runs <code>mix escript.build</code>. The echoed command uses <code>mix run</code>, which starts the application rather than invoking the <code>WheatAgent.CLI</code> main/1 entry point. Build the escript and run the generated executable if that is the intended path.</p>
+      </section>
+
+      <section class="panel">
+        <h3>Run</h3>
+        <pre class="run">cd /path/to/project
+bash build-wsl.sh
+
+# then, if building the escript:
+mix escript.build
+./wheat_agent_client "hello"</pre>
+      </section>
+    </aside>
+  </div>
+
+  <p class="note">Preview generated from the workspace file. It is a static view; run the script in a WSL environment to apply the build.</p>
+</div>
+
+<script>
+  document.getElementById("copy").addEventListener("click", async function () {
+    var text = document.querySelector("pre.code code").innerText
+      .split("\n")
+      .map(function (line) { return line.replace(/^\s*\d+\s/, ""); })
+      .join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      this.textContent = "Copied";
+    } catch (e) {
+      this.textContent = "Copy failed";
+    }
+    setTimeout(function () { this.textContent = "Copy"; }.bind(this), 1500);
+  });
+</script>
+</body>
+</html>

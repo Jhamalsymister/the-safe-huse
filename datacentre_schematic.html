@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Current digital datacentre — software schematic</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #070c14;
+    --panel: #0d1524;
+    --panel-2: #0a111d;
+    --text: #e8eefc;
+    --muted: #8ea3c0;
+    --line: #22304a;
+    --accent: #5aa9ff;
+    --green: #35d07f;
+    --yellow: #ffcc66;
+    --red: #ff5c6c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 26px 20px 40px;
+    color: var(--text);
+    background:
+      radial-gradient(circle at 20% 0%, #14243d 0, transparent 45%),
+      var(--bg);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .page { max-width: 1480px; margin: 0 auto; }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .title { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  .title span { color: var(--accent); }
+  .meta { margin-top: 7px; font-size: 12.5px; color: var(--muted); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .03);
+    color: var(--muted);
+    font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: nowrap;
+  }
+  .diagram-wrap {
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .45);
+    overflow: hidden;
+  }
+  svg.diagram { display: block; width: 100%; height: auto; }
+  .zone {
+    fill: #0a111d;
+    stroke: #263754;
+    stroke-width: 1.5;
+    stroke-dasharray: 8 6;
+  }
+  .zone-title {
+    fill: #9fb3cf;
+    font: 800 12px/1 ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .node {
+    fill: #111c2f;
+    stroke: #2b3d5c;
+    stroke-width: 1.5;
+  }
+  .node.accent { stroke: var(--accent); stroke-width: 2; }
+  .node.warn { stroke: var(--yellow); stroke-width: 1.8; }
+  .n-title {
+    fill: #e8eefc;
+    font: 700 14.5px/1.2 ui-sans-serif, system-ui, sans-serif;
+  }
+  .n-sub {
+    fill: #9db0cb;
+    font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .n-small {
+    fill: #7d90ad;
+    font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .edge {
+    fill: none;
+    stroke: #4b6388;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .edge.dotted { stroke-dasharray: 2 5; }
+  .edge.dashed { stroke-dasharray: 8 6; }
+  .edge.critical { stroke: var(--red); stroke-width: 2.5; }
+  .edge-label {
+    fill: #a9bbd2;
+    font: 11px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .edge-label.accent { fill: #8ecbff; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    padding: 14px 18px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 8px; }
+  .swatch { width: 28px; height: 0; border-top: 2px solid #4b6388; display: inline-block; }
+  .swatch.dotted { border-top-style: dotted; border-top-width: 3px; }
+  .swatch.dashed { border-top-style: dashed; }
+  .swatch.critical { border-top-color: var(--red); }
+  .node.live {
+    stroke: var(--green);
+    stroke-width: 3;
+    filter: drop-shadow(0 0 10px rgba(53, 208, 127, .55));
+  }
+  .node.live.warn {
+    stroke: var(--yellow);
+    filter: drop-shadow(0 0 10px rgba(255, 204, 102, .5));
+  }
+  .live-screen {
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    overflow: hidden;
+  }
+  .live-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .live-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+    animation: livePulse 1.6s ease-in-out infinite;
+  }
+  .live-dot.paused {
+    background: var(--yellow);
+    box-shadow: 0 0 12px var(--yellow);
+    animation: none;
+  }
+  .live-note {
+    color: #6d84a8;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: none;
+  }
+  .live-controls { display: flex; gap: 8px; }
+  .live-controls button {
+    appearance: none;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 8px 11px;
+    color: var(--text);
+    background: rgba(255, 255, 255, .04);
+    font: 700 11px/1 ui-sans-serif, system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .live-controls button:hover { background: rgba(255, 255, 255, .09); }
+  .live-screen-body {
+    position: relative;
+    height: 280px;
+    overflow: auto;
+    padding: 12px 16px 16px;
+    background:
+      linear-gradient(90deg, rgba(90, 169, 255, .04) 1px, transparent 1px) 0 0 / 28px 100%,
+      #070c14;
+    font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .log-row {
+    display: grid;
+    grid-template-columns: 76px 58px 150px 1fr;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(34, 48, 74, .45);
+    animation: logIn .22s ease-out;
+  }
+  .log-row time { color: #6d84a8; }
+  .log-row .lvl {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+  }
+  .log-row.info .lvl { color: #8ecbff; }
+  .log-row.ok .lvl { color: var(--green); }
+  .log-row.warn .lvl { color: var(--yellow); }
+  .log-row.error .lvl { color: var(--red); }
+  .log-row .src { color: #c3d0e2; }
+  .log-row .msg { color: #a9bbd2; }
+  .log-row.warn .msg { color: #f0d9a8; }
+  .log-row.error .msg { color: #f3bcbf; }
+  .live-foot {
+    padding: 10px 16px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.82); }
+  }
+  @keyframes logIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: none; }
+  }
+  .live-screen-body::-webkit-scrollbar { width: 10px; }
+  .live-screen-body::-webkit-scrollbar-thumb {
+    background: #263754;
+    border-radius: 999px;
+  }
+  @media (max-width: 760px) {
+    .log-row {
+      grid-template-columns: 68px 52px 1fr;
+      row-gap: 2px;
+    }
+    .log-row .msg { grid-column: 2 / 4; }
+  }
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .note {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, .02);
+  }
+  .note h3 {
+    margin: 0 0 8px;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .note p, .note li { font-size: 12.5px; line-height: 1.5; color: #c3d0e2; }
+  .note p { margin: 0; }
+  .note ul { margin: 0; padding-left: 18px; }
+  .note code {
+    color: #8ecbff;
+    font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (max-width: 900px) {
+    .notes { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar">
+    <div>
+      <h1 class="title">Current digital datacentre <span>·</span> software schematic</h1>
+      <div class="meta">Local workstation/WSL + Azure cloud · as represented by the workspace files</div>
+    </div>
+    <div class="badges">
+      <span class="badge">ARCHITECTURE</span>
+      <span class="badge">AZURE FOUNDRY</span>
+      <span class="badge">WSL / ELIXIR</span>
+      <span class="badge">BLAZOR WASM</span>
+    </div>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg class="diagram" viewBox="0 0 1440 1000" role="img" aria-label="Schematic of the current software datacentre: local clients, Elixir runtime, browser storage, Sentry, Azure AI Foundry, Azure identity, and Azure DevOps">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#4b6388"/>
+        </marker>
+        <marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff5c6c"/>
+        </marker>
+      </defs>
+
+      <!-- Zones -->
+      <rect class="zone" x="20" y="110" width="620" height="820" rx="22"/>
+      <text class="zone-title" x="46" y="148">Local · Windows + WSL2</text>
+
+      <rect class="zone" x="680" y="110" width="740" height="820" rx="22"/>
+      <text class="zone-title" x="706" y="148">Azure cloud</text>
+
+      <!-- Edges (behind nodes) -->
+      <path class="edge" d="M 300 285 C 450 285, 600 300, 738 340" marker-end="url(#ah)"/>
+      <text class="edge-label accent" x="470" y="292">HTTPS · /agents/responses</text>
+      <text class="edge-label accent" x="470" y="310">Bearer token</text>
+
+      <path class="edge" d="M 465 400 V 470 H 900 V 442" marker-end="url(#ah)"/>
+      <text class="edge-label accent" x="600" y="462">HTTPS · /responses</text>
+      <text class="edge-label accent" x="600" y="480">AZURE_ACCESS_TOKEN</text>
+
+      <path class="edge dashed" d="M 740 560 C 650 560, 620 520, 602 470" marker-end="url(#ah)"/>
+      <text class="edge-label" x="640" y="548">token</text>
+
+      <path class="edge dashed" d="M 900 490 V 444" marker-end="url(#ah)"/>
+      <text class="edge-label" x="915" y="472">token validation</text>
+
+      <path class="edge dotted" d="M 465 350 V 578" marker-end="url(#ah)"/>
+      <text class="edge-label" x="480" y="470">localStorage</text>
+
+      <path class="edge dotted" d="M 300 465 C 320 520, 330 590, 342 640" marker-end="url(#ah)"/>
+
+      <path class="edge" d="M 300 645 C 320 700, 320 780, 330 818" marker-end="url(#ah)"/>
+      <text class="edge-label" x="356" y="748">DSN</text>
+
+      <path class="edge dashed" d="M 740 760 H 700 V 465 H 604" marker-end="url(#ah)"/>
+      <text class="edge-label" x="706" y="600" transform="rotate(-90 706 600)">CI / build (pending)</text>
+
+      <!-- Local nodes -->
+      <g>
+        <rect class="node accent" x="50" y="220" width="250" height="130" rx="16"/>
+        <text class="n-title" x="74" y="254">Kilo AI widget</text>
+        <text class="n-sub" x="74" y="280">.NET desktop widget (.exe)</text>
+        <text class="n-small" x="74" y="306">Calls Foundry responses API</text>
+        <text class="n-small" x="74" y="326">Token from local storage (web)</text>
+      </g>
+
+      <g>
+        <rect class="node" x="330" y="220" width="270" height="130" rx="16"/>
+        <text class="n-title" x="354" y="254">auction.html</text>
+        <text class="n-sub" x="354" y="280">Vanilla JS + ValueML parser</text>
+        <text class="n-small" x="354" y="306">Fair-value engine + bidding</text>
+        <text class="n-small" x="354" y="326">Client-side only</text>
+      </g>
+
+      <g>
+        <rect class="node" x="50" y="400" width="250" height="130" rx="16"/>
+        <text class="n-title" x="74" y="434">ValuAuction</text>
+        <text class="n-sub" x="74" y="460">Blazor WASM client</text>
+        <text class="n-small" x="74" y="486">Home / NotFound pages</text>
+        <text class="n-small" x="74" y="506">localStorage state</text>
+      </g>
+
+      <g>
+        <rect class="node accent" x="330" y="400" width="270" height="130" rx="16"/>
+        <text class="n-title" x="354" y="434">Elixir runtime</text>
+        <text class="n-sub" x="354" y="460">WSL2 · wheat_agent_client</text>
+        <text class="n-small" x="354" y="486">Built by mix / build-wsl.sh</text>
+        <text class="n-small" x="354" y="506">Calls Foundry responses API</text>
+      </g>
+
+      <g>
+        <rect class="node" x="50" y="580" width="250" height="130" rx="16"/>
+        <text class="n-title" x="74" y="614">Python helpers</text>
+        <text class="n-sub" x="74" y="640">hello_agent.py · audio_app.py</text>
+        <text class="n-small" x="74" y="666">app.py / test_sentry.py</text>
+      </g>
+
+      <g>
+        <rect class="node" x="330" y="580" width="270" height="130" rx="16"/>
+        <text class="n-title" x="354" y="614">Browser storage</text>
+        <text class="n-sub" x="354" y="640">localStorage</text>
+        <text class="n-small" x="354" y="666">Widget token + auction/UI state</text>
+      </g>
+
+      <g>
+        <rect class="node warn" x="50" y="760" width="250" height="120" rx="16"/>
+        <text class="n-title" x="74" y="794">Source &amp; build</text>
+        <text class="n-sub" x="74" y="820">build-wsl.sh · mix.exs · deps</text>
+        <text class="n-small" x="74" y="846">Git / local build outputs</text>
+      </g>
+
+      <!-- Azure nodes -->
+      <g>
+        <rect class="node accent" x="740" y="240" width="340" height="200" rx="18"/>
+        <text class="n-title" x="766" y="280">Azure AI Foundry</text>
+        <text class="n-sub" x="766" y="310">project jhamalsymister-7663</text>
+        <text class="n-small" x="766" y="340">agent wheat-agent-g5896ys3gd</text>
+        <text class="n-small" x="766" y="362">model gpt-5.4-mini (configured)</text>
+        <text class="n-small" x="766" y="392">Responses API · conversations</text>
+      </g>
+
+      <g>
+        <rect class="node" x="740" y="490" width="340" height="140" rx="16"/>
+        <text class="n-title" x="766" y="526">Azure identity</text>
+        <text class="n-sub" x="766" y="554">az login / get-access-token</text>
+        <text class="n-small" x="766" y="584">AZURE_ACCESS_TOKEN or az_token</text>
+      </g>
+
+      <g>
+        <rect class="node warn" x="740" y="680" width="340" height="160" rx="16"/>
+        <text class="n-title" x="766" y="720">Azure DevOps</text>
+        <text class="n-sub" x="766" y="750">repos + pipelines</text>
+        <text class="n-small" x="766" y="782">org/project not provisioned</text>
+        <text class="n-small" x="766" y="804">Stage 4 tooling present</text>
+      </g>
+
+      <!-- Sentry -->
+      <g>
+        <rect class="node" x="330" y="760" width="270" height="120" rx="16"/>
+        <text class="n-title" x="354" y="794">Sentry</text>
+        <text class="n-sub" x="354" y="820">DSN event tracking</text>
+        <text class="n-small" x="354" y="846">app.py / test_sentry.py</text>
+      </g>
+    </svg>
+
+    <div class="legend">
+      <span class="legend-item"><span class="swatch"></span> request / data path</span>
+      <span class="legend-item"><span class="swatch dashed"></span> build/CI or unprovisioned</span>
+      <span class="legend-item"><span class="swatch dotted"></span> local persistence</span>
+    </div>
+  </div>
+
+  <section class="live-screen" aria-labelledby="liveTitle">
+    <div class="live-head">
+      <div class="live-title" id="liveTitle">
+        <span class="live-dot" id="liveDot"></span>
+        Moving log
+        <span class="live-note">simulated stream</span>
+      </div>
+      <div class="live-controls">
+        <button id="pauseLog" type="button">Pause</button>
+        <button id="clearLog" type="button">Clear</button>
+      </div>
+    </div>
+    <div class="live-screen-body" id="log" aria-live="polite" aria-label="Live event log"></div>
+    <div class="live-foot">Generated locally for demonstration · <span id="logCount">0</span> events · not production telemetry</div>
+  </section>
+
+  <div class="notes">
+    <div class="note">
+      <h3>Local estate</h3>
+      <p>Windows hosts the .NET widget and browser clients. WSL2 runs the Elixir escript and Python helpers. Auction and ValuAuction are client-side apps; their state lives in browser localStorage.</p>
+    </div>
+    <div class="note">
+      <h3>Azure estate</h3>
+      <p>Azure AI Foundry hosts the agent and model. Azure identity supplies bearer tokens. Azure DevOps is shown for source/pipelines, but its org/project is not provisioned in this workspace.</p>
+    </div>
+    <div class="note">
+      <h3>Limits of this view</h3>
+      <ul>
+        <li>No physical racks, power, cooling, or network facilities are included.</li>
+        <li>Hosting for <code>auction.html</code>/Blazor is not configured in the workspace.</li>
+        <li>The model name is the configured value; confirm deployment state before relying on it.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var log = document.getElementById("log");
+  var countEl = document.getElementById("logCount");
+  var pauseBtn = document.getElementById("pauseLog");
+  var clearBtn = document.getElementById("clearLog");
+  var liveDot = document.getElementById("liveDot");
+  var running = true;
+  var timer = null;
+  var index = 0;
+
+  var groupOrder = [
+    "node-widget", "node-auction", "node-valuauction", "node-elixir",
+    "node-python", "node-storage", "node-build", "node-foundry",
+    "node-identity", "node-devops", "node-sentry"
+  ];
+  var groups = document.querySelectorAll("g");
+  groupOrder.forEach(function (id, i) {
+    if (groups[i]) groups[i].id = id;
+  });
+
+  var queue = [
+    { src: "widget", level: "info", msg: "POST /agents/responses → 200 (184 ms)" },
+    { src: "foundry", level: "ok", msg: "conversation created · response ready" },
+    { src: "elixir", level: "info", msg: "POST /responses → 200 (210 ms) · AZURE_ACCESS_TOKEN" },
+    { src: "identity", level: "ok", msg: "Azure token refreshed · cognitiveservices.azure.com" },
+    { src: "storage", level: "ok", msg: "localStorage: auction state saved" },
+    { src: "sentry", level: "info", msg: "Sentry envelope accepted · event logged" },
+    { src: "python", level: "info", msg: "hello_agent.py: reply received" },
+    { src: "devops", level: "warn", msg: "Azure DevOps pipeline skipped · org/project not provisioned" },
+    { src: "foundry", level: "warn", msg: "model latency elevated · p95 1.8 s" },
+    { src: "elixir", level: "error", msg: "retry after timeout · attempt 2/3" }
+  ];
+
+  function stamp() {
+    return new Date().toLocaleTimeString("en-GB", { hour12: false });
+  }
+
+  function highlight(src, isProblem) {
+    var node = document.getElementById("node-" + src);
+    if (!node) return;
+    node.classList.add("live");
+    if (isProblem) node.classList.add("warn");
+    setTimeout(function () {
+      node.classList.remove("live", "warn");
+    }, 1800);
+  }
+
+  function add(event) {
+    var row = document.createElement("div");
+    row.className = "log-row " + event.level;
+
+    var time = document.createElement("time");
+    time.textContent = stamp();
+
+    var level = document.createElement("span");
+    level.className = "lvl";
+    level.textContent = event.level.toUpperCase();
+
+    var src = document.createElement("span");
+    src.className = "src";
+    src.textContent = event.src;
+
+    var msg = document.createElement("span");
+    msg.className = "msg";
+    msg.textContent = event.msg;
+
+    row.appendChild(time);
+    row.appendChild(level);
+    row.appendChild(src);
+    row.appendChild(msg);
+    log.appendChild(row);
+
+    while (log.children.length > 120) {
+      log.removeChild(log.firstChild);
+    }
+
+    countEl.textContent = String(Number(countEl.textContent) + 1);
+    log.scrollTop = log.scrollHeight;
+    highlight(event.src, event.level === "warn" || event.level === "error");
+  }
+
+  function tick() {
+    if (!running) return;
+    add(queue[index % queue.length]);
+    index += 1;
+    timer = setTimeout(tick, 1200 + Math.random() * 1600);
+  }
+
+  pauseBtn.addEventListener("click", function () {
+    running = !running;
+    pauseBtn.textContent = running ? "Pause" : "Resume";
+    liveDot.classList.toggle("paused", !running);
+    clearTimeout(timer);
+    if (running) tick();
+  });
+
+  clearBtn.addEventListener("click", function () {
+    log.replaceChildren();
+    countEl.textContent = "0";
+  });
+
+  add(queue[0]);
+  add(queue[1]);
+  add(queue[2]);
+  timer = setTimeout(tick, 1800);
+})();
+</script>
+</body>
+</html>

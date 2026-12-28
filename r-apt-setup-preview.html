@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R apt setup — preview</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #080d16;
+    --panel: #101a2b;
+    --panel-2: #0c1422;
+    --text: #e8eefc;
+    --muted: #8ea3c0;
+    --line: #22304a;
+    --accent: #5aa9ff;
+    --green: #35d07f;
+    --yellow: #ffcc66;
+    --red: #ff5c6c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px 20px 40px;
+    color: var(--text);
+    background:
+      radial-gradient(circle at 15% 0%, #16263f 0, transparent 45%),
+      var(--bg);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .page { max-width: 1120px; margin: 0 auto; }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .title { margin: 0; font-size: 20px; }
+  .title code { color: var(--accent); font: 700 15px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .meta { margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    padding: 7px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .03);
+    color: var(--muted);
+    font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: nowrap;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, .72fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .35);
+  }
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .panel-head h2 {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .actions { display: flex; gap: 8px; }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 8px 11px;
+    color: var(--text);
+    background: rgba(255, 255, 255, .04);
+    font: 700 11px/1 ui-sans-serif, system-ui, sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn:hover { background: rgba(255, 255, 255, .08); }
+  .btn.primary {
+    color: #06101f;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .code-wrap { overflow: auto; max-height: 78vh; }
+  pre.code {
+    margin: 0;
+    padding: 16px 0 18px;
+    font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #dce6f5;
+  }
+  .line { display: block; white-space: pre; }
+  .ln {
+    display: inline-block;
+    width: 3.2em;
+    margin-right: 1em;
+    text-align: right;
+    color: #4d6079;
+    user-select: none;
+  }
+  .com { color: #7f93ad; font-style: italic; }
+  .cmd { color: #8ecbff; }
+  .str { color: #ffab70; }
+  .var { color: #c792ea; }
+  .builtin { color: #ff9acb; }
+  .kw { color: #c792ea; }
+  .side { display: grid; gap: 14px; }
+  .side .panel { overflow: hidden; }
+  .side h3 {
+    margin: 0;
+    padding: 14px 16px 10px;
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .side ol, .side ul { margin: 0; padding: 0 16px 16px 34px; }
+  .side li { margin: 9px 0; font-size: 13px; line-height: 1.5; color: #c9d6e8; }
+  .side code {
+    color: var(--accent);
+    font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .warn {
+    margin: 0 16px 16px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--yellow);
+    border-radius: 10px;
+    background: rgba(255, 204, 102, .07);
+    color: #f0d9a8;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .warn strong { color: var(--yellow); }
+  .danger {
+    margin: 0 16px 16px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--red);
+    border-radius: 10px;
+    background: rgba(255, 92, 108, .07);
+    color: #f3bcbf;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .danger strong { color: var(--red); }
+  .run {
+    margin: 0;
+    padding: 14px 16px;
+    font: 12.5px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #b9f6cf;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .note {
+    margin-top: 16px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .code-wrap { max-height: 60vh; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar">
+    <div>
+      <h1 class="title"><code>apt</code> + CRAN/R setup — preview</h1>
+      <div class="meta">Ubuntu/Debian package configuration · 23 lines · snippet with blank lines</div>
+    </div>
+    <div class="badges">
+      <span class="badge">apt</span>
+      <span class="badge">CRAN</span>
+      <span class="badge">R</span>
+      <span class="badge">Ubuntu</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Script</h2>
+        <div class="actions">
+          <button class="btn" id="copy" type="button">Copy</button>
+        </div>
+      </div>
+      <div class="code-wrap">
+<pre class="code"><code><span class="line"><span class="ln">1</span><span class="src"><span class="com"># update indices</span></span></span>
+<span class="line"><span class="ln">2</span><span class="src"></span></span>
+<span class="line"><span class="ln">3</span><span class="src"><span class="builtin">apt</span> <span class="builtin">update</span> <span class="builtin">-qq</span></span></span>
+<span class="line"><span class="ln">4</span><span class="src"></span></span>
+<span class="line"><span class="ln">5</span><span class="src"><span class="com"># install two helper packages we need</span></span></span>
+<span class="line"><span class="ln">6</span><span class="src"></span></span>
+<span class="line"><span class="ln">7</span><span class="src"><span class="builtin">apt</span> <span class="builtin">install</span> <span class="builtin">--no-install-recommends</span> software-properties-common dirmngr</span></span>
+<span class="line"><span class="ln">8</span><span class="src"></span></span>
+<span class="line"><span class="ln">9</span><span class="src"><span class="com"># add the signing key (by Michael Rutter) for these repos</span></span></span>
+<span class="line"><span class="ln">10</span><span class="src"></span></span>
+<span class="line"><span class="ln">11</span><span class="src"><span class="com"># To verify key, run gpg --show-keys /etc/apt/trusted.gpg.d/cran_ubuntu_key.asc</span></span></span>
+<span class="line"><span class="ln">12</span><span class="src"></span></span>
+<span class="line"><span class="ln">13</span><span class="src"><span class="com"># Fingerprint: E298A3A825C0D65DFD57CBB651716619E084DAB9</span></span></span>
+<span class="line"><span class="ln">14</span><span class="src"></span></span>
+<span class="line"><span class="ln">15</span><span class="src"><span class="fn">wget</span> <span class="builtin">-qO-</span> <span class="str">https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc</span> <span class="builtin">|</span> <span class="fn">tee</span> <span class="str">-a</span> <span class="str">/etc/apt/trusted.gpg.d/cran_ubuntu_key.asc</span></span></span>
+<span class="line"><span class="ln">16</span><span class="src"></span></span>
+<span class="line"><span class="ln">17</span><span class="src"><span class="com"># add the repo from CRAN -- lsb_release adjusts to 'noble' or 'jammy' or ... as needed</span></span></span>
+<span class="line"><span class="ln">18</span><span class="src"></span></span>
+<span class="line"><span class="ln">19</span><span class="src"><span class="fn">add-apt-repository</span> <span class="str">"deb https://cloud.r-project.org/bin/linux/ubuntu $(<span class="fn">lsb_release</span> <span class="builtin">-cs</span>)-cran40/"</span></span></span>
+<span class="line"><span class="ln">20</span><span class="src"></span></span>
+<span class="line"><span class="ln">21</span><span class="src"><span class="com"># install R itself</span></span></span>
+<span class="line"><span class="ln">22</span><span class="src"></span></span>
+<span class="line"><span class="ln">23</span><span class="src"><span class="builtin">sudo</span> <span class="builtin">apt</span> <span class="builtin">install</span> <span class="builtin">--no-install-recommends</span> r-base</span></code></pre>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h3>What it does</h3>
+        <ol>
+          <li>Refreshes APT package indexes quietly.</li>
+          <li>Installs <code>software-properties-common</code> (for <code>add-apt-repository</code>) and <code>dirmngr</code> (for key/download handling).</li>
+          <li>Downloads the CRAN marutter signing key and appends it to APT's trusted key directory.</li>
+          <li>Adds the CRAN repository for the current Ubuntu codename, using the <code>cran40</code> suite.</li>
+          <li>Installs <code>r-base</code> without recommended packages.</li>
+        </ol>
+      </section>
+
+      <section class="panel">
+        <h3>Security check</h3>
+        <p class="warn">Verify the key fingerprint before trusting the repository. The snippet lists <code>E298A3A825C0D65DFD57CBB651716619E084DAB9</code>; compare it with the output of <code>gpg --show-keys</code> on the downloaded key. Only add repositories from sources you trust.</p>
+      </section>
+
+      <section class="panel">
+        <h3>Permission and repetition</h3>
+        <ul>
+          <li>Lines 3, 7, 15, and 19 write to system state but do not use <code>sudo</code>. Run the snippet as root or prefix those commands with <code>sudo</code>; line 23 already does.</li>
+          <li><code>tee -a</code> appends the key on every run, duplicating it. Prefer a single dearmored key file or check whether it already exists.</li>
+          <li><code>lsb_release</code> may require the <code>lsb-release</code> package on minimal installations.</li>
+          <li>Confirm the current CRAN suite name for your Ubuntu release; <code>cran40</code> is specific to the snippet's target.</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h3>Suggested run</h3>
+        <pre class="run">sudo apt update -qq
+sudo apt install --no-install-recommends software-properties-common dirmngr lsb-release
+
+curl -fsSL https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc \
+  | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/cran_ubuntu_key.gpg
+
+sudo add-apt-repository "deb https://cloud.r-project.org/bin/linux/ubuntu $(lsb_release -cs)-cran40/"
+sudo apt update
+sudo apt install --no-install-recommends r-base</pre>
+      </section>
+    </aside>
+  </div>
+
+  <p class="note">Static preview of the supplied snippet. It has not been executed here; package availability and repository suite names depend on the Ubuntu release and CRAN's current repository layout.</p>
+</div>
+
+<script>
+  document.getElementById("copy").addEventListener("click", async function () {
+    var text = Array.prototype.map.call(document.querySelectorAll("pre.code .line"), function (line) {
+      var src = line.querySelector(".src");
+      return src ? src.innerText : "";
+    }).join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      this.textContent = "Copied";
+    } catch (e) {
+      this.textContent = "Copy failed";
+    }
+    setTimeout(function () { this.textContent = "Copy"; }.bind(this), 1500);
+  });
+</script>
+</body>
+</html>

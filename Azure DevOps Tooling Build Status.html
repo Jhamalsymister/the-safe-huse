@@ -1,0 +1,130 @@
+<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://cdn.plot.ly https://cdn.bokeh.org https://cdn.holoviz.org; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://cdn.plot.ly https://cdn.bokeh.org https://cdn.holoviz.org; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://cdn.plot.ly https://cdn.bokeh.org https://cdn.holoviz.org; media-src data: blob:; connect-src 'none'; worker-src blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<html lang="en">
+<head><style id="kilo-html-render-theme">:root{color-scheme:dark;--background:rgb(17, 17, 17);--foreground:rgb(212, 212, 212);--muted:rgb(51, 51, 51);--muted-foreground:rgb(163, 163, 163);--card:rgb(24, 24, 24);--card-foreground:rgb(212, 212, 212);--popover:rgb(43, 43, 43);--popover-foreground:rgb(212, 212, 212);--secondary:oklch(0.869938 0.0000433445 none / 0.05);--secondary-foreground:rgb(212, 212, 212);--border:rgba(255, 255, 255, 0.1);--input:rgba(255, 255, 255, 0.1);--ring:rgb(163, 163, 163);--primary:rgb(237, 237, 237);--primary-foreground:rgb(17, 17, 17);--accent:oklch(0.869938 0.0000433445 none / 0.05);--accent-foreground:rgb(212, 212, 212);--destructive:rgb(248, 113, 113);--success:rgb(74, 222, 128);--warning:rgb(251, 191, 36);--info:rgb(96, 165, 250);--chart-1:#60a5fa;--chart-2:#fb923c;--chart-3:#34d399;--chart-4:#facc15;--chart-5:#f472b6;--chart-6:#a78bfa;--radius:.625rem;--font-sans:"Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;--font-mono:"Source Code Pro Variable", "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}html{color:var(--foreground);font-family:var(--font-sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}body{margin:0}code,kbd,pre,samp{font-family:var(--font-mono)}:where(:focus-visible){outline:2px solid var(--ring);outline-offset:-2px}html{background:var(--background)}body{padding:24px}</style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<style>
+  :root{
+    --bg-transparent: transparent;
+    --fg: var(--foreground, #e8eaed);
+    --muted: var(--muted-foreground, #9aa0aa);
+    --card: var(--card, #171a21);
+    --border: var(--border, #2a2f3a);
+    --good: var(--success, #2ecc71);
+    --warn: var(--warning, #f1c40f);
+    --bad: var(--destructive, #e74c3c);
+    --accent: var(--primary, #4f8cff);
+    --font-mono: var(--font-mono, ui-monospace, monospace);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font-sans, system-ui, sans-serif);color:var(--fg);background:var(--bg-transparent);}
+  .pipeline{border:1px solid var(--border);border-radius:14px;background:var(--card);overflow:hidden;}
+  .p-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border);}
+  .p-head .logo{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#0078d4,#4f8cff);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:13px;}
+  .p-head h2{margin:0;font-size:16px;letter-spacing:.2px}
+  .p-head .sub{color:var(--muted);font-size:12px;margin-top:2px}
+  .p-head .spacer{flex:1}
+  .run-id{font-family:var(--font-mono);font-size:12px;color:var(--muted);}
+  .stage{display:flex;align-items:flex-start;gap:14px;padding:14px 20px;border-bottom:1px solid var(--border);}
+  .stage:last-child{border-bottom:0}
+  .dot{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex:0 0 auto;margin-top:2px;}
+  .dot.ok{background:rgba(46,204,113,.15);color:var(--good);}
+  .dot.warn{background:rgba(241,196,15,.15);color:var(--warn);}
+  .dot.info{background:rgba(79,140,255,.15);color:var(--accent);}
+  .stage .body{flex:1;min-width:0}
+  .stage .name{font-weight:600;font-size:14px}
+  .stage .name .tag{font-size:11px;font-weight:500;color:var(--muted);margin-left:8px}
+  .stage .detail{color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5;word-break:break-word}
+  .kv{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;margin-top:8px;font-size:13px}
+  .kv .k{color:var(--muted)}
+  .kv .v{font-family:var(--font-mono);color:var(--fg)}
+  code{background:var(--border);padding:1px 5px;border-radius:4px;font-size:12px;font-family:var(--font-mono);}
+  .p-foot{padding:12px 20px;border-top:1px solid var(--border);display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);background:rgba(255,255,255,.02)}
+  .p-foot b{color:var(--fg);font-weight:600}
+  .summary{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .chip{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--border);border-radius:10px;background:var(--card);font-size:13px}
+  .chip .b{width:8px;height:8px;border-radius:50%}
+  .chip .b.ok{background:var(--good)} .chip .b.warn{background:var(--warn)} .chip .b.info{background:var(--accent)}
+</style>
+</head>
+<body>
+  <div class="summary">
+    <div class="chip"><span class="b ok"></span> az login · signed in</div>
+    <div class="chip"><span class="b ok"></span> Azure CLI 2.93.0</div>
+    <div class="chip"><span class="b ok"></span> azure-devops ext 1.0.12</div>
+    <div class="chip"><span class="b warn"></span> org / project defaults · not set</div>
+  </div>
+
+  <div class="pipeline">
+    <div class="p-head">
+      <div class="logo">AZ</div>
+      <div>
+        <h2>Azure DevOps Tooling — Build Status</h2>
+        <div class="sub">ValuAuction workspace · build-format preview of <code>az login</code> &amp; <code>az devops</code></div>
+      </div>
+      <div class="spacer"></div>
+      <div class="run-id">build #2026.11.21</div>
+    </div>
+
+    <div class="stage">
+      <div class="dot ok">✓</div>
+      <div class="body">
+        <div class="name">Stage 1 · Azure CLI installed <span class="tag">succeeded</span></div>
+        <div class="detail">winget · Microsoft.AzureCLI</div>
+        <div class="kv">
+          <span class="k">version</span><span class="v">2.93.0</span>
+          <span class="k">python</span><span class="v">3.14.10 (x64)</span>
+          <span class="k">path</span><span class="v">C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin\az.cmd</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="dot ok">✓</div>
+      <div class="body">
+        <div class="name">Stage 2 · azure-devops extension loaded <span class="tag">succeeded</span></div>
+        <div class="detail">Command group <code>az devops</code> + <code>az repos</code> / <code>az pipelines</code> / <code>az boards</code></div>
+        <div class="kv">
+          <span class="k">extension</span><span class="v">azure-devops 1.0.12</span>
+          <span class="k">groups</span><span class="v">63 groups · 209 commands</span>
+          <span class="k">path</span><span class="v">C:\Users\PC\.azure\cliextensions\azure-devops</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="dot ok">✓</div>
+      <div class="body">
+        <div class="name">Stage 3 · <code>az login</code> <span class="tag">succeeded</span></div>
+        <div class="detail">Browser sign-in · tenant-level account (no subscription)</div>
+        <div class="kv">
+          <span class="k">user</span><span class="v">jhamalsymister@gmail.com</span>
+          <span class="k">tenantId</span><span class="v">05c0cb1e-9700-44f4-81e5-f5c0ff5891f7</span>
+          <span class="k">tenant</span><span class="v">Default Directory</span>
+          <span class="k">scope</span><span class="v">tenant-level · --allow-no-subscriptions</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="dot warn">!</div>
+      <div class="body">
+        <div class="name">Stage 4 · <code>az devops</code> defaults <span class="tag">pending your input</span></div>
+        <div class="detail">Organization &amp; project not configured yet. Once set, commands like <code>az repos list</code> and <code>az pipelines list</code> work without flags.</div>
+        <div class="kv">
+          <span class="k">organization</span><span class="v">— (e.g. https://dev.azure.com/myorg)</span>
+          <span class="k">project</span><span class="v">— (e.g. my-site)</span>
+          <span class="k">run</span><span class="v">az devops configure --defaults organization=… project=…</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-foot">
+      <span>result: <b>4 stages</b></span>
+      <span>succeeded: <b style="color:var(--good)">3</b></span>
+      <span>pending: <b style="color:var(--warn)">1</b></span>
+      <span>failed: <b style="color:var(--bad)">0</b></span>
+    </div>
+  </div>
+</body>
+</html>

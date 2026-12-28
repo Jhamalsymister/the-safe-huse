@@ -1,0 +1,167 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://cdn.plot.ly https://cdn.bokeh.org https://cdn.holoviz.org; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://cdn.plot.ly https://cdn.bokeh.org https://cdn.holoviz.org; img-src data: blob:; font-src data: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://cdn.plot.ly https://cdn.bokeh.org https://cdn.holoviz.org; media-src data: blob:; connect-src 'none'; worker-src blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<html lang="en">
+<head><style id="kilo-html-render-theme">:root{color-scheme:dark;--background:rgb(17, 17, 17);--foreground:rgb(212, 212, 212);--muted:rgb(51, 51, 51);--muted-foreground:rgb(163, 163, 163);--card:rgb(24, 24, 24);--card-foreground:rgb(212, 212, 212);--popover:rgb(43, 43, 43);--popover-foreground:rgb(212, 212, 212);--secondary:oklch(0.869938 0.0000433445 none / 0.05);--secondary-foreground:rgb(212, 212, 212);--border:rgba(255, 255, 255, 0.1);--input:rgba(255, 255, 255, 0.1);--ring:rgb(163, 163, 163);--primary:rgb(237, 237, 237);--primary-foreground:rgb(17, 17, 17);--accent:oklch(0.869938 0.0000433445 none / 0.05);--accent-foreground:rgb(212, 212, 212);--destructive:rgb(248, 113, 113);--success:rgb(74, 222, 128);--warning:rgb(251, 191, 36);--info:rgb(96, 165, 250);--chart-1:#60a5fa;--chart-2:#fb923c;--chart-3:#34d399;--chart-4:#facc15;--chart-5:#f472b6;--chart-6:#a78bfa;--radius:.625rem;--font-sans:"Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;--font-mono:"Source Code Pro Variable", "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}html{color:var(--foreground);font-family:var(--font-sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}body{margin:0}code,kbd,pre,samp{font-family:var(--font-mono)}:where(:focus-visible){outline:2px solid var(--ring);outline-offset:-2px}html{background:var(--background)}body{padding:24px}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WheatAgent architecture</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: transparent;
+    color: var(--foreground, #1f2328);
+    font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 18px 6px 10px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 12px; }
+  .pill {
+    font: 500 11px/1 var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    color: var(--muted-foreground, #57606a);
+    background: var(--accent, #f6f8fa);
+    border: 1px solid var(--border, #d0d7de);
+    border-radius: 999px;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+  .diagram { width: 100%; height: auto; display: block; overflow: visible; }
+  .node {
+    fill: var(--card, #ffffff);
+    stroke: var(--border, #d0d7de);
+    stroke-width: 1.5;
+  }
+  .node.accent { stroke: var(--primary, #0969da); stroke-width: 2; }
+  .node .t { fill: var(--foreground, #1f2328); font-size: 15px; font-weight: 650; }
+  .node .s { fill: var(--muted-foreground, #57606a); font-size: 11.5px; }
+  .node .k { fill: var(--primary, #0969da); font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+  .arrow { fill: none; stroke: var(--border, #b6bec7); stroke-width: 2; }
+  .arrow.dash { stroke-dasharray: 7 6; animation: dash 14s linear infinite; }
+  .arrow-head path { stroke: var(--border, #b6bec7); fill: var(--border, #b6bec7); }
+  .lbl { fill: var(--muted-foreground, #57606a); font-size: 10.5px; }
+  .lbl.accent { fill: var(--primary, #0969da); }
+  @keyframes dash { to { stroke-dashoffset: -26; } }
+  @media (prefers-reduced-motion: reduce) { .arrow.dash { animation: none; } }
+  .files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .file {
+    border: 1px solid var(--border, #d0d7de);
+    border-radius: 10px;
+    background: var(--card, #ffffff);
+    padding: 10px 12px;
+  }
+  .file code {
+    display: block;
+    font: 600 12px/1.4 var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    color: var(--foreground, #1f2328);
+    margin-bottom: 4px;
+  }
+  .file span { font-size: 11.5px; line-height: 1.45; color: var(--muted-foreground, #57606a); }
+  .foot {
+    margin-top: 12px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--muted-foreground, #57606a);
+  }
+  .foot code {
+    font: 11px/1.4 var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    color: var(--foreground, #1f2328);
+  }
+  @media (max-width: 760px) { .files { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pills">
+    <span class="pill">WHEAT_AGENT_ENDPOINT</span>
+    <span class="pill">WHEAT_AGENT_NAME</span>
+    <span class="pill">AZURE_ACCESS_TOKEN</span>
+    <span class="pill">:httpc + Poison · no NIFs</span>
+  </div>
+
+  <svg class="diagram" viewBox="0 0 1040 600" role="img" aria-label="Architecture diagram from the Windows widget through the Elixir escript and Foundry client to Azure AI Foundry">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="arrow-head" d="M 0 0 L 10 5 L 0 10 z"/>
+      </marker>
+    </defs>
+
+    <!-- Widget -->
+    <rect class="node" x="20" y="70" width="220" height="130" rx="14"/>
+    <text class="k" x="40" y="98">1 · TRIGGER</text>
+    <text class="t" x="40" y="126">Windows widget</text>
+    <text class="s" x="40" y="148">kilo ai · .exe</text>
+    <text class="s" x="40" y="168">calls the WSL escript</text>
+
+    <!-- CLI -->
+    <rect class="node" x="280" y="70" width="220" height="130" rx="14"/>
+    <text class="k" x="300" y="98">2 · ENTRY</text>
+    <text class="t" x="300" y="126">Elixir escript</text>
+    <text class="s" x="300" y="148">wheat_agent_cli.ex</text>
+    <text class="s" x="300" y="168">main/1 · env + argv</text>
+
+    <!-- Client -->
+    <rect class="node accent" x="560" y="70" width="260" height="130" rx="14"/>
+    <text class="k" x="580" y="98">3 · CLIENT</text>
+    <text class="t" x="580" y="126">WheatAgent.Client</text>
+    <text class="s" x="580" y="148">start_link/3 · create_conversation/1</text>
+    <text class="s" x="580" y="168">create_response/3 · Poison JSON</text>
+
+    <!-- Foundry -->
+    <rect class="node" x="560" y="300" width="300" height="120" rx="14"/>
+    <text class="k" x="580" y="328">4 · RUNTIME</text>
+    <text class="t" x="580" y="356">Azure AI Foundry</text>
+    <text class="s" x="580" y="378">project agent endpoint</text>
+    <text class="s" x="580" y="398">conversations · responses</text>
+
+    <!-- Model -->
+    <rect class="node" x="900" y="300" width="130" height="120" rx="14"/>
+    <text class="k" x="918" y="328">5</text>
+    <text class="t" x="918" y="356">Deployed</text>
+    <text class="t" x="918" y="376">model</text>
+    <text class="s" x="918" y="400">output_text</text>
+
+    <!-- Credential -->
+    <rect class="node" x="20" y="430" width="300" height="110" rx="14"/>
+    <text class="k" x="40" y="458">AUTH</text>
+    <text class="t" x="40" y="486">Credential source</text>
+    <text class="s" x="40" y="508">az account get-access-token</text>
+    <text class="s" x="40" y="528">Bearer → Authorization header</text>
+
+    <!-- Flow 1 -->
+    <path class="arrow" d="M 240 135 H 278" marker-end="url(#ah)"/>
+    <text class="lbl" x="259" y="124" text-anchor="middle">invoke</text>
+
+    <!-- Flow 2 -->
+    <path class="arrow" d="M 500 135 H 558" marker-end="url(#ah)"/>
+    <text class="lbl" x="529" y="124" text-anchor="middle">link</text>
+
+    <!-- Flow 3 -->
+    <path class="arrow" d="M 690 200 V 298" marker-end="url(#ah)"/>
+    <text class="lbl" x="704" y="246">POST /conversations</text>
+    <text class="lbl" x="704" y="262">POST /responses</text>
+
+    <!-- Flow 4 -->
+    <path class="arrow" d="M 860 360 H 898" marker-end="url(#ah)"/>
+
+    <!-- Flow 5 return -->
+    <path class="arrow" d="M 965 300 V 135 H 822" marker-end="url(#ah)"/>
+    <text class="lbl accent" x="886" y="122" text-anchor="middle">output_text</text>
+
+    <!-- Flow 6 auth -->
+    <path class="arrow dash" d="M 320 480 H 540 V 135 H 562" marker-end="url(#ah)"/>
+    <text class="lbl" x="340" y="468">token per run</text>
+  </svg>
+
+  <div class="files">
+    <div class="file"><code>mix.exs</code><span>escript entry :wheat_agent_client; app :elixir ~> 1.14; dep poison ~&gt; 5.0</span></div>
+    <div class="file"><code>lib/wheat_agent_cli.ex</code><span>Prints header, resolves endpoint/agent, exits 1 on connection or response errors.</span></div>
+    <div class="file"><code>lib/wheat_agent_client.ex</code><span>:httpc for transport, Poison for JSON, token from env or <code>az</code> CLI.</span></div>
+  </div>
+
+  <div class="foot">
+    Defaults: <code>https://jhamalsymister-7663-resource.services.ai.azure.com/api/projects/jhamalsymister-7663</code>
+    and agent <code>wheat-agent-g5896ys3gd</code>. Reply text is read from <code>output_text</code>; any non-200 becomes an
+    <code>{:error, {stage, status, body}}</code> returned to the CLI.
+  </div>
+</div>
+</body>
+</html>

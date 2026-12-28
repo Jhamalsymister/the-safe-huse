@@ -1,0 +1,7 @@
+C:\Users\PC\Downloads\hvac handbooks\WheatAgent.Widget\publish\kilo-ai-wheat-widget.pdb
+C:\Users\PC\Downloads\hvac handbooks\WheatAgent.Widget\publish\D3DCompiler_47_cor3.dll
+C:\Users\PC\Downloads\hvac handbooks\WheatAgent.Widget\publish\PenImc_cor3.dll
+C:\Users\PC\Downloads\hvac handbooks\WheatAgent.Widget\publish\PresentationNative_cor3.dll
+C:\Users\PC\Downloads\hvac handbooks\WheatAgent.Widget\publish\vcruntime140_cor3.dll
+C:\Users\PC\Downloads\hvac handbooks\WheatAgent.Widget\publish\wpfgfx_cor3.dll
+C:\Users\PC\Downloads\hvac handbooks\WheatAgent.Widget\publish\kilo-ai-wheat-widget.exe
