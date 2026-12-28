@@ -1,0 +1,7 @@
+{
+  "editor.tabSize": 2,
+  "files.associations": { "*.ex": "elixir", "*.erl": "erlang" },
+  "elixirLS.dialyzerEnabled": false,
+  "erlang.linting": true,
+  "C_Cpp.default.cppStandard": "c++17"
+}

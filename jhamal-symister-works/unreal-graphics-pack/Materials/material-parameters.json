@@ -2,12 +2,238 @@
   "pack": "Jhamal Symister Gold Space Graphics Pack (original, Unreal-ready)",
   "engine": "Unreal Engine 5.x",
   "materials": [
-    {"name":"M_GoldWaves","baseColor":"Textures/T_GoldWaves_BC.png","emissive":"Textures/T_GoldWaves_E.png","emissiveIntensity":1.4,"roughness":0.35,"metallic":0.65,"tiling":[1,1]},
-    {"name":"M_QuantumOrbits","baseColor":"Textures/T_QuantumOrbits_BC.png","emissive":"Textures/T_QuantumOrbits_E.png","emissiveIntensity":1.8,"roughness":0.3,"metallic":0.7,"tiling":[1,1]},
-    {"name":"M_GeoArcs","baseColor":"Textures/T_GeoArcs_BC.png","emissive":"Textures/T_GeoArcs_E.png","emissiveIntensity":1.5,"roughness":0.4,"metallic":0.5,"tiling":[1,1]},
-    {"name":"M_NebulaGold","baseColor":"Textures/T_NebulaGold_BC.png","emissive":"Textures/T_NebulaGold_E.png","emissiveIntensity":1.1,"roughness":0.85,"metallic":0.0,"tiling":[1,1],"suggestedUse":"skybox / backdrop plane, Unlit shading model"},
-    {"name":"M_BinaryRain","baseColor":"Textures/T_BinaryRain_BC.png","emissive":"Textures/T_BinaryRain_E.png","emissiveIntensity":2.0,"roughness":0.5,"metallic":0.2,"tiling":[2,2],"pannerSpeed":[0,-0.25]},
-    {"name":"M_AshSwirl","baseColor":"Textures/T_AshSwirl_BC.png","emissive":"Textures/T_AshSwirl_E.png","emissiveIntensity":1.3,"roughness":0.7,"metallic":0.1,"tiling":[1,1]}
+    {
+      "name": "M_GoldWaves",
+      "baseColor": "Textures/T_GoldWaves_BC.png",
+      "emissive": "Textures/T_GoldWaves_E.png",
+      "emissiveIntensity": 1.4,
+      "roughness": 0.35,
+      "metallic": 0.65,
+      "tiling": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "M_QuantumOrbits",
+      "baseColor": "Textures/T_QuantumOrbits_BC.png",
+      "emissive": "Textures/T_QuantumOrbits_E.png",
+      "emissiveIntensity": 1.8,
+      "roughness": 0.3,
+      "metallic": 0.7,
+      "tiling": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "M_GeoArcs",
+      "baseColor": "Textures/T_GeoArcs_BC.png",
+      "emissive": "Textures/T_GeoArcs_E.png",
+      "emissiveIntensity": 1.5,
+      "roughness": 0.4,
+      "metallic": 0.5,
+      "tiling": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "M_NebulaGold",
+      "baseColor": "Textures/T_NebulaGold_BC.png",
+      "emissive": "Textures/T_NebulaGold_E.png",
+      "emissiveIntensity": 1.1,
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "tiling": [
+        1,
+        1
+      ],
+      "suggestedUse": "skybox / backdrop plane, Unlit shading model"
+    },
+    {
+      "name": "M_BinaryRain",
+      "baseColor": "Textures/T_BinaryRain_BC.png",
+      "emissive": "Textures/T_BinaryRain_E.png",
+      "emissiveIntensity": 2.0,
+      "roughness": 0.5,
+      "metallic": 0.2,
+      "tiling": [
+        2,
+        2
+      ],
+      "pannerSpeed": [
+        0,
+        -0.25
+      ]
+    },
+    {
+      "name": "M_AshSwirl",
+      "baseColor": "Textures/T_AshSwirl_BC.png",
+      "emissive": "Textures/T_AshSwirl_E.png",
+      "emissiveIntensity": 1.3,
+      "roughness": 0.7,
+      "metallic": 0.1,
+      "tiling": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "M_WoodPlanks",
+      "category": "natural-construction",
+      "baseColor": "Textures/T_WoodPlanks_BC.png",
+      "roughnessMap": "Textures/T_WoodPlanks_R.png",
+      "emissive": null,
+      "emissiveIntensity": 0,
+      "roughness": 0.72,
+      "metallic": 0.0,
+      "tiling": [
+        2,
+        2
+      ],
+      "suggestedUse": "floors, walls, crates"
+    },
+    {
+      "name": "M_Stone",
+      "category": "natural-construction",
+      "baseColor": "Textures/T_Stone_BC.png",
+      "roughnessMap": "Textures/T_Stone_R.png",
+      "emissive": null,
+      "emissiveIntensity": 0,
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "tiling": [
+        2,
+        2
+      ],
+      "suggestedUse": "walls, foundations, rock"
+    },
+    {
+      "name": "M_Brick",
+      "category": "natural-construction",
+      "baseColor": "Textures/T_Brick_BC.png",
+      "roughnessMap": "Textures/T_Brick_R.png",
+      "emissive": null,
+      "emissiveIntensity": 0,
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "tiling": [
+        2,
+        2
+      ],
+      "suggestedUse": "building walls"
+    },
+    {
+      "name": "M_Concrete",
+      "category": "natural-construction",
+      "baseColor": "Textures/T_Concrete_BC.png",
+      "roughnessMap": "Textures/T_Concrete_R.png",
+      "emissive": null,
+      "emissiveIntensity": 0,
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "tiling": [
+        2,
+        2
+      ],
+      "suggestedUse": "floors, pillars, industrial"
+    },
+    {
+      "name": "M_Marble",
+      "category": "natural-construction",
+      "baseColor": "Textures/T_Marble_BC.png",
+      "roughnessMap": "Textures/T_Marble_R.png",
+      "emissive": null,
+      "emissiveIntensity": 0,
+      "roughness": 0.25,
+      "metallic": 0.0,
+      "tiling": [
+        1,
+        1
+      ],
+      "suggestedUse": "polished floors, counters"
+    },
+    {
+      "name": "M_Sand",
+      "category": "natural-construction",
+      "baseColor": "Textures/T_Sand_BC.png",
+      "roughnessMap": "Textures/T_Sand_R.png",
+      "emissive": null,
+      "emissiveIntensity": 0,
+      "roughness": 0.98,
+      "metallic": 0.0,
+      "tiling": [
+        4,
+        4
+      ],
+      "suggestedUse": "ground, beach, desert"
+    },
+    {
+      "name": "M_Gravel",
+      "category": "natural-construction",
+      "baseColor": "Textures/T_Gravel_BC.png",
+      "roughnessMap": "Textures/T_Gravel_R.png",
+      "emissive": null,
+      "emissiveIntensity": 0,
+      "roughness": 0.96,
+      "metallic": 0.0,
+      "tiling": [
+        4,
+        4
+      ],
+      "suggestedUse": "paths, ground cover"
+    },
+    {
+      "name": "M_Terracotta",
+      "category": "natural-construction",
+      "baseColor": "Textures/T_Terracotta_BC.png",
+      "roughnessMap": "Textures/T_Terracotta_R.png",
+      "emissive": null,
+      "emissiveIntensity": 0,
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "tiling": [
+        2,
+        2
+      ],
+      "suggestedUse": "roof/floor tiles, pots"
+    },
+    {
+      "name": "M_Bamboo",
+      "category": "natural-construction",
+      "baseColor": "Textures/T_Bamboo_BC.png",
+      "roughnessMap": "Textures/T_Bamboo_R.png",
+      "emissive": null,
+      "emissiveIntensity": 0,
+      "roughness": 0.6,
+      "metallic": 0.0,
+      "tiling": [
+        2,
+        1
+      ],
+      "suggestedUse": "screens, fences, tropical builds"
+    },
+    {
+      "name": "M_Slate",
+      "category": "natural-construction",
+      "baseColor": "Textures/T_Slate_BC.png",
+      "roughnessMap": "Textures/T_Slate_R.png",
+      "emissive": null,
+      "emissiveIntensity": 0,
+      "roughness": 0.65,
+      "metallic": 0.05,
+      "tiling": [
+        2,
+        2
+      ],
+      "suggestedUse": "roofing, dark stone floors"
+    }
   ],
-  "textureSettings": {"compression":"Default (BC7 on Windows)","sRGB":true,"mipGen":"FromTextureGroup","textureGroup":"World"}
+  "textureSettings": {
+    "compression": "Default (BC7 on Windows)",
+    "sRGB": true,
+    "mipGen": "FromTextureGroup",
+    "textureGroup": "World"
+  }
 }
