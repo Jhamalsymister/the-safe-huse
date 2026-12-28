@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kilo ai · jhamal symister persona · wheat-agent-wsl widget</title>
+<style>
+  :root{--kilo:#22d3ee;--jhamal:#9ca3af;--bg:#0b0c10;--card:#111827;--muted:#6b7280;--fg:#f9fafb;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:center;min-height:100vh}
+  .widget{width:340px;background:var(--card);border:1px solid #1f2937;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 40px -10px rgba(0,0,0,0.6)}
+  .widget-header{background:#111827;padding:10px 14px;display:flex;align-items:center;gap:10px}
+  .widget-badge{width:8px;height:8px;border-radius:50%;background:var(--kilo);box-shadow:0 0 8px var(--kilo)}
+  .widget-title{font-size:12px;font-weight:700;color:var(--kilo);letter-spacing:0.4px}
+  .widget-sub{font-size:10px;color:var(--jhamal);margin-left:auto}
+  .widget-body{padding:16px;display:flex;flex-direction:column;gap:10px;min-height:220px}
+  .msg{max-width:88%;padding:8px 12px;border-radius:10px;font-size:13px;line-height:1.4;white-space:pre-wrap;animation:fadeIn 0.2s ease}
+  .msg-you{align-self:flex-end;background:#1f2937;border:1px solid #374151;color:#f9fafb}
+  .msg-ai{align-self:flex-start;background:#0b0c10;border:1px solid #22d3ee;color:#f9fafb}
+  .who{font-size:10px;font-weight:700;margin-bottom:4px;opacity:0.7}
+  .who-you{color:#6b7280}
+  .who-ai{color:#22d3ee}
+  .widget-input{border-top:1px solid #1f2937;padding:12px 16px;display:flex;gap:8px}
+  .widget-input input{flex:1;background:#0b0c10;border:1px solid #374151;border-radius:8px;padding:10px 12px;color:#f9fafb;font-size:13px;outline:none}
+  .widget-input button{background:var(--kilo);border:none;border-radius:8px;padding:0 16px;color:#0b0c10;font-weight:700;cursor:pointer;font-size:13px}
+  .widget-input button:hover{opacity:0.9}
+  .widget-footer{font-size:10px;color:var(--muted);padding:8px 14px;text-align:center;border-top:1px solid #1f2937}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+  #output{min-height:140px;display:flex;flex-direction:column;gap:10px}
+</style>
+</head>
+<body>
+<div class="widget">
+  <div class="widget-header">
+    <div class="widget-badge"></div>
+    <div class="widget-title">kilo ai · jhamal symister persona</div>
+    <div class="widget-sub">wheat-agent-wsl</div>
+  </div>
+  <div class="widget-body">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:8px">Azure AI Foundry &bull; project jhamalsymister-7663</div>
+    <div id="output">
+      <div class="msg msg-ai"><div class="who who-ai">kilo ai</div><div>Widget ready. Send a message to the Foundry agent.</div></div>
+    </div>
+  </div>
+  <div class="widget-input">
+    <input id="msg" placeholder="Message to wheat-agent..." value="Hi wheat-agent-g5896ys3gd">
+    <button id="send">Send</button>
+  </div>
+  <div class="widget-footer">Certified by kilo ai &middot; jhamal symister persona ai</div>
+</div>
+<script>
+  const out = document.getElementById('output');
+  const input = document.getElementById('msg');
+  const send = document.getElementById('send');
+  function add(who, text, cls){
+    const d=document.createElement('div');
+    d.className='msg '+cls;
+    d.innerHTML='<div class="who '+(cls==='msg-ai'?'who-ai':'who-you')+'">'+who+'</div><div>'+text.replace(/\n/g,'<br>')+'</div>';
+    out.appendChild(d); out.scrollTop=out.scrollHeight;
+  }
+  async function sendMsg(){
+    const t=input.value.trim(); if(!t)return;
+    add('you',t,'msg-you'); input.value='';
+    try{
+      const res=await fetch('https://jhamalsymister-7663-resource.services.ai.azure.com/api/projects/jhamalsymister-7663/agents/responses',{
+        method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+localStorage.getItem('az_token')||''},
+        body:JSON.stringify({input:[{role:'user',content:t}]})
+      });
+      const json=await res.json();
+      add('kilo ai',json.output_text||'No output from Foundry agent.','msg-ai');
+    }catch(e){add('kilo ai','Error: '+e.message,'msg-ai');}
+  }
+  send.onclick=sendMsg; input.onkeydown=e=>{if(e.key==='Enter')sendMsg();}
+</script>
+</body>
+</html>

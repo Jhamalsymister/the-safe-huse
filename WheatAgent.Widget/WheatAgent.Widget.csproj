@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>kilo-ai-wheat-widget</AssemblyName>
+    <Product>kilo ai · jhamal symister persona · wheat-agent-wsl</Product>
+    <Company>kilo ai / jhamal symister persona ai</Company>
+    <Description>Certified Windows widget for Azure AI Foundry wheat-agent-wsl (Elixir WSL backend)</Description>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+
+</Project>

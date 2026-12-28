@@ -1,0 +1,27 @@
+# Build artifacts
+/bin/
+/obj/
+/publish/
+/_build/
+/deps/
+*.exe
+*.pdb
+*.dll
+/ValuAuction/bin/
+/ValuAuction/obj/
+/ValuAuction/Properties/launchSettings.json
+
+# Elixir
+/.mix/
+/_build/
+/deps/
+/erl_crash.dump
+/wheat_agent_client
+/wheat_agent_client.bat
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local env
+.env
