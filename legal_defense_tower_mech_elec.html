@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal Defense Tower — Mechanical &amp; Electrical Layout</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: dark;
+    --paper: #061a2b;
+    --paper-2: #082236;
+    --ink: #d8f3ff;
+    --muted: #8fb6c9;
+    --cyan: #7fd4ff;
+    --green: #7ee0b0;
+    --blue: #8ab4f8;
+    --warn: #ffcc66;
+    --line: rgba(127, 212, 255, .38);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px 20px 44px;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 20% 0%, #0d3550 0, transparent 45%),
+      #04101a;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .sheet {
+    max-width: 1500px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .55);
+    overflow: hidden;
+  }
+  .sheet + .sheet { margin-top: 32px; }
+  .sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 22px 28px 18px;
+    border-bottom: 1px solid var(--line);
+    background:
+      linear-gradient(90deg, rgba(127, 212, 255, .08), transparent 40%),
+      var(--paper-2);
+  }
+  .title {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .subtitle {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: .06em;
+  }
+  .sheet-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  .meta {
+    padding: 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--muted);
+    font: 700 10.5px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .meta.strong { color: var(--cyan); }
+  svg.drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--paper);
+  }
+  svg text {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  svg .sans {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .footer {
+    display: grid;
+    grid-template-columns: 1.05fr 1.45fr .95fr;
+    gap: 0;
+    border-top: 1px solid var(--line);
+    background: var(--paper-2);
+  }
+  .footer-pane {
+    padding: 16px 20px 20px;
+    border-right: 1px solid var(--line);
+  }
+  .footer-pane:last-child { border-right: 0; }
+  .footer-pane h2 {
+    margin: 0 0 10px;
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 8px 0 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 8px; }
+  .line-swatch {
+    width: 30px;
+    height: 0;
+    border-top: 2px solid var(--cyan);
+    display: inline-block;
+    flex: 0 0 auto;
+  }
+  .line-swatch.thick { border-top-width: 4px; }
+  .line-swatch.dash { border-top-style: dashed; }
+  .line-swatch.dotted { border-top-style: dotted; }
+  .line-swatch.cyan { border-color: var(--cyan); }
+  .line-swatch.green { border-color: var(--green); }
+  .line-swatch.yellow { border-color: var(--warn); }
+  .line-swatch.blue { border-color: var(--blue); }
+  .legend-swatch {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--cyan);
+    background: rgba(127, 212, 255, .12);
+    display: inline-block;
+    flex: 0 0 auto;
+  }
+  .legend-swatch.core {
+    background: repeating-linear-gradient(45deg, rgba(127, 212, 255, .28) 0 3px, transparent 3px 6px);
+  }
+  .legend-swatch.green { border-color: var(--green); background: rgba(126, 224, 176, .12); }
+  .legend-swatch.yellow { border-color: var(--warn); background: rgba(255, 204, 102, .12); }
+  .legend-swatch.blue { border-color: var(--blue); background: rgba(138, 180, 248, .12); }
+  .notes {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #b9d4e2;
+  }
+  .notes li { margin: 6px 0; }
+  .notes code {
+    color: var(--cyan);
+    font: 10.5px ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .titleblock {
+    font: 11px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #b9d4e2;
+  }
+  .titleblock .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(127, 212, 255, .16);
+  }
+  .titleblock .row:last-child { border-bottom: 0; }
+  .titleblock .k { color: var(--muted); text-transform: uppercase; font-size: 9.5px; letter-spacing: .1em; }
+  .titleblock .v { text-align: right; color: var(--ink); }
+  .warning {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--warn);
+    background: rgba(255, 204, 102, .07);
+    color: #f0d9a8;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  table.sched {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 10px;
+    font: 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  table.sched th, table.sched td {
+    border: 1px solid rgba(127, 212, 255, .22);
+    padding: 4px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.sched th {
+    color: var(--cyan);
+    background: rgba(127, 212, 255, .08);
+    font-weight: 600;
+  }
+  table.sched td { color: #b9d4e2; }
+  @media (max-width: 1100px) {
+    .footer { grid-template-columns: 1fr; }
+    .footer-pane { border-right: 0; border-bottom: 1px solid var(--line); }
+    .footer-pane:last-child { border-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="sheet-head">
+    <div>
+      <h1 class="title">Legal Defense Tower</h1>
+      <div class="subtitle">Mechanical layout · piping for domestic water, hot water, sanitary, hydronic and fire sprinkler</div>
+    </div>
+    <div class="sheet-meta">
+      <span class="meta strong">Sheet M-001</span>
+      <span class="meta">Scale: N.T.S.</span>
+      <span class="meta">Status: Concept design</span>
+      <span class="meta">2026-12-28</span>
+    </div>
+  </div>
+
+  <svg class="drawing" viewBox="0 0 1600 900" role="img" aria-label="Conceptual riser diagram and typical floor plan showing domestic water, domestic hot water, sanitary, vent, hydronic, sprinkler and gas piping">
+    <defs>
+      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1b4a66" stroke-width=".6" opacity=".55"/>
+      </pattern>
+      <pattern id="gridMajor" width="200" height="200" patternUnits="userSpaceOnUse">
+        <path d="M 200 0 L 0 0 0 200" fill="none" stroke="#2b6f8f" stroke-width="1" opacity=".45"/>
+      </pattern>
+      <pattern id="coreHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#7fd4ff" stroke-width="1.2" opacity=".55"/>
+      </pattern>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#8fb6c9"/>
+      </marker>
+    </defs>
+
+    <rect width="1600" height="900" fill="#061a2b"/>
+    <rect width="1600" height="900" fill="url(#grid)"/>
+    <rect width="1600" height="900" fill="url(#gridMajor)"/>
+
+    <g stroke="#8fb6c9" stroke-width="1" opacity=".55">
+      <path d="M 40 40 V 70 M 25 52 H 55"/>
+      <path d="M 1560 40 V 70 M 1545 52 H 1575"/>
+      <path d="M 40 860 V 830 M 25 848 H 55"/>
+      <path d="M 1560 860 V 830 M 1545 848 H 1575"/>
+    </g>
+
+    <!-- Left: riser diagram -->
+    <rect x="60" y="150" width="600" height="680" fill="rgba(8, 34, 54, .42)" stroke="rgba(127, 212, 255, .35)"/>
+    <text x="84" y="190" fill="#d8f3ff" font="700 14px ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="1.4">RISER DIAGRAM — CONCEPTUAL</text>
+    <text x="84" y="210" fill="#8fb6c9" font="10px ui-monospace, SFMono-Regular, Menlo, monospace">SCHEMATIC · NOT TO SCALE · NOT FOR CONSTRUCTION</text>
+
+    <!-- Municipal main and riser -->
+    <g fill="none" stroke="#7fd4ff" stroke-width="3" stroke-linecap="round">
+      <path d="M 120 790 H 300"/>
+      <path d="M 300 790 V 220"/>
+    </g>
+    <text x="132" y="780" fill="#9fe6ff" font="9.5px ui-monospace, SFMono-Regular, Menlo, monospace">MUNICIPAL WATER MAIN</text>
+    <text x="312" y="760" fill="#8fb6c9" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">COLD WATER RISER</text>
+
+    <!-- Meter -->
+    <rect x="280" y="700" width="40" height="40" fill="#0b2b3d" stroke="#7fd4ff" stroke-width="1.5"/>
+    <text x="288" y="726" fill="#d8f3ff" font="8px ui-monospace, SFMono-Regular, Menlo, monospace">METER</text>
+
+    <!-- Cold water manifold -->
+    <path d="M 220 650 H 380" fill="none" stroke="#7fd4ff" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="232" y="640" fill="#9fe6ff" font="9.5px ui-monospace, SFMono-Regular, Menlo, monospace">CW DISTRIBUTION</text>
+
+    <!-- DHW heater -->
+    <rect x="360" y="540" width="140" height="90" fill="#0b2b3d" stroke="#7fd4ff" stroke-width="2"/>
+    <text x="378" y="575" fill="#d8f3ff" font="700 10px ui-monospace, SFMono-Regular, Menlo, monospace">DHW HEATER</text>
+    <text x="378" y="595" fill="#9fe6ff" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">45–60 °C SUPPLY</text>
+    <text x="378" y="613" fill="#8fb6c9" font="8.5px ui-monospace, SFMono-Regular, Menlo, monospace">T&amp;P RELIEF</text>
+    <path d="M 430 650 V 630" fill="none" stroke="#7fd4ff" stroke-width="2.5"/>
+    <path d="M 430 540 V 500 H 340" fill="none" stroke="#7fd4ff" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <text x="348" y="492" fill="#9fe6ff" font="8.5px ui-monospace, SFMono-Regular, Menlo, monospace">DHW RETURN / DISTRIBUTION</text>
+
+    <!-- Hydronic plant -->
+    <rect x="120" y="380" width="210" height="120" fill="#0b2b3d" stroke="#7ee0b0" stroke-width="2"/>
+    <text x="140" y="420" fill="#d8f3ff" font="700 11px ui-monospace, SFMono-Regular, Menlo, monospace">HYDRONIC PLANT</text>
+    <text x="140" y="440" fill="#9fe6ff" font="9.5px ui-monospace, SFMono-Regular, Menlo, monospace">BOILER–CHILLER</text>
+    <text x="140" y="458" fill="#8fb6c9" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">LOW-TEMP / COIL</text>
+    <path d="M 330 440 H 300" fill="none" stroke="#7ee0b0" stroke-width="3" stroke-linecap="round"/>
+    <text x="140" y="520" fill="#9fe6ff" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">SUPPLY / RETURN TO ZONED COILS</text>
+
+    <!-- Sanitary stack, trap and vent -->
+    <path d="M 560 790 V 240" fill="none" stroke="#bfe9ff" stroke-width="3" stroke-linecap="round"/>
+    <text x="574" y="520" fill="#bfe9ff" font="9px ui-monospace, SFMono-Regular, Menlo, monospace" transform="rotate(90 574 520)">SANITARY STACK 100 mm</text>
+    <path d="M 560 700 H 520" fill="none" stroke="#bfe9ff" stroke-width="2.5"/>
+    <rect x="500" y="686" width="20" height="28" fill="#061a2b" stroke="#bfe9ff" stroke-width="1.5"/>
+    <text x="452" y="678" fill="#9fe6ff" font="8.5px ui-monospace, SFMono-Regular, Menlo, monospace">FLOOR DRAIN + TRAP</text>
+    <path d="M 560 240 V 190 H 640" fill="none" stroke="#bfe9ff" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="572" y="182" fill="#9fe6ff" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">VENT TO ROOF</text>
+
+    <!-- Sprinkler riser -->
+    <path d="M 450 790 V 250" fill="none" stroke="#ffcc66" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="464" y="520" fill="#ffcc66" font="9px ui-monospace, SFMono-Regular, Menlo, monospace" transform="rotate(90 464 520)">SPRINKLER RISER</text>
+    <text x="464" y="268" fill="#ffcc66" font="8.5px ui-monospace, SFMono-Regular, Menlo, monospace">NFPA 13 / OBC</text>
+
+    <!-- Gas service -->
+    <path d="M 120 700 H 430 V 630" fill="none" stroke="#ffcc66" stroke-width="2" stroke-dasharray="8 5" stroke-linecap="round"/>
+    <text x="132" y="692" fill="#ffcc66" font="8.5px ui-monospace, SFMono-Regular, Menlo, monospace">GAS SERVICE</text>
+
+    <!-- Riser key and caution -->
+    <g font="9px ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="84" y="760" fill="#8fb6c9">SOLID CYAN: COLD WATER / DHW</text>
+      <text x="84" y="778" fill="#8fb6c9">DASHED CYAN: RETURN / VENT</text>
+      <text x="84" y="796" fill="#8fb6c9">LIGHT BLUE: SANITARY / STACK</text>
+      <text x="84" y="814" fill="#8fb6c9">GREEN: HYDRONIC · YELLOW: SPRINKLER / GAS</text>
+    </g>
+    <text x="84" y="842" fill="#f0d9a8" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">PRELIMINARY SIZES — PROVIDE HYDRAULIC CALCULATIONS AND PERMIT DRAWINGS</text>
+
+    <!-- Right: typical floor plan -->
+    <rect x="680" y="150" width="880" height="680" fill="rgba(8, 34, 54, .42)" stroke="rgba(127, 212, 255, .35)"/>
+    <text x="704" y="190" fill="#d8f3ff" font="700 14px ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="1.4">TYPICAL FLOOR PLAN — F2 (GENERIC)</text>
+    <text x="704" y="210" fill="#8fb6c9" font="10px ui-monospace, SFMono-Regular, Menlo, monospace">SCHEMATIC · NOT TO SCALE · NOT FOR CONSTRUCTION</text>
+
+    <rect x="720" y="230" width="760" height="540" fill="rgba(8, 34, 54, .45)" stroke="#9fe6ff" stroke-width="2"/>
+
+    <!-- Core / riser zone -->
+    <rect x="1100" y="230" width="160" height="410" fill="url(#coreHatch)" stroke="#9fe6ff" stroke-width="1.5"/>
+    <text x="1180" y="440" fill="#d8f3ff" font="700 9px ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" transform="rotate(90 1180 440)">CORE / RISER ZONE</text>
+    <g fill="#9fe6ff" font="7.5px ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">
+      <text x="1180" y="300">CW</text>
+      <text x="1180" y="340">DHW</text>
+      <text x="1180" y="380">SW</text>
+      <text x="1180" y="420">VENT</text>
+      <text x="1180" y="460">SPR</text>
+    </g>
+
+    <!-- Rooms -->
+    <text x="740" y="268" fill="#d8f3ff" font="700 12px ui-monospace, SFMono-Regular, Menlo, monospace">CONSULTATION</text>
+    <text x="1280" y="266" fill="#d8f3ff" font="700 11px ui-monospace, SFMono-Regular, Menlo, monospace">PRIVILEGED /</text>
+    <text x="1280" y="282" fill="#d8f3ff" font="700 11px ui-monospace, SFMono-Regular, Menlo, monospace">CONFLICT</text>
+    <text x="1280" y="302" fill="#9fe6ff" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">CONFIDENTIAL</text>
+    <text x="740" y="420" fill="#d8f3ff" font="700 12px ui-monospace, SFMono-Regular, Menlo, monospace">BREAK ROOM / WC</text>
+    <text x="1280" y="420" fill="#d8f3ff" font="700 12px ui-monospace, SFMono-Regular, Menlo, monospace">MECH / EGRESS</text>
+
+    <!-- Partitions -->
+    <g stroke="#bfe9ff" stroke-width="1.4" fill="none">
+      <path d="M 1100 230 V 640"/>
+      <path d="M 720 380 H 1100"/>
+      <path d="M 1260 380 V 770"/>
+      <path d="M 1260 380 H 1480"/>
+    </g>
+
+    <!-- Sprinkler heads -->
+    <g fill="#7ee0b0">
+      <circle cx="790" cy="310" r="4"/>
+      <circle cx="910" cy="310" r="4"/>
+      <circle cx="1030" cy="310" r="4"/>
+      <circle cx="1300" cy="310" r="4"/>
+      <circle cx="1400" cy="310" r="4"/>
+      <circle cx="800" cy="560" r="4"/>
+      <circle cx="940" cy="560" r="4"/>
+      <circle cx="1060" cy="560" r="4"/>
+      <circle cx="1300" cy="560" r="4"/>
+      <circle cx="1420" cy="560" r="4"/>
+      <circle cx="800" cy="700" r="4"/>
+      <circle cx="1000" cy="700" r="4"/>
+      <circle cx="1300" cy="700" r="4"/>
+    </g>
+
+    <!-- Diffusers -->
+    <g fill="#8ab4f8" opacity=".75">
+      <rect x="850" y="285" width="60" height="12"/>
+      <rect x="1320" y="285" width="50" height="12"/>
+      <rect x="850" y="520" width="70" height="12"/>
+      <rect x="1320" y="520" width="60" height="12"/>
+    </g>
+
+    <!-- WC / break room fixtures -->
+    <g stroke="#9fe6ff" stroke-width="1.5" fill="rgba(8, 34, 54, .8)">
+      <rect x="750" y="500" width="42" height="62"/>
+      <rect x="815" y="515" width="55" height="30"/>
+      <rect x="890" y="500" width="95" height="95"/>
+      <rect x="970" y="620" width="120" height="55"/>
+    </g>
+    <g fill="#9fe6ff" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="758" y="536">WC</text>
+      <text x="824" y="535">LAV</text>
+      <text x="922" y="555">SHOWER</text>
+      <text x="988" y="653">TABLE</text>
+    </g>
+    <g fill="#ffcc66" font="8.5px ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="790" y="730">FD</text>
+      <text x="990" y="730">FD</text>
+      <text x="1060" y="640">CO</text>
+    </g>
+
+    <!-- Mechanical equipment -->
+    <g stroke="#7ee0b0" stroke-width="2" fill="rgba(8, 34, 54, .85)">
+      <rect x="1280" y="450" width="120" height="80"/>
+      <rect x="1280" y="560" width="120" height="70"/>
+      <rect x="1420" y="450" width="50" height="80"/>
+    </g>
+    <g fill="#9fe6ff" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="1292" y="495">AHU</text>
+      <text x="1292" y="600">FCU</text>
+      <text x="1432" y="495">COIL</text>
+    </g>
+    <text x="1280" y="680" fill="#ffcc66" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">EP-01 PANEL</text>
+
+    <!-- Dimension lines -->
+    <g stroke="#8fb6c9" stroke-width="1" fill="none">
+      <path d="M 720 790 H 1480"/>
+      <path d="M 720 784 V 796 M 1480 784 V 796"/>
+      <path d="M 1505 230 V 770"/>
+      <path d="M 1499 230 H 1511 M 1499 770 H 1511"/>
+    </g>
+    <text x="1100" y="812" fill="#8fb6c9" font="9px ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">24 m INDICATIVE</text>
+    <text x="1522" y="500" fill="#8fb6c9" font="9px ui-monospace, SFMono-Regular, Menlo, monospace" transform="rotate(90 1522 500)">18 m INDICATIVE</text>
+
+    <text x="740" y="842" fill="#f0d9a8" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">DHW 45–60 °C · FIXTURES ≤49 °C · TRAPPED / SCREENED FLOOR DRAINS · 1 ACH VENTILATION</text>
+  </svg>
+
+  <div class="footer">
+    <div class="footer-pane">
+      <h2>Legend</h2>
+      <div class="legend-row">
+        <span class="legend-item"><span class="line-swatch cyan"></span> cold water / DHW</span>
+        <span class="legend-item"><span class="line-swatch cyan dash"></span> return / vent</span>
+        <span class="legend-item"><span class="line-swatch blue"></span> sanitary / stack</span>
+        <span class="legend-item"><span class="line-swatch green thick"></span> hydronic</span>
+        <span class="legend-item"><span class="line-swatch yellow"></span> sprinkler / gas</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-swatch green"></span> equipment / plant</span>
+        <span class="legend-item"><span class="legend-swatch core"></span> core / riser zone</span>
+        <span class="legend-item"><span class="legend-swatch yellow"></span> panel / hazard</span>
+      </div>
+      <p style="font-size:11.5px;line-height:1.5;color:#b9d4e2;margin:0;">
+        Pipe sizes are preliminary schematic values. Fixture counts, elevations, slopes and hydraulic calcs are required for construction.
+      </p>
+    </div>
+
+    <div class="footer-pane">
+      <h2>Code basis &amp; design notes</h2>
+      <table class="sched">
+        <tr><th>Service</th><th>Prelim. size</th><th>Note</th></tr>
+        <tr><td>Cold water</td><td>25 mm</td><td>Municipal service / metering</td></tr>
+        <tr><td>Domestic hot water</td><td>20 mm</td><td>45–60 °C supply; relief</td></tr>
+        <tr><td>Sanitary</td><td>100 mm stack / 40 mm branches</td><td>Trap / vent</td></tr>
+        <tr><td>Vent</td><td>50 mm</td><td>Roof vent</td></tr>
+        <tr><td>Hydronic</td><td>80 mm</td><td>Boiler / chiller / coils</td></tr>
+        <tr><td>Fire sprinkler</td><td>80 mm</td><td>NFPA 13 / OBC</td></tr>
+        <tr><td>Gas</td><td>25 mm</td><td>Appliance / boiler</td></tr>
+      </table>
+      <ol class="notes">
+        <li>Toronto Municipal Code ch. 363, §§ 363-3.3 and 363-3.5: permit submissions must include mechanical and plumbing drawings and details sufficient for code review.</li>
+        <li>ch. 629, § 629-37: DWV connected to the sanitary system; water piping to the municipal service; potable hot/cold supply; DHW 45–60 °C; fixture temperature ≤49 °C; trapped, screened floor drains; required fixtures.</li>
+        <li>ch. 629, § 629-38: heating/AC maintained; habitable rooms 21 °C at 1.5 m; boiler/furnace room combustion air; condensate drainage; solid-fuel venting.</li>
+        <li>ch. 629, § 629-39: ventilation; one air change per hour; sanitary room natural opening 0.09 m² or mechanical 1 ACH.</li>
+        <li>By-law 598-2005: HVAC/plumbing information includes layout and sizes at each floor, equipment type/location/size, roof plan, heat loss/gain, duct design, plumbing risers and stack loads, and site/storm calculations.</li>
+        <li>Ontario Building Code Parts 7 (Plumbing) and 8 (HVAC) plus applicable standards; confirm edition and amendments with Toronto Building.</li>
+      </ol>
+      <div class="warning">
+        Conceptual only. Not a construction document, hydraulic design, or a substitute for review by a licensed mechanical designer/engineer and Toronto Building permit review.
+      </div>
+    </div>
+
+    <div class="footer-pane">
+      <h2>Title block</h2>
+      <div class="titleblock">
+        <div class="row"><span class="k">Project</span><span class="v">Legal Defense Tower</span></div>
+        <div class="row"><span class="k">Sheet</span><span class="v">M-001 / Piping</span></div>
+        <div class="row"><span class="k">Scale</span><span class="v">N.T.S.</span></div>
+        <div class="row"><span class="k">Date</span><span class="v">2026-12-28</span></div>
+        <div class="row"><span class="k">Drawn</span><span class="v">jhamal symister</span></div>
+        <div class="row"><span class="k">Status</span><span class="v">Concept design</span></div>
+        <div class="row"><span class="k">Code basis</span><span class="v">Toronto ch. 363 / 629; By-law 598-2005</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet">
+  <div class="sheet-head">
+    <div>
+      <h1 class="title">Legal Defense Tower</h1>
+      <div class="subtitle">Electrical layout · power, lighting, emergency, fire alarm and data</div>
+    </div>
+    <div class="sheet-meta">
+      <span class="meta strong">Sheet E-001</span>
+      <span class="meta">Scale: N.T.S.</span>
+      <span class="meta">Status: Concept design</span>
+      <span class="meta">2026-12-28</span>
+    </div>
+  </div>
+
+  <svg class="drawing" viewBox="0 0 1600 900" role="img" aria-label="Conceptual single-line diagram and typical floor plan showing power distribution, emergency generator, ATS, fire alarm panel, data/telecom, lighting, receptacles, emergency luminaires and fire alarm devices">
+    <defs>
+      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1b4a66" stroke-width=".6" opacity=".55"/>
+      </pattern>
+      <pattern id="gridMajor" width="200" height="200" patternUnits="userSpaceOnUse">
+        <path d="M 200 0 L 0 0 0 200" fill="none" stroke="#2b6f8f" stroke-width="1" opacity=".45"/>
+      </pattern>
+      <pattern id="coreHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#7fd4ff" stroke-width="1.2" opacity=".55"/>
+      </pattern>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#8fb6c9"/>
+      </marker>
+    </defs>
+
+    <rect width="1600" height="900" fill="#061a2b"/>
+    <rect width="1600" height="900" fill="url(#grid)"/>
+    <rect width="1600" height="900" fill="url(#gridMajor)"/>
+
+    <g stroke="#8fb6c9" stroke-width="1" opacity=".55">
+      <path d="M 40 40 V 70 M 25 52 H 55"/>
+      <path d="M 1560 40 V 70 M 1545 52 H 1575"/>
+      <path d="M 40 860 V 830 M 25 848 H 55"/>
+      <path d="M 1560 860 V 830 M 1545 848 H 1575"/>
+    </g>
+
+    <!-- Left: single-line diagram -->
+    <rect x="60" y="150" width="600" height="680" fill="rgba(8, 34, 54, .42)" stroke="rgba(127, 212, 255, .35)"/>
+    <text x="84" y="190" fill="#d8f3ff" font="700 14px ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="1.4">SINGLE-LINE DIAGRAM — CONCEPTUAL</text>
+    <text x="84" y="210" fill="#8fb6c9" font="10px ui-monospace, SFMono-Regular, Menlo, monospace">SCHEMATIC · NOT TO SCALE · NOT FOR CONSTRUCTION</text>
+
+    <!-- Utility service and main switchgear -->
+    <path d="M 120 790 H 300" fill="none" stroke="#7fd4ff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 300 790 V 700" fill="none" stroke="#7fd4ff" stroke-width="3"/>
+    <text x="132" y="780" fill="#9fe6ff" font="9.5px ui-monospace, SFMono-Regular, Menlo, monospace">UTILITY SERVICE</text>
+
+    <rect x="240" y="620" width="160" height="100" fill="#0b2b3d" stroke="#7fd4ff" stroke-width="2"/>
+    <text x="260" y="665" fill="#d8f3ff" font="700 10px ui-monospace, SFMono-Regular, Menlo, monospace">MAIN SWITCHGEAR</text>
+    <text x="260" y="685" fill="#8fb6c9" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">INCOMING / METERING</text>
+
+    <rect x="240" y="500" width="160" height="90" fill="#0b2b3d" stroke="#7fd4ff" stroke-width="2"/>
+    <text x="260" y="545" fill="#d8f3ff" font="700 10px ui-monospace, SFMono-Regular, Menlo, monospace">TRANSFORMER</text>
+    <text x="260" y="565" fill="#8fb6c9" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">VOLTAGE PER SERVICE</text>
+
+    <rect x="240" y="360" width="160" height="110" fill="#0b2b3d" stroke="#7fd4ff" stroke-width="2"/>
+    <text x="258" y="405" fill="#d8f3ff" font="700 10px ui-monospace, SFMono-Regular, Menlo, monospace">LP DISTRIBUTION</text>
+    <text x="258" y="423" fill="#9fe6ff" font="9.5px ui-monospace, SFMono-Regular, Menlo, monospace">PANEL</text>
+    <text x="258" y="445" fill="#8fb6c9" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">LIGHTING / POWER</text>
+
+    <rect x="440" y="400" width="150" height="90" fill="#0b2b3d" stroke="#7fd4ff" stroke-width="2"/>
+    <text x="458" y="440" fill="#d8f3ff" font="700 10px ui-monospace, SFMono-Regular, Menlo, monospace">LP PANEL F1–F2</text>
+    <text x="458" y="460" fill="#8fb6c9" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">LIGHTING / POWER</text>
+
+    <rect x="440" y="520" width="150" height="90" fill="#0b2b3d" stroke="#7fd4ff" stroke-width="2"/>
+    <text x="458" y="560" fill="#d8f3ff" font="700 10px ui-monospace, SFMono-Regular, Menlo, monospace">LP PANEL F3–F5</text>
+    <text x="458" y="580" fill="#8fb6c9" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">LIGHTING / POWER</text>
+
+    <!-- Connections -->
+    <g fill="none" stroke="#7fd4ff" stroke-width="2.5" stroke-linecap="round">
+      <path d="M 320 700 V 620"/>
+      <path d="M 320 620 V 590"/>
+      <path d="M 320 590 V 500"/>
+      <path d="M 320 500 V 470"/>
+      <path d="M 400 470 H 440"/>
+      <path d="M 440 445 V 400"/>
+      <path d="M 440 565 V 520"/>
+      <path d="M 520 445 V 400" />
+      <path d="M 520 565 V 520" />
+    </g>
+
+    <!-- Emergency generator / ATS -->
+    <rect x="120" y="280" width="220" height="120" fill="#0b2b3d" stroke="#ffcc66" stroke-width="2"/>
+    <text x="140" y="320" fill="#d8f3ff" font="700 10px ui-monospace, SFMono-Regular, Menlo, monospace">EMERGENCY GENERATOR</text>
+    <text x="140" y="340" fill="#9fe6ff" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">N+1 / PER LOAD</text>
+    <rect x="380" y="300" width="140" height="110" fill="#0b2b3d" stroke="#ffcc66" stroke-width="2"/>
+    <text x="398" y="345" fill="#d8f3ff" font="700 10px ui-monospace, SFMono-Regular, Menlo, monospace">ATS /</text>
+    <text x="398" y="363" fill="#9fe6ff" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">CHANGEOVER</text>
+    <path d="M 340 340 H 380" fill="none" stroke="#ffcc66" stroke-width="2.5"/>
+    <path d="M 450 300 V 250 H 640" fill="none" stroke="#ffcc66" stroke-width="2.5" stroke-dasharray="8 5"/>
+    <path d="M 560 250 V 360" fill="none" stroke="#ffcc66" stroke-width="2.5" stroke-dasharray="8 5"/>
+    <text x="392" y="242" fill="#ffcc66" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">EMERGENCY BUS</text>
+
+    <!-- Fire alarm and data -->
+    <rect x="120" y="180" width="220" height="100" fill="#0b2b3d" stroke="#7ee0b0" stroke-width="2"/>
+    <text x="140" y="220" fill="#d8f3ff" font="700 10px ui-monospace, SFMono-Regular, Menlo, monospace">FIRE ALARM PANEL</text>
+    <text x="140" y="240" fill="#9fe6ff" font="9.5px ui-monospace, SFMono-Regular, Menlo, monospace">FACP / SUPERVISION</text>
+    <rect x="440" y="180" width="170" height="100" fill="#0b2b3d" stroke="#8ab4f8" stroke-width="2"/>
+    <text x="458" y="220" fill="#d8f3ff" font="700 10px ui-monospace, SFMono-Regular, Menlo, monospace">DATA / TELECOM</text>
+    <text x="458" y="240" fill="#9fe6ff" font="9.5px ui-monospace, SFMono-Regular, Menlo, monospace">UPS / RACK</text>
+
+    <!-- Grounding -->
+    <path d="M 120 780 H 620" fill="none" stroke="#8fb6c9" stroke-width="2"/>
+    <path d="M 560 780 V 800 M 545 800 H 575 M 552 812 H 568 M 559 824 H 561" fill="none" stroke="#8fb6c9" stroke-width="2"/>
+    <text x="140" y="772" fill="#9fe6ff" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">GROUNDING / BONDING</text>
+
+    <text x="84" y="842" fill="#f0d9a8" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">CONCEPTUAL DIAGRAM — LOAD CALCS, COORDINATION AND PANEL SCHEDULES REQUIRED</text>
+
+    <!-- Right: typical floor plan -->
+    <rect x="680" y="150" width="880" height="680" fill="rgba(8, 34, 54, .42)" stroke="rgba(127, 212, 255, .35)"/>
+    <text x="704" y="190" fill="#d8f3ff" font="700 14px ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="1.4">TYPICAL FLOOR PLAN — F2 (GENERIC)</text>
+    <text x="704" y="210" fill="#8fb6c9" font="10px ui-monospace, SFMono-Regular, Menlo, monospace">SCHEMATIC · NOT TO SCALE · NOT FOR CONSTRUCTION</text>
+
+    <rect x="720" y="230" width="760" height="540" fill="rgba(8, 34, 54, .45)" stroke="#9fe6ff" stroke-width="2"/>
+
+    <!-- Core -->
+    <rect x="1100" y="230" width="160" height="410" fill="url(#coreHatch)" stroke="#9fe6ff" stroke-width="1.5"/>
+    <text x="1180" y="440" fill="#d8f3ff" font="700 9px ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" transform="rotate(90 1180 440)">CORE / EGRESS</text>
+
+    <!-- Rooms -->
+    <text x="740" y="268" fill="#d8f3ff" font="700 12px ui-monospace, SFMono-Regular, Menlo, monospace">CONSULTATION</text>
+    <text x="1280" y="266" fill="#d8f3ff" font="700 11px ui-monospace, SFMono-Regular, Menlo, monospace">PRIVILEGED /</text>
+    <text x="1280" y="282" fill="#d8f3ff" font="700 11px ui-monospace, SFMono-Regular, Menlo, monospace">CONFLICT</text>
+    <text x="1280" y="302" fill="#9fe6ff" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">CONFIDENTIAL</text>
+    <text x="740" y="420" fill="#d8f3ff" font="700 12px ui-monospace, SFMono-Regular, Menlo, monospace">BREAK ROOM / WC</text>
+    <text x="1280" y="420" fill="#d8f3ff" font="700 12px ui-monospace, SFMono-Regular, Menlo, monospace">MECH / EGRESS</text>
+
+    <!-- Partitions -->
+    <g stroke="#bfe9ff" stroke-width="1.4" fill="none">
+      <path d="M 1100 230 V 640"/>
+      <path d="M 720 380 H 1100"/>
+      <path d="M 1260 380 V 770"/>
+      <path d="M 1260 380 H 1480"/>
+    </g>
+
+    <!-- Lighting, receptacles, emergency, fire alarm, data symbols -->
+    <g font="8px ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">
+      <circle cx="790" cy="310" r="10" fill="none" stroke="#7fd4ff" stroke-width="1.5"/>
+      <text x="790" y="313" fill="#7fd4ff">L</text>
+      <circle cx="910" cy="310" r="10" fill="none" stroke="#7fd4ff" stroke-width="1.5"/>
+      <text x="910" y="313" fill="#7fd4ff">L</text>
+      <circle cx="1030" cy="310" r="10" fill="none" stroke="#7fd4ff" stroke-width="1.5"/>
+      <text x="1030" y="313" fill="#7fd4ff">L</text>
+      <circle cx="1300" cy="310" r="10" fill="none" stroke="#7fd4ff" stroke-width="1.5"/>
+      <text x="1300" y="313" fill="#7fd4ff">L</text>
+      <circle cx="1400" cy="310" r="10" fill="none" stroke="#7fd4ff" stroke-width="1.5"/>
+      <text x="1400" y="313" fill="#7fd4ff">L</text>
+
+      <circle cx="800" cy="560" r="9" fill="none" stroke="#ffcc66" stroke-width="1.5"/>
+      <text x="800" y="563" fill="#ffcc66">EM</text>
+      <circle cx="940" cy="560" r="9" fill="none" stroke="#ffcc66" stroke-width="1.5"/>
+      <text x="940" y="563" fill="#ffcc66">EM</text>
+      <circle cx="1060" cy="560" r="9" fill="none" stroke="#ffcc66" stroke-width="1.5"/>
+      <text x="1060" y="563" fill="#ffcc66">EM</text>
+      <circle cx="1300" cy="560" r="9" fill="none" stroke="#ffcc66" stroke-width="1.5"/>
+      <text x="1300" y="563" fill="#ffcc66">EM</text>
+
+      <rect x="760" y="640" width="22" height="14" fill="none" stroke="#8ab4f8" stroke-width="1.5"/>
+      <text x="771" y="651" fill="#8ab4f8">R</text>
+      <rect x="1000" y="640" width="22" height="14" fill="none" stroke="#8ab4f8" stroke-width="1.5"/>
+      <text x="1011" y="651" fill="#8ab4f8">R</text>
+      <rect x="1320" y="640" width="22" height="14" fill="none" stroke="#8ab4f8" stroke-width="1.5"/>
+      <text x="1331" y="651" fill="#8ab4f8">R</text>
+
+      <rect x="760" y="700" width="20" height="20" fill="none" stroke="#7ee0b0" stroke-width="1.5"/>
+      <text x="770" y="714" fill="#7ee0b0">FA</text>
+      <rect x="1000" y="700" width="20" height="20" fill="none" stroke="#7ee0b0" stroke-width="1.5"/>
+      <text x="1010" y="714" fill="#7ee0b0">FA</text>
+      <rect x="1320" y="700" width="20" height="20" fill="none" stroke="#7ee0b0" stroke-width="1.5"/>
+      <text x="1330" y="714" fill="#7ee0b0">FA</text>
+
+      <circle cx="1040" cy="660" r="6" fill="none" stroke="#8ab4f8" stroke-width="1.5"/>
+      <text x="1040" y="663" fill="#8ab4f8">D</text>
+      <circle cx="1400" cy="660" r="6" fill="none" stroke="#8ab4f8" stroke-width="1.5"/>
+      <text x="1400" y="663" fill="#8ab4f8">D</text>
+    </g>
+
+    <!-- Panel locations and fixtures -->
+    <g fill="#ffcc66" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="1280" y="680">EP-01 PANEL</text>
+      <text x="760" y="680">EP-02 PANEL</text>
+      <text x="1040" y="500">EP-03 / EGRESS</text>
+    </g>
+    <g stroke="#9fe6ff" stroke-width="1.5" fill="rgba(8, 34, 54, .8)">
+      <rect x="750" y="500" width="42" height="62"/>
+      <rect x="815" y="515" width="55" height="30"/>
+      <rect x="890" y="500" width="95" height="95"/>
+      <rect x="970" y="620" width="120" height="55"/>
+    </g>
+    <g fill="#9fe6ff" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="758" y="536">WC</text>
+      <text x="824" y="535">LAV</text>
+      <text x="922" y="555">SHOWER</text>
+      <text x="988" y="653">TABLE</text>
+    </g>
+    <text x="1280" y="500" fill="#9fe6ff" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">AHU / FCU / COIL</text>
+
+    <!-- Dimensions -->
+    <g stroke="#8fb6c9" stroke-width="1" fill="none">
+      <path d="M 720 790 H 1480"/>
+      <path d="M 720 784 V 796 M 1480 784 V 796"/>
+      <path d="M 1505 230 V 770"/>
+      <path d="M 1499 230 H 1511 M 1499 770 H 1511"/>
+    </g>
+    <text x="1100" y="812" fill="#8fb6c9" font="9px ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">24 m INDICATIVE</text>
+    <text x="1522" y="500" fill="#8fb6c9" font="9px ui-monospace, SFMono-Regular, Menlo, monospace" transform="rotate(90 1522 500)">18 m INDICATIVE</text>
+
+    <text x="740" y="842" fill="#f0d9a8" font="9px ui-monospace, SFMono-Regular, Menlo, monospace">EMERGENCY LIGHTING ON SEPARATE SOURCE · 30 MIN / 10 LUX · ADEQUATE OUTLETS · SAFE CONDITION</text>
+  </svg>
+
+  <div class="footer">
+    <div class="footer-pane">
+      <h2>Legend</h2>
+      <div class="legend-row">
+        <span class="legend-item"><span class="line-swatch cyan"></span> power / distribution</span>
+        <span class="legend-item"><span class="line-swatch yellow dash"></span> emergency / generator</span>
+        <span class="legend-item"><span class="line-swatch green"></span> fire alarm</span>
+        <span class="legend-item"><span class="line-swatch blue"></span> data / telecom</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-swatch"></span> lighting (L)</span>
+        <span class="legend-item"><span class="legend-swatch yellow"></span> emergency (EM)</span>
+        <span class="legend-item"><span class="legend-swatch blue"></span> receptacle (R) / data (D)</span>
+        <span class="legend-item"><span class="legend-swatch green"></span> fire alarm (FA)</span>
+      </div>
+      <p style="font-size:11.5px;line-height:1.5;color:#b9d4e2;margin:0;">
+        Panel locations and device counts are indicative. Actual loads, circuiting, ratings and coordinates require calculation and coordination.
+      </p>
+    </div>
+
+    <div class="footer-pane">
+      <h2>Code basis &amp; design notes</h2>
+      <table class="sched">
+        <tr><th>Panel</th><th>Location</th><th>Source</th><th>Note</th></tr>
+        <tr><td>MPP</td><td>Main switchgear</td><td>Utility</td><td>Incoming / metering</td></tr>
+        <tr><td>LP-01</td><td>F1–F2</td><td>LP distribution</td><td>Lighting / power</td></tr>
+        <tr><td>LP-02</td><td>F3–F5</td><td>LP distribution</td><td>Lighting / power</td></tr>
+        <tr><td>EM</td><td>Egress / core</td><td>Generator / ATS</td><td>Emergency / egress</td></tr>
+        <tr><td>FA</td><td>Roof / mechanical</td><td>UPS / commercial</td><td>Fire alarm</td></tr>
+      </table>
+      <ol class="notes">
+        <li>Toronto Municipal Code ch. 629, § 629-35: buildings wired for electricity, adequate capacity and outlets, safe and complete condition.</li>
+        <li>ch. 629, § 629-36: adequate artificial light; emergency lighting for exits/routes; separate energy source; automatic actuation for at least 30 minutes; 10 lux average at floor/tread; self-contained units per CSA C22.2 No. 141.</li>
+        <li>ch. 363, §§ 363-3.3 and 363-3.5: electrical drawings and details are required with the permit submission.</li>
+        <li>By-law 598-2005: electrical drawings including lighting, power, emergency lighting, exit signage and fire alarm layout; alarm riser detail where required.</li>
+        <li>Ontario Building Code electrical/fire-protection provisions; CSA C22.1 Canadian Electrical Code; NFPA 72 / applicable fire code for alarm; confirm with Toronto Building and Toronto Fire Services.</li>
+      </ol>
+      <div class="warning">
+        Conceptual only. Not a construction document, load calculation, or a substitute for review by a licensed electrical engineer/electrician and permit/fire authority approval.
+      </div>
+    </div>
+
+    <div class="footer-pane">
+      <h2>Title block</h2>
+      <div class="titleblock">
+        <div class="row"><span class="k">Project</span><span class="v">Legal Defense Tower</span></div>
+        <div class="row"><span class="k">Sheet</span><span class="v">E-001 / Electrical</span></div>
+        <div class="row"><span class="k">Scale</span><span class="v">N.T.S.</span></div>
+        <div class="row"><span class="k">Date</span><span class="v">2026-12-28</span></div>
+        <div class="row"><span class="k">Drawn</span><span class="v">jhamal symister</span></div>
+        <div class="row"><span class="k">Status</span><span class="v">Concept design</span></div>
+        <div class="row"><span class="k">Code basis</span><span class="v">Toronto ch. 363 / 629; By-law 598-2005</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

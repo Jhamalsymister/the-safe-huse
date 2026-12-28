@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal Defense Tower — Blueprint</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: dark;
+    --paper: #061a2b;
+    --paper-2: #082236;
+    --ink: #d8f3ff;
+    --muted: #8fb6c9;
+    --cyan: #7fd4ff;
+    --line: rgba(127, 212, 255, .38);
+    --warn: #ffcc66;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px 20px 44px;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 20% 0%, #0d3550 0, transparent 45%),
+      #04101a;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .sheet {
+    max-width: 1500px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .55);
+    overflow: hidden;
+  }
+  .sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 22px 28px 18px;
+    border-bottom: 1px solid var(--line);
+    background:
+      linear-gradient(90deg, rgba(127, 212, 255, .08), transparent 40%),
+      var(--paper-2);
+  }
+  .title {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .subtitle {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: .06em;
+  }
+  .sheet-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  .meta {
+    padding: 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--muted);
+    font: 700 10.5px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .sheet-meta .strong { color: var(--cyan); }
+  svg.drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--paper);
+  }
+  .footer {
+    display: grid;
+    grid-template-columns: 1.1fr 1.4fr .9fr;
+    gap: 0;
+    border-top: 1px solid var(--line);
+    background: var(--paper-2);
+  }
+  .footer-pane {
+    padding: 16px 20px 20px;
+    border-right: 1px solid var(--line);
+  }
+  .footer-pane:last-child { border-right: 0; }
+  .footer-pane h2 {
+    margin: 0 0 10px;
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 8px 0 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 8px; }
+  .line-swatch {
+    width: 30px;
+    height: 0;
+    border-top: 2px solid var(--cyan);
+    display: inline-block;
+  }
+  .line-swatch.thick { border-top-width: 4px; }
+  .line-swatch.dash { border-top-style: dashed; }
+  .line-swatch.dotted { border-top-style: dotted; }
+  .legend-swatch {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--cyan);
+    background: rgba(127, 212, 255, .12);
+    display: inline-block;
+  }
+  .legend-swatch.core {
+    background: repeating-linear-gradient(45deg, rgba(127, 212, 255, .28) 0 3px, transparent 3px 6px);
+  }
+  .notes {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #b9d4e2;
+  }
+  .notes li { margin: 6px 0; }
+  .notes code {
+    color: var(--cyan);
+    font: 10.5px ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .titleblock {
+    font: 11px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #b9d4e2;
+  }
+  .titleblock .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(127, 212, 255, .16);
+  }
+  .titleblock .row:last-child { border-bottom: 0; }
+  .titleblock .k { color: var(--muted); text-transform: uppercase; font-size: 9.5px; letter-spacing: .1em; }
+  .titleblock .v { text-align: right; color: var(--ink); }
+  .warning {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--warn);
+    background: rgba(255, 204, 102, .07);
+    color: #f0d9a8;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  @media (max-width: 1000px) {
+    .footer { grid-template-columns: 1fr; }
+    .footer-pane { border-right: 0; border-bottom: 1px solid var(--line); }
+    .footer-pane:last-child { border-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="sheet-head">
+    <div>
+      <h1 class="title">Legal Defense Tower</h1>
+      <div class="subtitle">Conceptual architectural blueprint · mixed-use practice &amp; secure facilities</div>
+    </div>
+    <div class="sheet-meta">
+      <span class="meta strong">Sheet A-001</span>
+      <span class="meta">Scale: N.T.S.</span>
+      <span class="meta">Status: Concept design</span>
+      <span class="meta">2026-12-28</span>
+    </div>
+  </div>
+
+  <svg class="drawing" viewBox="0 0 1600 900" role="img" aria-label="Blueprint elevation and floor plans for a five-story legal defense tower with a roof plant level">
+    <defs>
+      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1b4a66" stroke-width=".6" opacity=".55"/>
+      </pattern>
+      <pattern id="gridMajor" width="200" height="200" patternUnits="userSpaceOnUse">
+        <path d="M 200 0 L 0 0 0 200" fill="none" stroke="#2b6f8f" stroke-width="1" opacity=".45"/>
+      </pattern>
+      <pattern id="coreHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#7fd4ff" stroke-width="1.2" opacity=".55"/>
+      </pattern>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#8fb6c9"/>
+      </marker>
+    </defs>
+
+    <rect width="1600" height="900" fill="#061a2b"/>
+    <rect width="1600" height="900" fill="url(#grid)"/>
+    <rect width="1600" height="900" fill="url(#gridMajor)"/>
+
+    <!-- registration marks -->
+    <g stroke="#8fb6c9" stroke-width="1" opacity=".55">
+      <path d="M 40 40 V 70 M 25 52 H 55"/>
+      <path d="M 1560 40 V 70 M 1545 52 H 1575"/>
+      <path d="M 40 860 V 830 M 25 848 H 55"/>
+      <path d="M 1560 860 V 830 M 1545 848 H 1575"/>
+    </g>
+
+    <!-- Elevation -->
+    <g>
+      <text x="80" y="90" fill="#d8f3ff" font="700 16px ui-sans-serif, system-ui, sans-serif" letter-spacing="2">ELEVATION — WEST</text>
+      <text x="80" y="112" fill="#8fb6c9" font="11px ui-monospace, SFMono-Regular, Menlo, monospace">FIVE STORIES + ROOF PLANT · CONCEPTUAL</text>
+
+      <rect x="140" y="180" width="320" height="670" fill="rgba(8, 34, 54, .55)" stroke="#9fe6ff" stroke-width="2"/>
+      <rect x="120" y="152" width="360" height="28" fill="rgba(8, 34, 54, .8)" stroke="#9fe6ff" stroke-width="2"/>
+      <rect x="360" y="180" width="100" height="670" fill="url(#coreHatch)" stroke="#9fe6ff" stroke-width="1.5"/>
+      <text x="372" y="520" fill="#d8f3ff" font="700 11px ui-monospace, SFMono-Regular, Menlo, monospace" transform="rotate(90 372 520)">CORE</text>
+
+      <!-- floor lines -->
+      <g stroke="#9fe6ff" stroke-width="1.2" opacity=".8">
+        <path d="M 140 180 H 460"/>
+        <path d="M 140 314 H 460"/>
+        <path d="M 140 448 H 460"/>
+        <path d="M 140 582 H 460"/>
+        <path d="M 140 716 H 460"/>
+        <path d="M 140 850 H 460"/>
+      </g>
+
+      <!-- windows -->
+      <g fill="#061a2b" stroke="#9fe6ff" stroke-width="1.2">
+        <rect x="170" y="205" width="46" height="55"/>
+        <rect x="232" y="205" width="46" height="55"/>
+        <rect x="294" y="205" width="46" height="55"/>
+        <rect x="170" y="339" width="46" height="55"/>
+        <rect x="232" y="339" width="46" height="55"/>
+        <rect x="294" y="339" width="46" height="55"/>
+        <rect x="170" y="473" width="46" height="55"/>
+        <rect x="232" y="473" width="46" height="55"/>
+        <rect x="294" y="473" width="46" height="55"/>
+        <rect x="170" y="607" width="46" height="55"/>
+        <rect x="232" y="607" width="46" height="55"/>
+        <rect x="294" y="607" width="46" height="55"/>
+        <rect x="170" y="741" width="46" height="55"/>
+        <rect x="232" y="741" width="46" height="55"/>
+        <rect x="294" y="741" width="46" height="55"/>
+      </g>
+
+      <!-- entrance -->
+      <rect x="242" y="790" width="80" height="60" fill="#061a2b" stroke="#9fe6ff" stroke-width="2"/>
+      <path d="M 252 790 V 820 H 312 V 790" fill="none" stroke="#8fb6c9" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+      <!-- floor labels -->
+      <g fill="#9fe6ff" font="700 12px ui-monospace, SFMono-Regular, Menlo, monospace">
+        <text x="112" y="222">F5</text>
+        <text x="112" y="356">F4</text>
+        <text x="112" y="490">F3</text>
+        <text x="112" y="624">F2</text>
+        <text x="112" y="758">F1</text>
+      </g>
+      <text x="112" y="872" fill="#8fb6c9" font="11px ui-monospace, SFMono-Regular, Menlo, monospace">GROUND</text>
+
+      <!-- roof label -->
+      <text x="500" y="172" fill="#8fb6c9" font="11px ui-monospace, SFMono-Regular, Menlo, monospace">ROOF / PLANT</text>
+
+      <!-- dimension -->
+      <path d="M 92 180 V 850" stroke="#8fb6c9" stroke-width="1.2" fill="none"/>
+      <path d="M 86 180 H 98 M 86 850 H 98" stroke="#8fb6c9" stroke-width="1.2"/>
+      <text x="66" y="520" fill="#8fb6c9" font="11px ui-monospace, SFMono-Regular, Menlo, monospace" transform="rotate(-90 66 520)">67 m TOTAL</text>
+
+      <!-- ground line -->
+      <path d="M 70 850 H 540" stroke="#9fe6ff" stroke-width="2"/>
+      <path d="M 70 850 V 862 M 120 850 V 862 M 170 850 V 862 M 220 850 V 862 M 270 850 V 862 M 320 850 V 862 M 370 850 V 862 M 420 850 V 862 M 470 850 V 862 M 520 850 V 862" stroke="#8fb6c9" stroke-width="1" opacity=".6"/>
+    </g>
+
+    <!-- Floor plans -->
+    <g>
+      <text x="620" y="90" fill="#d8f3ff" font="700 16px ui-sans-serif, system-ui, sans-serif" letter-spacing="2">FLOOR PLANS — CONCEPTUAL</text>
+      <text x="620" y="112" fill="#8fb6c9" font="11px ui-monospace, SFMono-Regular, Menlo, monospace">SCHEMATIC · NOT TO SCALE · NOT FOR CONSTRUCTION</text>
+
+      <!-- F1 -->
+      <rect x="620" y="170" width="440" height="190" fill="rgba(8, 34, 54, .5)" stroke="#7fd4ff" stroke-width="1.2"/>
+      <text x="640" y="200" fill="#d8f3ff" font="700 12.5px ui-monospace, SFMono-Regular, Menlo, monospace">F1 · LOBBY / INTAKE</text>
+      <rect x="640" y="220" width="400" height="110" fill="none" stroke="#bfe9ff" stroke-width="2"/>
+      <rect x="800" y="240" width="80" height="70" fill="url(#coreHatch)" stroke="#9fe6ff" stroke-width="1.5"/>
+      <text x="822" y="280" fill="#d8f3ff" font="700 9px ui-monospace, SFMono-Regular, Menlo, monospace">CORE</text>
+      <g fill="none" stroke="#9fe6ff" stroke-width="1.2">
+        <rect x="650" y="230" width="140" height="45"/>
+        <rect x="650" y="285" width="140" height="35"/>
+        <rect x="650" y="330" width="140" height="28"/>
+        <rect x="900" y="230" width="120" height="45"/>
+        <rect x="900" y="285" width="120" height="35"/>
+      </g>
+      <g fill="#bfe9ff" font="10px ui-monospace, SFMono-Regular, Menlo, monospace">
+        <text x="660" y="258">LOBBY</text>
+        <text x="660" y="308">INTAKE</text>
+        <text x="660" y="350">MEETING</text>
+        <text x="912" y="258">WC</text>
+        <text x="912" y="308">SECURITY</text>
+      </g>
+
+      <!-- F2 -->
+      <rect x="1100" y="170" width="440" height="190" fill="rgba(8, 34, 54, .5)" stroke="#7fd4ff" stroke-width="1.2"/>
+      <text x="1120" y="200" fill="#d8f3ff" font="700 12.5px ui-monospace, SFMono-Regular, Menlo, monospace">F2 · CONSULTATION / CONFLICT</text>
+      <rect x="1120" y="220" width="400" height="110" fill="none" stroke="#bfe9ff" stroke-width="2"/>
+      <rect x="1280" y="240" width="80" height="70" fill="url(#coreHatch)" stroke="#9fe6ff" stroke-width="1.5"/>
+      <text x="1302" y="280" fill="#d8f3ff" font="700 9px ui-monospace, SFMono-Regular, Menlo, monospace">CORE</text>
+      <g fill="none" stroke="#9fe6ff" stroke-width="1.2">
+        <rect x="1130" y="230" width="140" height="45"/>
+        <rect x="1130" y="285" width="140" height="35"/>
+        <rect x="1130" y="330" width="140" height="28"/>
+        <rect x="1380" y="230" width="120" height="45"/>
+        <rect x="1380" y="285" width="120" height="35"/>
+      </g>
+      <g fill="#bfe9ff" font="10px ui-monospace, SFMono-Regular, Menlo, monospace">
+        <text x="1140" y="258">CONSULT</text>
+        <text x="1140" y="308">CONFLICT</text>
+        <text x="1140" y="350">OFFICES</text>
+        <text x="1392" y="258">REVIEW</text>
+        <text x="1392" y="308">PRIVATE</text>
+      </g>
+
+      <!-- F3 -->
+      <rect x="620" y="390" width="440" height="190" fill="rgba(8, 34, 54, .5)" stroke="#7fd4ff" stroke-width="1.2"/>
+      <text x="640" y="420" fill="#d8f3ff" font="700 12.5px ui-monospace, SFMono-Regular, Menlo, monospace">F3 · E-DISCOVERY / DEPOSITIONS</text>
+      <rect x="640" y="440" width="400" height="110" fill="none" stroke="#bfe9ff" stroke-width="2"/>
+      <rect x="800" y="460" width="80" height="70" fill="url(#coreHatch)" stroke="#9fe6ff" stroke-width="1.5"/>
+      <text x="822" y="500" fill="#d8f3ff" font="700 9px ui-monospace, SFMono-Regular, Menlo, monospace">CORE</text>
+      <g fill="none" stroke="#9fe6ff" stroke-width="1.2">
+        <rect x="650" y="450" width="140" height="45"/>
+        <rect x="650" y="505" width="140" height="35"/>
+        <rect x="650" y="550" width="140" height="28"/>
+        <rect x="900" y="450" width="120" height="45"/>
+        <rect x="900" y="505" width="120" height="35"/>
+      </g>
+      <g fill="#bfe9ff" font="10px ui-monospace, SFMono-Regular, Menlo, monospace">
+        <text x="660" y="478">E-DISCOVERY</text>
+        <text x="660" y="528">DEPOSITION 1</text>
+        <text x="660" y="570">DEPOSITION 2</text>
+        <text x="912" y="478">VAULT</text>
+        <text x="912" y="528">INTERVIEW</text>
+      </g>
+
+      <!-- F4 -->
+      <rect x="1100" y="390" width="440" height="190" fill="rgba(8, 34, 54, .5)" stroke="#7fd4ff" stroke-width="1.2"/>
+      <text x="1120" y="420" fill="#d8f3ff" font="700 12.5px ui-monospace, SFMono-Regular, Menlo, monospace">F4 · HEARING / ARBITRATION</text>
+      <rect x="1120" y="440" width="400" height="110" fill="none" stroke="#bfe9ff" stroke-width="2"/>
+      <rect x="1280" y="460" width="80" height="70" fill="url(#coreHatch)" stroke="#9fe6ff" stroke-width="1.5"/>
+      <text x="1302" y="500" fill="#d8f3ff" font="700 9px ui-monospace, SFMono-Regular, Menlo, monospace">CORE</text>
+      <g fill="none" stroke="#9fe6ff" stroke-width="1.2">
+        <rect x="1130" y="450" width="140" height="45"/>
+        <rect x="1130" y="505" width="140" height="35"/>
+        <rect x="1130" y="550" width="140" height="28"/>
+        <rect x="1380" y="450" width="120" height="45"/>
+        <rect x="1380" y="505" width="120" height="35"/>
+      </g>
+      <g fill="#bfe9ff" font="10px ui-monospace, SFMono-Regular, Menlo, monospace">
+        <text x="1140" y="478">CHAMBER</text>
+        <text x="1140" y="528">HEARING</text>
+        <text x="1140" y="570">WAITING</text>
+        <text x="1392" y="478">SERVER</text>
+        <text x="1392" y="528">COMMS</text>
+      </g>
+
+      <!-- F5 -->
+      <rect x="620" y="610" width="440" height="190" fill="rgba(8, 34, 54, .5)" stroke="#7fd4ff" stroke-width="1.2"/>
+      <text x="640" y="640" fill="#d8f3ff" font="700 12.5px ui-monospace, SFMono-Regular, Menlo, monospace">F5 · LIBRARY / ARCHIVES</text>
+      <rect x="640" y="650" width="400" height="110" fill="none" stroke="#bfe9ff" stroke-width="2"/>
+      <rect x="800" y="670" width="80" height="70" fill="url(#coreHatch)" stroke="#9fe6ff" stroke-width="1.5"/>
+      <text x="822" y="710" fill="#d8f3ff" font="700 9px ui-monospace, SFMono-Regular, Menlo, monospace">CORE</text>
+      <g fill="none" stroke="#9fe6ff" stroke-width="1.2">
+        <rect x="650" y="660" width="140" height="45"/>
+        <rect x="650" y="715" width="140" height="35"/>
+        <rect x="650" y="760" width="140" height="28"/>
+        <rect x="900" y="660" width="120" height="45"/>
+        <rect x="900" y="715" width="120" height="35"/>
+      </g>
+      <g fill="#bfe9ff" font="10px ui-monospace, SFMono-Regular, Menlo, monospace">
+        <text x="660" y="688">LIBRARY</text>
+        <text x="660" y="738">ARCHIVES</text>
+        <text x="660" y="780">WORKROOMS</text>
+        <text x="912" y="688">EXEC</text>
+        <text x="912" y="738">RECORDS</text>
+      </g>
+
+      <!-- Roof -->
+      <rect x="1100" y="610" width="440" height="190" fill="rgba(8, 34, 54, .5)" stroke="#7fd4ff" stroke-width="1.2"/>
+      <text x="1120" y="640" fill="#d8f3ff" font="700 12.5px ui-monospace, SFMono-Regular, Menlo, monospace">ROOF · MECHANICAL / PLANT</text>
+      <rect x="1120" y="660" width="400" height="120" fill="none" stroke="#bfe9ff" stroke-width="2"/>
+      <rect x="1140" y="680" width="120" height="70" fill="url(#coreHatch)" stroke="#9fe6ff" stroke-width="1.5"/>
+      <text x="1150" y="720" fill="#d8f3ff" font="700 9px ui-monospace, SFMono-Regular, Menlo, monospace">STAIR</text>
+      <g fill="none" stroke="#9fe6ff" stroke-width="1.2">
+        <rect x="1290" y="680" width="110" height="60"/>
+        <rect x="1420" y="680" width="80" height="60"/>
+        <rect x="1290" y="755" width="210" height="50"/>
+      </g>
+      <g fill="#bfe9ff" font="10px ui-monospace, SFMono-Regular, Menlo, monospace">
+        <text x="1300" y="715">AHU</text>
+        <text x="1432" y="715">GEN</text>
+        <text x="1300" y="786">ANTENNA / RACK</text>
+      </g>
+    </g>
+  </svg>
+
+  <div class="footer">
+    <div class="footer-pane">
+      <h2>Legend</h2>
+      <div class="legend-row">
+        <span class="legend-item"><span class="line-swatch thick"></span> exterior wall</span>
+        <span class="legend-item"><span class="line-swatch"></span> partition</span>
+        <span class="legend-item"><span class="line-swatch dash"></span> dimension / datum</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-swatch"></span> room</span>
+        <span class="legend-item"><span class="legend-swatch core"></span> core / plant</span>
+      </div>
+      <p style="font-size:11.5px;line-height:1.5;color:#b9d4e2;margin:0;">
+        Plans are schematic programs, not measured drawings. Core locations and room sizes are indicative.
+      </p>
+    </div>
+
+    <div class="footer-pane">
+      <h2>Design notes</h2>
+      <ol class="notes">
+        <li>Sequence public intake and private consultation to separate visitor traffic from confidential meetings.</li>
+        <li>Provide secure, access-controlled records and e-discovery spaces with audit logging and media controls.</li>
+        <li>Locate hearing/arbitration chambers with acoustic isolation and separate waiting areas.</li>
+        <li>Coordinate MEP, fire/life-safety, security, and IT/comms infrastructure early; the roof plant zone assumes ventilation and equipment clearance.</li>
+        <li>Confirm accessibility, privacy, records-retention, and zoning requirements with the project team.</li>
+      </ol>
+      <div class="warning">
+        Conceptual concept only. This is not a construction document, legal advice, or a substitute for review by licensed architects, engineers, security, and legal compliance professionals.
+      </div>
+    </div>
+
+    <div class="footer-pane">
+      <h2>Title block</h2>
+      <div class="titleblock">
+        <div class="row"><span class="k">Project</span><span class="v">Legal Defense Tower</span></div>
+        <div class="row"><span class="k">Sheet</span><span class="v">A-001 / Concept</span></div>
+        <div class="row"><span class="k">Scale</span><span class="v">N.T.S.</span></div>
+        <div class="row"><span class="k">Date</span><span class="v">2026-12-28</span></div>
+        <div class="row"><span class="k">Drawn</span><span class="v">jhamal symister</span></div>
+        <div class="row"><span class="k">Status</span><span class="v">Concept design</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
