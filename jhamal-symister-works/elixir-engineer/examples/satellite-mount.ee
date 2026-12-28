@@ -1,0 +1,26 @@
+# ElixirEngineer example — GEO satellite dish mount blueprint
+# Drawn by Jhamal Symister, Ajax
+# Receive-only dish mount. Reference values only — not legal advice.
+blueprint "GEO Satellite Mount" {
+  code {
+    region "Ajax, Ontario (reference example)"
+    frost_depth 1.2 m
+    soil_bearing 75 kPa
+    wind_speed 30 mps
+    safety_factor 1.5
+  }
+  structure {
+    width 1.2 m
+    depth 1.2 m
+    height 1.5 m
+    dish_diameter 0.9 m
+    pole_diameter 0.09 m
+    mass 400 kg
+    material steel
+  }
+  footing {
+    type pad
+    depth 1.2 m
+    width 1.2 m
+  }
+}

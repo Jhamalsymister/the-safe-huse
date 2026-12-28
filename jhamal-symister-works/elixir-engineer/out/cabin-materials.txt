@@ -1,0 +1,12 @@
+Materials list — Ajax Garden Cabin
+Drawn by Jhamal Symister, Ajax
+Reference blueprint only — not legal advice; verify with the Ontario Building Code / NBC, municipality and a licensed designer/engineer.
+
+- Floor joists 38x235: 16 ea (4.0 m span)
+- Wall studs 38x89: 50 ea (400 mm o.c. reference)
+- Wall plates: 60.0 m (top x2 + bottom)
+- Floor plywood sheets: 9 sheets (4x8 ft)
+- Roof sheathing sheets: 10 sheets (4x8 ft)
+- Insulation: 81.7 m2 (walls + roof)
+- Concrete footing: 14.4 m3 (strip footing)
+- Screws/nails (est.): 1360 ea (estimate only)

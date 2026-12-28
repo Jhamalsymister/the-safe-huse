@@ -1,0 +1,33 @@
+# ElixirEngineer example — small cabin blueprint
+# Drawn by Jhamal Symister, Ajax
+# Reference values only — not legal advice; verify with OBC/NBC + municipality.
+blueprint "Ajax Garden Cabin" {
+  code {
+    region "Ajax, Ontario (reference example)"
+    snow_ground 1.1 kPa
+    rain 0.4 kPa
+    dead_load 0.5 kPa
+    frost_depth 1.2 m
+    soil_bearing 75 kPa
+    wind_speed 30 mps
+    safety_factor 1.5
+  }
+  structure {
+    width 6 m
+    depth 4 m
+    wall_height 2.7 m
+    roof_pitch 30 deg
+    material wood
+  }
+  member joist {
+    span 4 m
+    spacing 0.4 m
+    size 38x235 mm
+    material spruce
+  }
+  footing {
+    type strip
+    depth 1.2 m
+    width 0.6 m
+  }
+}

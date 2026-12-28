@@ -1,0 +1,9 @@
+Materials list — GEO Satellite Mount
+Drawn by Jhamal Symister, Ajax
+Reference blueprint only — not legal advice; verify with the Ontario Building Code / NBC, municipality and a licensed designer/engineer.
+
+- Concrete base: 1.73 m3 (pad footing)
+- Steel pole: 1.5 m (steel)
+- Anchor bolts: 4 ea (galvanized, reference)
+- Satellite dish: 1 ea (0.9 m diameter)
+- Gravel bedding: 0.22 m3 (compacted)
