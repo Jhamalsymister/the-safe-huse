@@ -39,7 +39,7 @@ Source code for six works is published in `code/`:
 - `apps/rigcam/` — RIGCAM 3D bodycam block shooter (MIT-licensed source; no compiled `.exe`)
 - `apps/valuauction/` — ValuAuction local fair-value auction helper
 - `flashwise/` — Flashwise flashcard webapp for short study sessions, plus the local desktop launcher in `flashwise/main.go` and the optional Windows Firewall script
-- `qkd-lab/`, `wallpaper-lab/`, `ajax-green/`, `hashicorp-firewall/`, `elixir-physics/`, `elixir-engineer/`, `elixir-radio-shield/`, `uv-project-manager/` (including `personal-swimlane.md`), `geo-sat-photo-elixir/`, `space-images-elixir/`, `unreal-graphics-pack/`, `jhamal-symister-nextjs/`, `fix-capitalrift/`, `diagram-design-qkd/`, `openai-cookbook-swimlane/`, `silent-snek/`, `hummingbot-safe/`, `kmtronic-lan-defense-kit/`, and `ant-switch-beagle-kit/`
+- `qkd-lab/`, `wallpaper-lab/`, `ajax-green/`, `hashicorp-firewall/`, `elixir-physics/`, `elixir-engineer/`, `elixir-radio-shield/`, `uv-project-manager/` (including `personal-swimlane.md`), `geo-sat-photo-elixir/`, `space-images-elixir/`, `unreal-graphics-pack/`, `jhamal-symister-nextjs/`, `fix-capitalrift/`, `diagram-design-qkd/`, `openai-cookbook-swimlane/`, `silent-snek/`, `hummingbot-safe/`, `kmtronic-lan-defense-kit/`, `github-workflows/`, `ruby-swift-django-azure-ecs/`, and `ant-switch-beagle-kit/`
 - `.cursor/install.sh` and `.cursor/start.sh` — environment install and start scripts for the published apps
 - `.cursor/create-secrets.sh` and `.cursor/run-geminisland.sh` — local secret setup and GeminIsland launch scripts; live keys stay in gitignored files
 
