@@ -1,5 +1,7 @@
 # Radio Shield — Elixir self-defence for radio attacks
 
+Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0.
+
 Drawn by Jhamal Symister · jhamalsymister@gmail.com · Ajax, Ontario
 
 A **defensive, receive-only** RF anomaly detector in pure Elixir. It listens
@@ -44,5 +46,4 @@ still filters, attenuation, grounding and distance.
 
 ## Licence
 
-GNU GPL v2.0 (see LICENSE), same dual-licence shape as the rest of the
-Jhamal Symister works collection.
+GNU GPL v2.0 (see LICENSE). Copyright (C) 2026 Jhamal Symister.
