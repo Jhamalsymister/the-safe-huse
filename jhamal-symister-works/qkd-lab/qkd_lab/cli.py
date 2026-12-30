@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+
 """Command line interface: live / gen / bench / selftest."""
 from __future__ import annotations
 
