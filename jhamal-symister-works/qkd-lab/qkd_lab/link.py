@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+
 """Satellite geometry + optical link budget (same physics as the web model).
 
 Receive/model only: this code never uplinks, transmits, points hardware, or

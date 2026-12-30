@@ -1,0 +1,264 @@
+@* Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0. *@
+
+﻿@page "/"
+@inject ValuAuction.LocalStorage Storage
+
+<PageTitle>ValuAuction — Fair-Value Auction House</PageTitle>
+
+<header class="va-header">
+    <h1>ValuAuction</h1>
+    <span class="va-sub">Fair-value auction house · ValueML math engine · local &amp; private</span>
+    <span class="va-spacer"></span>
+    <button class="va-btn" @onclick="OpenNew">+ New Auction</button>
+    <button class="va-btn ghost" @onclick="@(() => ShowDocs = true)">ValueML Docs</button>
+</header>
+
+<main class="va-main">
+    @if (Auctions.Count == 0)
+    {
+        <div class="va-empty">No auctions yet. Click “+ New Auction” to list a collectible.</div>
+    }
+    else
+    {
+        <div class="va-grid">
+            @foreach (var a in Auctions)
+            {
+                var fv = FairValue.Compute(a);
+                var high = a.Bids.Count > 0 ? a.Bids[^1].Amount : (double?)null;
+                <div class="va-card">
+                    <h3>
+                        @a.Name
+                        @if (fv.Error is not null) { <span class="va-pill bad">formula error</span> }
+                        else if (high is double h && h > fv.Value.GetValueOrDefault() * 1.15) { <span class="va-pill warn">bid &gt; fair</span> }
+                        else if (high is double h2 && h2 >= fv.Value.GetValueOrDefault() * 0.9) { <span class="va-pill good">near fair</span> }
+                        else { <span class="va-pill">open</span> }
+                    </h3>
+                    <div class="va-meta">@(string.IsNullOrEmpty(a.Cat) ? "Uncategorized" : a.Cat) · @a.Comps.Count comps · @a.Bids.Count bids</div>
+                    <div class="va-fv">@Money(fv.Value)<small>fair value@(fv.Error is not null ? $" — {fv.Error}" : "")</small></div>
+                    @if (high is double hb)
+                    {
+                        <div class="va-meta">High bid: <strong>@Money(hb)</strong></div>
+                    }
+                    <div class="va-bidlist">
+                        @foreach (var b in a.Bids.TakeLast(5))
+                        {
+                            <div>@Money(b.Amount) · @DateTimeOffset.FromUnixTimeMilliseconds(b.T).LocalDateTime.ToString("g")</div>
+                        }
+                    </div>
+                    <div class="va-row">
+                        <input type="number" step="0.01" placeholder="Your bid"
+                               value="@(BidInputs.GetValueOrDefault(a.Id, ""))"
+                               @oninput="@(e => SetBid(a.Id, e.Value?.ToString()))" />
+                        <button class="va-btn small" @onclick="() => PlaceBid(a.Id)">Bid</button>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</main>
+
+@* ---------- New Auction modal ---------- *@
+@if (ShowNew)
+{
+    <div class="va-overlay" @onclick="CloseNew">
+        <div class="va-dialog" @onclick:stopPropagation>
+            <div class="va-dhead"><strong>New Auction</strong><button class="va-btn ghost small" @onclick="CloseNew">✕</button></div>
+            <div class="va-dbody">
+                <label>Item name</label>
+                <input @bind="NewName" @bind:event="oninput" placeholder="e.g. 1965 Topps Mickey Mantle card" />
+
+                <label>Category</label>
+                <input @bind="NewCat" @bind:event="oninput" placeholder="e.g. Sports Cards / Coins / Art" />
+
+                <label>Comparable sales (fair-value inputs)</label>
+                <div class="va-comps">
+                    @for (int i = 0; i < NewComps.Count; i++)
+                    {
+                        var idx = i; // capture for closure
+                        var comp = NewComps[idx];
+                        <div class="va-comp">
+                            <input type="number" step="0.01" placeholder="price" @bind="comp.Price" @bind:event="oninput" />
+                            <input type="number" step="0.01" placeholder="weight" @bind="comp.Weight" @bind:event="oninput" />
+                            <input type="number" step="0.01" min="0" max="1" placeholder="cond 0-1" @bind="comp.Condition" @bind:event="oninput" />
+                            <input type="number" step="0.1" min="0" placeholder="rarity" @bind="comp.Rarity" @bind:event="oninput" />
+                            <input type="number" step="1" min="0" placeholder="age" @bind="comp.Age" @bind:event="oninput" />
+                            <button class="va-btn ghost small" @onclick="() => RemoveComp(comp)">✕</button>
+                        </div>
+                    }
+                </div>
+                <button class="va-btn ghost small va-addcomp" @onclick="AddComp">+ Add comparable</button>
+
+                <label>Fair-value formula (ValueML)</label>
+                <textarea @bind="NewFormula" @bind:event="oninput"></textarea>
+                <div class="va-err">@NewError</div>
+                <p class="va-hint">
+                    Variables per comparable: <code>price</code>, <code>weight</code>, <code>condition</code>, <code>rarity</code>, <code>age</code>.<br />
+                    Functions: <code>weighted_avg(v,w)</code>, <code>avg</code>, <code>min</code>, <code>max</code>, <code>median</code>, <code>sum</code>, <code>sqrt</code>, <code>log</code>, <code>exp</code>, <code>abs</code>, <code>round</code>, <code>floor</code>, <code>ceil</code>, <code>pow</code>.<br />
+                    Operators: <code>+ - * / ^ % ( )</code>. No eval, no network — pure math.
+                </p>
+                <button class="va-btn va-create" @onclick="CreateAuction">Create auction</button>
+            </div>
+        </div>
+    </div>
+}
+
+@* ---------- Docs modal ---------- *@
+@if (ShowDocs)
+{
+    <div class="va-overlay" @onclick="@(() => ShowDocs = false)">
+        <div class="va-dialog" @onclick:stopPropagation>
+            <div class="va-dhead"><strong>ValueML — the fair-value language</strong><button class="va-btn ghost small" @onclick="@(() => ShowDocs = false)">✕</button></div>
+            <div class="va-dbody">
+                <p class="va-hint">ValueML is a tiny, safe math language built into this .NET app. It parses and evaluates arithmetic and statistics directly — it never uses <code>eval</code>, reflection, or the network. That is the “no malware” guarantee: a formula can only ever compute a number.</p>
+                <p class="va-hint">Variables are <strong>vectors</strong> — one value per comparable sale. Arithmetic is element-wise, with scalars broadcasting across the vector. Reducers like <code>avg</code>/<code>min</code>/<code>max</code> collapse a vector to one number.</p>
+                <h4>Variables (one entry per comparable sale)</h4>
+                <p class="va-hint"><code>price</code> · <code>weight</code> · <code>condition</code> (0–1) · <code>rarity</code> (multiplier) · <code>age</code> (years)</p>
+                <h4>Functions</h4>
+                <p class="va-hint">Reducers: <code>weighted_avg(values, weights)</code> · <code>avg</code> · <code>sum</code> · <code>min</code> · <code>max</code> · <code>median</code><br />Element-wise: <code>sqrt</code> · <code>log</code> · <code>exp</code> · <code>abs</code> · <code>round</code> · <code>floor</code> · <code>ceil</code> · <code>pow(x,y)</code></p>
+                <h4>Example formulas</h4>
+                <p class="va-hint">
+                    <code>weighted_avg(price * condition * rarity, weight)</code><br />
+                    <code>avg(price * condition * rarity)</code><br />
+                    <code>max(price) * 0.9</code><br />
+                    <code>weighted_avg(price, weight) * 0.95</code><br />
+                    <code>median(price)</code>
+                </p>
+                <h4>Operators</h4>
+                <p class="va-hint"><code>+ - * / ^ % ( )</code> and comparisons <code>&lt; &lt;= &gt; &gt;= == !=</code> returning 1/0. All element-wise on vectors.</p>
+                <h4>Science/math under the hood</h4>
+                <p class="va-hint">Fair value is a weighted statistical estimator (hedonic pricing): each comparable sale's price is adjusted by condition, rarity, and age, then combined via weighted average. The expression language is a recursive-descent parser with no <code>eval</code>, so a formula can only ever compute a number.</p>
+            </div>
+        </div>
+    </div>
+}
+
+@if (Toast is not null)
+{
+    <div class="va-toast">@Toast</div>
+}
+
+@code {
+    private const string StoreKey = "valuauction.dotnet.v1";
+    private List<Auction> Auctions = new();
+    private Dictionary<string, string> BidInputs = new();
+
+    // New-auction form state
+    private bool ShowNew;
+    private bool ShowDocs;
+    private string NewName = "";
+    private string NewCat = "";
+    private string NewFormula = "weighted_avg(price * condition * rarity, weight)";
+    private List<Comparable> NewComps = new();
+    private string? NewError;
+
+    private string? Toast;
+    private CancellationTokenSource? _toastCts;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Load();
+    }
+
+    private async Task Load()
+    {
+        try
+        {
+            var json = await Storage.GetItem(StoreKey);
+            if (!string.IsNullOrEmpty(json))
+            {
+                Auctions = System.Text.Json.JsonSerializer.Deserialize<List<Auction>>(json) ?? new();
+            }
+        }
+        catch { Auctions = new(); }
+    }
+
+    private async Task Persist()
+    {
+        try
+        {
+            var json = System.Text.Json.JsonSerializer.Serialize(Auctions);
+            await Storage.SetItem(StoreKey, json);
+        }
+        catch { /* storage unavailable — keep in-memory */ }
+    }
+
+    private void OpenNew()
+    {
+        ShowNew = true;
+        NewName = "";
+        NewCat = "";
+        NewFormula = "weighted_avg(price * condition * rarity, weight)";
+        NewError = null;
+        NewComps = new() { new Comparable() };
+    }
+
+    private void CloseNew() => ShowNew = false;
+
+    private void AddComp() => NewComps.Add(new Comparable());
+    private void RemoveComp(Comparable c) { NewComps.Remove(c); if (NewComps.Count == 0) NewComps.Add(new Comparable()); }
+
+    private async Task CreateAuction()
+    {
+        NewError = null;
+        if (string.IsNullOrWhiteSpace(NewName)) { NewError = "Item name required"; return; }
+        if (string.IsNullOrWhiteSpace(NewFormula)) { NewError = "Formula required (e.g. weighted_avg(price, weight))"; return; }
+
+        var comps = NewComps.Where(c => c.PriceValue > 0).ToList();
+        if (comps.Count == 0) { NewError = "Add at least one comparable with a price"; return; }
+
+        var a = new Auction
+        {
+            Id = "a" + DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+            Name = NewName.Trim(),
+            Cat = NewCat.Trim(),
+            Formula = NewFormula.Trim(),
+            Comps = comps,
+            Bids = new(),
+            Created = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+        };
+
+        var fv = FairValue.Compute(a);
+        if (fv.Error is not null) { NewError = "Formula error: " + fv.Error; return; }
+
+        Auctions.Add(a);
+        ShowNew = false;
+        await Persist();
+        await ShowToast("Auction created");
+    }
+
+    private void SetBid(string id, string? val) => BidInputs[id] = val ?? "";
+
+    private async Task PlaceBid(string id)
+    {
+        var a = Auctions.FirstOrDefault(x => x.Id == id);
+        if (a is null) return;
+        if (!double.TryParse(BidInputs.GetValueOrDefault(id, ""), out var amt) || amt <= 0)
+        {
+            await ShowToast("Enter a valid bid");
+            return;
+        }
+        a.Bids.Add(new Bid { Amount = amt, T = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() });
+        BidInputs[id] = "";
+        await Persist();
+        await ShowToast($"Bid placed: {Money(amt)}");
+    }
+
+    private static string Money(double? n)
+        => n is double d && !double.IsNaN(d) && !double.IsInfinity(d)
+            ? "$" + d.ToString("N2", System.Globalization.CultureInfo.InvariantCulture)
+            : "—";
+
+    private async Task ShowToast(string msg)
+    {
+        Toast = msg;
+        _toastCts?.Cancel();
+        _toastCts = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(2200, _toastCts.Token);
+            Toast = null;
+        }
+        catch (TaskCanceledException) { }
+        StateHasChanged();
+    }
+}

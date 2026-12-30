@@ -1,5 +1,7 @@
 # KMTronic LAN relay — digital defence setup
 
+Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0.
+
 Drawn by Jhamal Symister. Receive-only antenna switching via KMTronic LAN
 8-channel WEB relay. The board's web control has weak/no authentication on
 common firmware, so defence = network isolation + allowlisting, not trust.
