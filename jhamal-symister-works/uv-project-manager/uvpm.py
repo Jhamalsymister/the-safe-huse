@@ -13,6 +13,8 @@ Usage:
   python3 uvpm.py run <project> -- <cmd...>
   python3 uvpm.py outdated <project>  list outdated packages
   python3 uvpm.py status              uv version + project health summary
+  python3 uvpm.py ensure-dir <path>   create a directory if needed
+  python3 uvpm.py exists <path...>    report whether paths exist
   python3 uvpm.py selftest
 """
 from __future__ import annotations
