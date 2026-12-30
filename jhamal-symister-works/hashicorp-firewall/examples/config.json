@@ -1,0 +1,7 @@
+{
+  "services": ["vault", "consul", "nomad"],
+  "admin_cidrs": ["127.0.0.1/32", "192.168.1.0/24"],
+  "cluster_cidrs": ["10.0.0.0/24"],
+  "client_cidrs": ["10.0.1.0/24"],
+  "dns_cidrs": ["192.168.1.0/24"]
+}

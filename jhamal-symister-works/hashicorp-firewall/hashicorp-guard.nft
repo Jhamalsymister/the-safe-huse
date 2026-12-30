@@ -1,0 +1,45 @@
+#!/usr/sbin/nft -f
+# HashiCorp Guard (generated) - drops non-allowlisted sources only.
+# It opens nothing; your existing firewall still decides allowed traffic.
+table inet hashicorp_guard {
+  chain input {
+    type filter hook input priority -10; policy accept;
+    iif lo accept
+    ip saddr { 127.0.0.1/32, 192.168.1.0/24 } tcp dport 8200 return  # Vault API
+    tcp dport 8200 counter drop  # Vault API: not allowlisted
+    ip saddr { 10.0.0.0/24 } tcp dport 8201 return  # Vault cluster / Raft
+    tcp dport 8201 counter drop  # Vault cluster / Raft: not allowlisted
+    ip saddr { 10.0.1.0/24 } tcp dport 5696 return  # Vault KMIP listener (only if enabled)
+    tcp dport 5696 counter drop  # Vault KMIP listener (only if enabled): not allowlisted
+    ip saddr { 10.0.0.0/24 } tcp dport 8300 return  # Consul server RPC
+    tcp dport 8300 counter drop  # Consul server RPC: not allowlisted
+    ip saddr { 10.0.0.0/24 } tcp dport 8301 return  # Consul LAN Serf
+    tcp dport 8301 counter drop  # Consul LAN Serf: not allowlisted
+    ip saddr { 10.0.0.0/24 } udp dport 8301 return  # Consul LAN Serf
+    udp dport 8301 counter drop  # Consul LAN Serf: not allowlisted
+    ip saddr { 10.0.0.0/24 } tcp dport 8302 return  # Consul WAN Serf (multi-DC only)
+    tcp dport 8302 counter drop  # Consul WAN Serf (multi-DC only): not allowlisted
+    ip saddr { 10.0.0.0/24 } udp dport 8302 return  # Consul WAN Serf (multi-DC only)
+    udp dport 8302 counter drop  # Consul WAN Serf (multi-DC only): not allowlisted
+    ip saddr { 127.0.0.1/32, 192.168.1.0/24 } tcp dport 8500 return  # Consul HTTP API (prefer HTTPS 8501)
+    tcp dport 8500 counter drop  # Consul HTTP API (prefer HTTPS 8501): not allowlisted
+    ip saddr { 127.0.0.1/32, 192.168.1.0/24 } tcp dport 8501 return  # Consul HTTPS API
+    tcp dport 8501 counter drop  # Consul HTTPS API: not allowlisted
+    ip saddr { 10.0.1.0/24 } tcp dport 8502 return  # Consul gRPC (only if enabled)
+    tcp dport 8502 counter drop  # Consul gRPC (only if enabled): not allowlisted
+    ip saddr { 10.0.1.0/24 } tcp dport 8503 return  # Consul gRPC TLS
+    tcp dport 8503 counter drop  # Consul gRPC TLS: not allowlisted
+    ip saddr { 192.168.1.0/24 } tcp dport 8600 return  # Consul DNS
+    tcp dport 8600 counter drop  # Consul DNS: not allowlisted
+    ip saddr { 192.168.1.0/24 } udp dport 8600 return  # Consul DNS
+    udp dport 8600 counter drop  # Consul DNS: not allowlisted
+    ip saddr { 127.0.0.1/32, 192.168.1.0/24 } tcp dport 4646 return  # Nomad HTTP API
+    tcp dport 4646 counter drop  # Nomad HTTP API: not allowlisted
+    ip saddr { 10.0.0.0/24 } tcp dport 4647 return  # Nomad RPC
+    tcp dport 4647 counter drop  # Nomad RPC: not allowlisted
+    ip saddr { 10.0.0.0/24 } tcp dport 4648 return  # Nomad Serf gossip
+    tcp dport 4648 counter drop  # Nomad Serf gossip: not allowlisted
+    ip saddr { 10.0.0.0/24 } udp dport 4648 return  # Nomad Serf gossip
+    udp dport 4648 counter drop  # Nomad Serf gossip: not allowlisted
+  }
+}
