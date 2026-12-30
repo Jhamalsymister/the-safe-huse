@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+
 # Fix-CapitalRift.ps1 - side-by-side configuration repair
 # Drawn by Jhamal Symister, Ajax
 # Downloads ONLY official Microsoft Visual C++ Redistributables, installs silently,

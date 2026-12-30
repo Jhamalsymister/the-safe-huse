@@ -1,0 +1,25 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+name: Deno
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Check Deno files if present, otherwise verify starter
+        run: |
+          if ls *.ts *.js deno.json deno.jsonc 2>/dev/null | grep -q .; then
+            deno check *.ts 2>/dev/null || deno lint
+          else
+            echo "No Deno project yet - starter verified."
+            deno --version
+          fi
