@@ -1,5 +1,7 @@
 # uv Project Manager
 
+Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0.
+
 Drawn by Jhamal Symister. A project manager on top of Astral's **uv**
 (astral-sh/uv, official PyPI package `uv` 0.14.0): discover every
 `pyproject.toml` project, `uv sync` environments, `uv run` commands,
@@ -19,4 +21,4 @@ Upstream note: astral-sh/uv is Astral's repository — nobody pushes to it
 directly. Contributions go fork -> branch -> pull request. This manager
 lives in Jay's works collection and wraps the official CLI without
 modifying it. Licence: GNU GPL v2.0 (manager); uv itself is MIT/Apache-2.0
-by Astral, credited to its makers.
+by Astral, credited to its makers. Copyright (C) 2026 Jhamal Symister.

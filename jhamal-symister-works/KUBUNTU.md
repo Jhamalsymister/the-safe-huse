@@ -1,6 +1,6 @@
 # Kubuntu works by Jhamal Eric Micheal Symister
 
-Copyright © 2026 Jhamal Eric Micheal Symister for the works below. GNU General Public License v2.0 (see LICENSE.txt).
+Copyright (C) 2026 Jhamal Symister for the works below. GNU General Public License v2.0 (see LICENSE.txt).
 
 **Honest attribution:** Kubuntu itself is created by Canonical and the KDE community and is already free software under the GPL. Jhamal Symister does not claim Kubuntu as his own work and does not republish Canonical's ISO as his product. What is his, and published here under his copyright, is his Kubuntu-based work:
 
