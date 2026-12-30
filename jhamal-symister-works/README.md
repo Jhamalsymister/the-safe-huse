@@ -20,16 +20,18 @@ Recent works:
 
 - `blueprints/quadcopter-maglev-lift/` — Quadcopter Maglev Lift engineering blueprint (DXF for AutoCAD/Fusion 360 + notes). Drawn by Jhamal Symister, Welding Technician (Welding Technology diploma). Design study only — check local laws and safety standards before building or flying anything.
 - `blueprints/rogers-centre-legal-plan/` — Rogers Centre legal plan blueprint: original schematic sheets, renovation overlay, advancement zones, and Toronto/Ontario compliance roadmap. Drawn by Jhamal Symister. Unofficial design study — not for construction or permit, and not affiliated with the stadium owner or operator.
+- `blueprints/legal-defense-tower/` — Legal Defense Tower concept sheets: architectural program, mechanical/electrical layouts, and structural framing view. Drawn by Jhamal Symister. Conceptual only — not for construction or permit.
 
 ## Code
 
-Source code for six works is published in `code/`:
+Source code for seven works is published in `code/`:
 - `code/mathvoxel/` — MathVoxel, Python voxel math library (also prepared for PyPI; GitHub code only so far)
 - `code/agent-shield/` — Agent Shield, defensive laptop security tool
 - `code/quantum-wave-radio/` — Quantum Wave Radio engine (Elixir/OTP + Python)
 - `code/natural-telescope/` — hydrogen-line natural telescope program (real Bonn HI spectra)
 - `code/kiwisdr-ant-switch/` — KiwiSDR antenna-switch controller
 - `code/live-oh-drift/` — live hydroxyl-line and drifting-carrier detector
+- `code/commit-message/` — conventional commit message parser that prints a structured JSON result
 
 ## Apps published on this copyright branch
 
@@ -38,8 +40,9 @@ Source code for six works is published in `code/`:
 - `apps/geminisland/` — GeminIsland voxel island (API keys stay in local `.env` files)
 - `apps/rigcam/` — RIGCAM 3D bodycam block shooter (MIT-licensed source; no compiled `.exe`)
 - `apps/valuauction/` — ValuAuction local fair-value auction helper
+- `apps/sewer-pressure-gauge/` — simulated sewer pressure gauge webapp
 - `flashwise/` — Flashwise flashcard webapp for short study sessions, plus the local desktop launcher in `flashwise/main.go` and the optional Windows Firewall script
-- `qkd-lab/`, `wallpaper-lab/`, `ajax-green/`, `hashicorp-firewall/`, `elixir-physics/`, `elixir-engineer/`, `elixir-radio-shield/`, `uv-project-manager/` (including `personal-swimlane.md`), `geo-sat-photo-elixir/`, `space-images-elixir/`, `unreal-graphics-pack/`, `jhamal-symister-nextjs/`, `fix-capitalrift/`, `diagram-design-qkd/`, `openai-cookbook-swimlane/`, `silent-snek/`, `hummingbot-safe/`, `kmtronic-lan-defense-kit/`, and `ant-switch-beagle-kit/`
+- `qkd-lab/`, `wallpaper-lab/`, `ajax-green/`, `hashicorp-firewall/`, `elixir-physics/`, `elixir-engineer/`, `elixir-radio-shield/`, `uv-project-manager/` (including `personal-swimlane.md`), `geo-sat-photo-elixir/`, `space-images-elixir/`, `unreal-graphics-pack/`, `jhamal-symister-nextjs/`, `fix-capitalrift/`, `diagram-design-qkd/`, `openai-cookbook-swimlane/`, `silent-snek/`, `hummingbot-safe/`, `kmtronic-lan-defense-kit/`, `ant-switch-beagle-kit/`, `github-workflows/`, and `ruby-swift-django-azure-ecs/`
 - `.cursor/install.sh` and `.cursor/start.sh` — environment install and start scripts for the published apps
 - `.cursor/create-secrets.sh` and `.cursor/run-geminisland.sh` — local secret setup and GeminIsland launch scripts; live keys stay in gitignored files
 
