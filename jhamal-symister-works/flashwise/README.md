@@ -12,4 +12,4 @@ On Windows, `Protect-Flashwise-Firewall.ps1` can add an inbound block rule for `
 
 Drawn by Jhamal Symister · jhamalsymister@gmail.com · 365-885-9347 · Ajax
 
-© 2026 Jhamal Eric Micheal Symister. Licensed under GNU GPL v2.0 (see LICENSE.txt).
+Copyright (C) 2026 Jhamal Symister. Licensed under GNU GPL v2.0 (see LICENSE.txt).

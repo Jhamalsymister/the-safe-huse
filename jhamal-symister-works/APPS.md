@@ -1,6 +1,6 @@
 # Apps by Jhamal Symister
 
-Copyright © 2026 Jhamal Symister. GNU General Public License v2.0 (see LICENSE.txt).
+Copyright (C) 2026 Jhamal Symister. GNU General Public License v2.0 (see LICENSE.txt).
 
 All apps are free webapps by Jhamal Symister (Journalist Jhamal Symister, Toronto). Published apps live in the Foundry gallery (26 published) and the home-screen install hub (13 apps):
 
@@ -30,6 +30,11 @@ Copyright (C) 2026 Jhamal Symister.
 - Folio — `apps/folio/`
 - GeminIsland — `apps/geminisland/`
 - Flashwise — `flashwise/` (webapp, local desktop launcher source, and optional Windows Firewall script)
+- RIGCAM — `apps/rigcam/` (3D bodycam block shooter; MIT-licensed source, no compiled `.exe`)
+- ValuAuction — `apps/valuauction/` (local fair-value auction helper and Blazor source)
 - Frequency Analyzer, Digital Antenna, MathVoxel, Antipode Relay, Shield Network, VOX Link, and the news tracker in the repository root folders
+- QKD Lab, Wallpaper Lab, Ajax Green, HashiCorp Guard, Elixir Physics, ElixirEngineer, Radio Shield, uv Project Manager, Geo Sat Photo, Space Images, Gold Space Graphics Pack, Next.js starter, CapitalRift repair, and the GEO QKD architecture diagram
+- Environment install and start scripts — `.cursor/install.sh` and `.cursor/start.sh`
+- Local secret and GeminIsland launch scripts — `.cursor/create-secrets.sh` and `.cursor/run-geminisland.sh`
 
 First-party plugins: see `PLUGINS.md`.

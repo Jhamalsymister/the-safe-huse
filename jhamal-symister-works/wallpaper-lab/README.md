@@ -1,4 +1,6 @@
 # Wallpaper Lab
+Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0.
+
 Drawn by Jhamal Symister, Ajax · GPL-2.0-or-later
 
 Python computer-lab generator for iPhone wallpapers (1170×2532 PNG, computer graphics).
