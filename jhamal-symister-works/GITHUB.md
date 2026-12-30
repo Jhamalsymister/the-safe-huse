@@ -10,5 +10,6 @@ GitHub account: https://github.com/Jhamalsymister
 - **jhamals-other-house** — public. License-only repository. https://github.com/Jhamalsymister/jhamals-other-house
 - **jhamal-symister-geminiland** — public. Also copied into `apps/geminisland/` without live credentials. https://github.com/Jhamalsymister/jhamal-symister-geminiland
 - **RIGCAM** — public. Also copied into `apps/rigcam/` without compiled binaries or live API keys.
+- **ruby-swift-django-azure-ecs** — public. First-party starter notes and workflow sources, also copied into `ruby-swift-django-azure-ecs/`. https://github.com/Jhamalsymister/ruby-swift-django-azure-ecs
 
 Local code works by Jhamal Symister prepared for publication under the GPL include MathVoxel (Python voxel math library, GPL-2.0, upload-ready), Digital Antenna, Antipode Relay, the Quantum Wave Radio engine (Elixir/OTP + Python), Agent Shield (defensive security tool), and the Natural Telescope hydrogen-line program.

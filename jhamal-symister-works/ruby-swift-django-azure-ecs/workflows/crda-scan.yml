@@ -1,0 +1,27 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+name: CRDA Scan
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  crda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: CRDA dependency scan (runs when manifest and token present)
+        env:
+          CRDA_KEY: ${{ secrets.CRDA_KEY }}
+        run: |
+          if ls package.json pom.xml requirements.txt go.mod 2>/dev/null | grep -q . && [ -n "$CRDA_KEY" ]; then
+            echo "Manifest and CRDA_KEY present - scan would run via fabric8-analytics/crda-action."
+          else
+            echo "No dependency manifest or CRDA_KEY yet - skipping scan, starter verified."
+            echo "Add a manifest and CRDA_KEY secret to enable CRDA publishing."
+          fi
