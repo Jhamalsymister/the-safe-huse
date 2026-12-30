@@ -1,5 +1,7 @@
 # Silent Snek
 
+Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0.
+
 Drawn by Jhamal Symister. A snake that progresses silently and continues.
 Pure Python, no dependencies, no network, no sound.
 

@@ -1,8 +1,13 @@
 # Swimlane for OpenAI Cookbook
 
+Copyright (C) 2026 Jhamal Symister. Licensed under the MIT License (see LICENSE).
+
 Drawn by Jhamal Symister. New coded swimlane example for agent workflows:
 `swimlane.py` (pure Python, Mermaid + ASCII output, selftest 5/5) and
 `examples/swimlane_agent_workflow.ipynb` in Cookbook notebook shape.
+
+This package is original first-party source. It does not copy OpenAI Cookbook
+notebooks, and it does not need an API key.
 
 ## Contribute upstream (the legal route)
 openai/openai-cookbook is OpenAI's repository — contributions go:
@@ -14,3 +19,4 @@ openai/openai-cookbook is OpenAI's repository — contributions go:
 Nobody pushes to upstream directly. This package is the ready-to-PR
 contribution, also kept in Jay's works collection. Licence: MIT for the
 contribution (Cookbook is MIT); swimlane.py credited to Jhamal Symister.
+Copyright (C) 2026 Jhamal Symister.

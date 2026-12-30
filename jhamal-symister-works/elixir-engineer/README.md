@@ -1,5 +1,7 @@
 # ElixirEngineer — blueprinting code language
 
+Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0.
+
 Drawn by Jhamal Symister, Ajax. Copyright (C) 2026 Jhamal Eric Micheal
 Symister. Licensed under GNU GPL v2.0 or later (see LICENSE).
 

@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+
 # fix_security.ex — Elixir security companion for Fix-CapitalRift.ps1
 # Drawn by Jhamal Symister, Ajax
 # Pure Elixir stdlib, no dependencies. GPL-2.0-or-later.
