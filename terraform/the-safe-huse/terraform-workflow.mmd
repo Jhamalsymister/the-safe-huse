@@ -1,0 +1,25 @@
+# Terraform Workflow Visual for the-safe-huse
+# Run: terraform init && terraform plan && terraform apply
+
+flowchart TD
+    Start([Start]) --> Write["Write .tf HCL config<br/>main.tf, variables.tf, outputs.tf"]
+    Write --> Init["terraform init<br/>Download providers & modules<br/>Create .terraform.lock.hcl"]
+    Init --> Fmt["terraform fmt<br/>Format HCL files"]
+    Fmt --> Validate["terraform validate<br/>Check syntax & types<br/>No provider API calls"]
+    Validate --> Plan["terraform plan<br/>Preview changes<br/>Save plan file: tfplan"]
+    Plan --> Review{"Review plan<br/>Approve?"}
+    Review -->|No| Write
+    Review -->|Yes| Apply["terraform apply tfplan<br/>Create/update infrastructure<br/>Update state file"]
+    Apply --> Output["terraform output<br/>Retrieve instance_public_ip<br/>Verify deployment"]
+    Output --> Monitor["Monitor & manage<br/>terraform state list<br/>terraform show"]
+    Monitor --> Destroy{"Destroy?"}
+    Destroy -->|Yes| DestroyOp["terraform destroy<br/>Delete all resources<br/>Clear state"]
+    Destroy -->|No| Monitor
+    DestroyOp --> End([End])
+    Monitor -->|Repeat| Write
+
+    classDef default fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef action fill:#bbf,stroke:#33f,stroke-width:2px;
+    classDef decision fill:#ff9,stroke:#f90,stroke-width:2px;
+    class Init,Fmt,Validate,Plan,Apply,Output,Monitor,DestroyOp action;
+    class Review,Destroy decision;
