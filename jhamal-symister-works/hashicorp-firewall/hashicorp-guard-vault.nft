@@ -1,0 +1,15 @@
+#!/usr/sbin/nft -f
+# HashiCorp Guard (generated) - drops non-allowlisted sources only.
+# It opens nothing; your existing firewall still decides allowed traffic.
+table inet hashicorp_guard {
+  chain input {
+    type filter hook input priority -10; policy accept;
+    iif lo accept
+    ip saddr { 127.0.0.1/32 } tcp dport 8200 return  # Vault API
+    tcp dport 8200 counter drop  # Vault API: not allowlisted
+    ip saddr { 127.0.0.1/32 } tcp dport 8201 return  # Vault cluster / Raft
+    tcp dport 8201 counter drop  # Vault cluster / Raft: not allowlisted
+    ip saddr { 127.0.0.1/32 } tcp dport 5696 return  # Vault KMIP listener (only if enabled)
+    tcp dport 5696 counter drop  # Vault KMIP listener (only if enabled): not allowlisted
+  }
+}

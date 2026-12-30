@@ -1,0 +1,7 @@
+{
+  "services": ["vault"],
+  "admin_cidrs": ["127.0.0.1/32"],
+  "cluster_cidrs": ["127.0.0.1/32"],
+  "client_cidrs": ["127.0.0.1/32"],
+  "dns_cidrs": ["127.0.0.1/32"]
+}
