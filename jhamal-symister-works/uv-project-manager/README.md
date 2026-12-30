@@ -20,6 +20,8 @@ python3 uvpm.py exists path/to/project path/to/project/uv.lock
 python3 uvpm.py selftest
 ```
 
+Personal workflow diagram: `personal-swimlane.md`.
+
 Upstream note: astral-sh/uv is Astral's repository — nobody pushes to it
 directly. Contributions go fork -> branch -> pull request. This manager
 lives in Jay's works collection and wraps the official CLI without
