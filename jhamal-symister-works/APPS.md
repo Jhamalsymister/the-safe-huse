@@ -32,7 +32,10 @@ Copyright (C) 2026 Jhamal Symister.
 - Flashwise — `flashwise/` (webapp, local desktop launcher source, and optional Windows Firewall script)
 - RIGCAM — `apps/rigcam/` (3D bodycam block shooter; MIT-licensed source, no compiled `.exe`)
 - ValuAuction — `apps/valuauction/` (local fair-value auction helper and Blazor source)
+- Sewer Pressure Gauge — `apps/sewer-pressure-gauge/` (simulated browser gauge; no live instrument feed)
 - Frequency Analyzer, Digital Antenna, MathVoxel, Antipode Relay, Shield Network, VOX Link, and the news tracker in the repository root folders
+- Commit Message Parser — `code/commit-message/` (local conventional-commit JSON validator)
+- Legal Defense Tower concept sheets — `blueprints/legal-defense-tower/`
 - QKD Lab, Wallpaper Lab, Ajax Green, HashiCorp Guard, Elixir Physics, ElixirEngineer, Radio Shield, uv Project Manager, Geo Sat Photo, Space Images, Gold Space Graphics Pack, Next.js starter, CapitalRift repair, and the GEO QKD architecture diagram
 - Personal uv swimlane — `uv-project-manager/personal-swimlane.md` (original first-party workflow diagram)
 - Swimlane — `openai-cookbook-swimlane/` (original Mermaid and ASCII swimlane diagrams; MIT-licensed first-party source)
