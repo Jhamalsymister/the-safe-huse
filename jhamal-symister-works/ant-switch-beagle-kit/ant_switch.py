@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
 """
 Usable antenna switch controller for KiwiSDR — receive-only, legal, safe.
 

@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+
 [build-system]
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
