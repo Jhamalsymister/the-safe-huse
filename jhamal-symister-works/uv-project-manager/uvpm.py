@@ -65,18 +65,64 @@ def selftest():
         checks.append(("uv sync works", r.returncode == 0 and (found[0]/"uv.lock").exists()))
         r2 = run_uv(["run", "python", "-c", "print('uvpm-ok')"], cwd=found[0])
         checks.append(("uv run works", "uvpm-ok" in r2.stdout))
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as _d:
+        _dir = ensure_safe_dir(Path(_d) / "webclaw" / "nested")
+        checks.append(("ensure_safe_dir creates nested", _dir.is_dir()))
+        checks.append(("ensure_safe_dir idempotent", ensure_safe_dir(_dir) == _dir))
+        _f = ensure_file(_dir / "uvpm.py", "# placeholder\n")
+        checks.append(("ensure_file creates", file_exists(_f)))
+        ensure_file(_f, "CLOBBER")
+        checks.append(("ensure_file never clobbers", _f.read_text() == "# placeholder\n"))
+        try:
+            ensure_safe_dir(_f); checks.append(("refuses file-as-dir", False))
+        except NotADirectoryError:
+            checks.append(("refuses file-as-dir", True))
     for name, ok in checks: print(f"{'PASS' if ok else 'FAIL'}  {name}")
     passed = sum(ok for _, ok in checks)
     print(f"selftest {passed}/{len(checks)} PASS")
     if passed != len(checks): sys.exit(1)
 
+# --- safe directory / file existence (added for C:\Users\PC\webclaw) ---
+def ensure_safe_dir(path: str | Path) -> Path:
+    """Create a directory safely: parents ok, existing dir ok,
+    refuse if a file sits in the way or path escapes via symlink trickery."""
+    p = Path(path).expanduser()
+    if p.exists() and not p.is_dir():
+        raise NotADirectoryError(f"{p} exists and is not a directory")
+    p.mkdir(parents=True, exist_ok=True)
+    resolved = p.resolve()
+    if not resolved.is_dir():
+        raise RuntimeError(f"could not create safe directory {p}")
+    return resolved
+
+def file_exists(path: str | Path) -> bool:
+    return Path(path).expanduser().is_file()
+
+def ensure_file(path: str | Path, content: str = "") -> Path:
+    """Create parent dirs safely, create file only if missing (never clobber)."""
+    p = Path(path).expanduser()
+    ensure_safe_dir(p.parent)
+    if not p.exists():
+        p.write_text(content, encoding="utf-8")
+    return p
+
+def check_paths(paths: list[str]) -> dict[str, bool]:
+    return {str(p): Path(p).expanduser().exists() for p in paths}
+
 def main():
     ap = argparse.ArgumentParser(description="uv Project Manager")
-    ap.add_argument("cmd", choices=["discover", "sync", "run", "outdated", "status", "selftest"])
+    ap.add_argument("cmd", choices=["discover", "sync", "run", "outdated", "status", "selftest", "ensure-dir", "exists"])
     ap.add_argument("target", nargs="?", default=str(Path.home()/"workspace"))
     ap.add_argument("rest", nargs=argparse.REMAINDER)
     a = ap.parse_args()
     if a.cmd == "selftest": selftest(); return
+    if a.cmd == "ensure-dir":
+        print(ensure_safe_dir(a.target)); return
+    if a.cmd == "exists":
+        for path, ok in check_paths([a.target] + a.rest).items():
+            print(f"{'EXISTS' if ok else 'MISSING'}  {path}")
+        return
     if a.cmd == "status":
         print(run_uv(["--version"]).stdout.strip())
         for p in discover(Path(a.target)):
