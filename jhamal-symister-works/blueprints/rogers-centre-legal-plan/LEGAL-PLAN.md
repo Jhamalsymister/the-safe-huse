@@ -161,7 +161,7 @@ The stadium sits on former industrial rail land. Original construction relocated
 - “Rogers Centre”, “SkyDome”, “Toronto Blue Jays”, and related marks belong to their owners. This study uses the civic name only to identify the building.
 - Official architectural drawings, BIM models, and construction documents are copyright works. They are not reproduced here.
 - Field dimensions, capacity, roof figures, and permit descriptions are public facts, cited in `SOURCES.md`.
-- The drawings, generator, and text in this folder are original work © 2026 Jhamal Symister, GPL-2.0.
+- The drawings, generator, and text in this folder are original work Copyright (C) 2026 Jhamal Symister, GPL-2.0.
 
 ## 11. What this package may and may not be used for
 
