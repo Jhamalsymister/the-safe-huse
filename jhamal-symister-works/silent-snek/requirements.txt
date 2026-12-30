@@ -1,0 +1,2 @@
+filelock>=3.12
+platformdirs>=4.0
