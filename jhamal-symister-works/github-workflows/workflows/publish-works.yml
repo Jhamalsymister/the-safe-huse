@@ -10,19 +10,29 @@ permissions:
   contents: read
   pages: write
   id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Verify no secrets in works
         run: |
-          ! grep -rniE "(api[_-]?key|secret|password)\s*[:=]\s*['\"][^'\"]+" jhamal-symister-works --include="*.py" --include="*.json" --include="*.md" | grep -v '""'
+          hits=$(grep -rniE "(api[_-]?key|secret|password)[[:space:]]*[:=][[:space:]]*['\"][^'\"]+" jhamal-symister-works --include="*.py" --include="*.json" --include="*.md" | grep -v '""' | grep -v "''" || true)
+          if [ -n "$hits" ]; then echo "Possible secret assignments found:"; echo "$hits"; exit 1; fi
+          echo "Secret scan clean."
       - name: Build works index
         run: |
           ls jhamal-symister-works > works-index.txt
           cat works-index.txt
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
-      - uses: actions/deploy-pages@v4
+      - id: deployment
+        uses: actions/deploy-pages@v4

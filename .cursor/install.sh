@@ -31,6 +31,7 @@ sudo ln -sfn /opt/elixir-1.18.6/bin/mix /usr/local/bin/mix
 
 /usr/bin/python3 -m venv /home/ubuntu/.venv
 /home/ubuntu/.venv/bin/pip install -r requirements.txt
+/home/ubuntu/.venv/bin/pip install -r news_requirements.txt
 /home/ubuntu/.venv/bin/pip install -r frequency_requirements.txt
 /home/ubuntu/.venv/bin/pip install -r jhamal-symister-works/apps/folio/python/requirements.txt
 

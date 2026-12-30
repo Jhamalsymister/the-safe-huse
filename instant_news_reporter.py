@@ -3,7 +3,9 @@
 # Licensed under the GNU General Public License v2.0.
 """
 Instant News Reporter — by Journalist Jhamal Symister
-Platform: Kubuntu / Ubuntu 24.04, Python 3.12+, standard library ONLY.
+Platform: Kubuntu / Ubuntu 24.04, Python 3.12+.
+Uses the standard library plus defusedxml for RSS parsing.
+Install defusedxml with: pip install defusedxml
 
 Fetches ALL news categories IN PARALLEL (instant), builds an instant
 report, and prepares a ready-to-send submission for EVERY news site
@@ -38,7 +40,7 @@ import smtplib
 import sys
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as DefusedET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from email.message import EmailMessage
@@ -102,7 +104,7 @@ def fetch(args):
     category, (kind, value), limit = args
     req = urllib.request.Request(feed_url(kind, value), headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
-        root = ET.fromstring(r.read())
+        root = DefusedET.fromstring(r.read())
     out = []
     for item in root.findall(".//item")[:limit]:
         title, link = txt(item.findtext("title", "")), (item.findtext("link", "") or "").strip()

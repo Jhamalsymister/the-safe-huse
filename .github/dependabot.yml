@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: "uv"
+    directory: "/jhamal-symister-works/silent-snek"
+    schedule:
+      interval: "weekly"
+    allow:
+      - dependency-name: "filelock"
+    commit-message:
+      prefix: "deps"

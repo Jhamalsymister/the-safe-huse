@@ -1,0 +1,35 @@
+name: Finish tasks
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python works (fails the job on a syntax error)
+        run: python -m compileall -q jhamal-symister-works
+      - name: Silent Snek selftest (only if present)
+        run: |
+          if [ -f jhamal-symister-works/silent-snek/snek.py ]; then
+            timeout 60 python jhamal-symister-works/silent-snek/snek.py selftest
+          else
+            echo "silent-snek/snek.py not in repo yet - skipped"
+          fi
+  elixir-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.17"
+          otp-version: "27"
+      - name: Radio Shield selftest
+        run: |
+          cd jhamal-symister-works/elixir-radio-shield && elixir radio_shield.ex selftest
