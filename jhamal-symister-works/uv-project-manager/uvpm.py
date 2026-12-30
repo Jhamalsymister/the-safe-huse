@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+
 """uv Project Manager - manage Jay's Python projects with Astral uv.
 Drawn by Jhamal Symister. Wraps the official `uv` CLI (astral-sh/uv):
 discover projects, sync environments, run commands, audit outdated deps.
