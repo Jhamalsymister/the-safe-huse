@@ -34,6 +34,7 @@ Copyright (C) 2026 Jhamal Symister.
 - ValuAuction — `apps/valuauction/` (local fair-value auction helper and Blazor source)
 - Frequency Analyzer, Digital Antenna, MathVoxel, Antipode Relay, Shield Network, VOX Link, and the news tracker in the repository root folders
 - QKD Lab, Wallpaper Lab, Ajax Green, HashiCorp Guard, Elixir Physics, ElixirEngineer, Radio Shield, uv Project Manager, Geo Sat Photo, Space Images, Gold Space Graphics Pack, Next.js starter, CapitalRift repair, and the GEO QKD architecture diagram
+- Swimlane — `openai-cookbook-swimlane/` (original Mermaid and ASCII swimlane diagrams; MIT-licensed first-party source)
 - Environment install and start scripts — `.cursor/install.sh` and `.cursor/start.sh`
 - Local secret and GeminIsland launch scripts — `.cursor/create-secrets.sh` and `.cursor/run-geminisland.sh`
 
