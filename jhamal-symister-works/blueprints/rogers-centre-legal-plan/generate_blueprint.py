@@ -102,7 +102,7 @@ def setup_sheet(title: str, sheet: str) -> tuple[plt.Figure, plt.Axes]:
     fig.text(
         0.04,
         0.025,
-        "UNOFFICIAL DESIGN STUDY  ·  NOT FOR CONSTRUCTION OR PERMIT  ·  NOT AFFILIATED WITH ROGERS, THE BLUE JAYS, OR MLB  ·  © 2026 Jhamal Symister  ·  GPL-2.0",
+        "UNOFFICIAL DESIGN STUDY  ·  NOT FOR CONSTRUCTION OR PERMIT  ·  NOT AFFILIATED WITH ROGERS, THE BLUE JAYS, OR MLB  ·  Copyright (C) 2026 Jhamal Symister  ·  GPL-2.0",
         color=GOLD,
         fontsize=7,
     )
@@ -509,7 +509,7 @@ def write_dxf() -> None:
     notes = [
         ( -380, 540, "ROGERS CENTRE LEGAL PLAN BLUEPRINT  ·  SCHEMATIC  ·  UNITS mm"),
         ( -380, 520, "UNOFFICIAL DESIGN STUDY  ·  NOT FOR CONSTRUCTION OR PERMIT"),
-        ( -380, 500, "© 2026 Jhamal Symister  ·  GPL-2.0  ·  Public dimensions only"),
+        ( -380, 500, "Copyright (C) 2026 Jhamal Symister  ·  GPL-2.0  ·  Public dimensions only"),
         ( -380, -140, "HP origin  ·  +X first base  ·  +Y centre field  ·  CF ≈ 346 deg"),
         (  40,  20, "HP"),
         ( polar(CF_FT, 0)[0] + 8, polar(CF_FT, 0)[1], "CF 400 ft"),
