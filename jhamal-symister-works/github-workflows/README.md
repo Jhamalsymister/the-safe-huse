@@ -1,5 +1,7 @@
 # Publishing + task workflows — fixed pack (Dec. 30, 2026)
 
+Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0.
+
 Drawn by Jhamal Symister. Fixes over the first version:
 - Install steps no longer tell you to disable Actions entirely —
   that would switch these two workflows off too.
