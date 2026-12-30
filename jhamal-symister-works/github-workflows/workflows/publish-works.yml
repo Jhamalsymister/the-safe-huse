@@ -1,0 +1,26 @@
+name: Publish works
+on:
+  push:
+    branches: [master]
+    paths: ["jhamal-symister-works/**", "index.html"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify no secrets in works
+        run: |
+          ! grep -rniE "(api[_-]?key|secret|password)\s*[:=]\s*['\"][^'\"]+" jhamal-symister-works --include="*.py" --include="*.json" --include="*.md" | grep -v '""'
+      - name: Build works index
+        run: |
+          ls jhamal-symister-works > works-index.txt
+          cat works-index.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4

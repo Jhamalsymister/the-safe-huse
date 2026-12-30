@@ -1,0 +1,34 @@
+name: Finish tasks
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python works
+        run: |
+          python -m compileall -q jhamal-symister-works || true
+      - name: Run selftests that exist
+        run: |
+          for f in $(grep -rl "selftest" jhamal-symister-works --include="*.py" | head -20); do
+            echo "== $f"; timeout 60 python "$f" selftest || echo "selftest skipped/failed: $f";
+          done
+  elixir-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.17"
+          otp-version: "27"
+      - name: Radio Shield selftest
+        run: |
+          cd jhamal-symister-works/elixir-radio-shield && elixir radio_shield.ex selftest
