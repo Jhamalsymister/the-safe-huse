@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+# ant-switch-backend-jay — KiwiSDR antenna-switch backend (AntSW_* interface)
+# Delegates to ant_switch.py (break-before-make, interlock, lockout).
+# Install: copy this file + ant_switch.py + antennas.json to the KiwiSDR
+# ant_switch backends directory (see README-BEAGLE.md), chmod +x this file.
+# Receive-only.
+
+ANT_SW_PY="${ANT_SW_PY:-/root/extensions/ant_switch/backends/ant_switch.py}"
+ANT_SW_CFG="${ANT_SW_CFG:-/root/extensions/ant_switch/backends/antennas.json}"
+PY="${PYTHON:-python3}"
+VERSION="1.0"
+
+run() { "$PY" "$ANT_SW_PY" --config "$ANT_SW_CFG" "$@"; }
+
+AntSW_ShowBackend() {
+    echo "ant-switch-backend-jay version $VERSION (python, break-before-make)"
+    echo "More info: see README.md shipped with ant_switch.py"
+}
+
+AntSW_SetAddress() {
+    echo "not applicable (edit antennas.json)"
+}
+
+AntSW_Initialize() {
+    run init >/dev/null
+}
+
+AntSW_GroundAll() {
+    run g >/dev/null
+}
+
+AntSW_SelectAntenna() {
+    run "+$1" >/dev/null
+}
+
+AntSW_DeSelectAntenna() {
+    run "-$1" >/dev/null
+}
+
+AntSW_ToggleAntenna() {
+    run "t$1" >/dev/null
+}
+
+AntSW_ShowSelected() {
+    run s
+}

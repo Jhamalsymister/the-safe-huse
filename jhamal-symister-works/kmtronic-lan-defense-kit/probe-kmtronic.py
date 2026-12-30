@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
 """Read-only probe for a KMTronic LAN relay board. Toggles NOTHING.
 Usage: python3 probe-kmtronic.py 192.168.1.199 [port]
 """

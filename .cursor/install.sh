@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+
 set -euo pipefail
 [ ! -d '/agent/repos/the-safe-huse' ] || cd '/agent/repos/the-safe-huse' || exit $?
 cd "$(dirname "$0")/.."
@@ -28,6 +31,7 @@ sudo ln -sfn /opt/elixir-1.18.6/bin/mix /usr/local/bin/mix
 
 /usr/bin/python3 -m venv /home/ubuntu/.venv
 /home/ubuntu/.venv/bin/pip install -r requirements.txt
+/home/ubuntu/.venv/bin/pip install -r news_requirements.txt
 /home/ubuntu/.venv/bin/pip install -r frequency_requirements.txt
 /home/ubuntu/.venv/bin/pip install -r jhamal-symister-works/apps/folio/python/requirements.txt
 
