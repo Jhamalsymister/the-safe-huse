@@ -1,0 +1,28 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+name: Go
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - name: Build and test if Go module exists, otherwise verify starter
+        run: |
+          if [ -f go.mod ]; then
+            go build ./...
+            go test ./...
+          else
+            echo "No Go module yet - starter verified."
+            go version
+          fi

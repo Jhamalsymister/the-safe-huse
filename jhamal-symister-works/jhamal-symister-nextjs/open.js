@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// Copyright (C) 2026 Jhamal Symister
+// Licensed under the GNU General Public License v2.0.
+
 /**
  * open.js — start the Next.js dev server and open it in your browser.
  * Drawn by Jhamal Symister, Ajax.

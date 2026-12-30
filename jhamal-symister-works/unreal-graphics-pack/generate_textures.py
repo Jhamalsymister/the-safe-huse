@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+
 """Original gold space textures for Unreal Engine 5 import.
 Drawn by Jhamal Symister, Ajax. GPL-2.0-or-later.
 Not Epic Games assets. Unreal Engine is a trademark of Epic Games, Inc.
