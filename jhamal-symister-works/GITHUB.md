@@ -1,6 +1,6 @@
 # GitHub repositories by Jhamal Symister
 
-Copyright © 2026 Jhamal Symister. GNU General Public License v2.0 unless a repository states otherwise.
+Copyright (C) 2026 Jhamal Symister. GNU General Public License v2.0 unless a repository states otherwise.
 
 GitHub account: https://github.com/Jhamalsymister
 

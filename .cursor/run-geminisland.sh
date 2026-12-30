@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
 # Load gitignored local secrets, then start GeminIsland.
 # tmux sessions do not inherit secrets exported by start.sh.
 set -euo pipefail

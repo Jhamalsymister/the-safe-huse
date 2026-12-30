@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
 set -euo pipefail
 [ ! -d '/agent/repos/the-safe-huse' ] || cd '/agent/repos/the-safe-huse' || exit $?
 cd "$(dirname "$0")/.."

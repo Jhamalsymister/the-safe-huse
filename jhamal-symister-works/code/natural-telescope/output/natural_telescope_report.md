@@ -1,3 +1,5 @@
+<!-- Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0. -->
+
 # Natural Telescope — hydrogen line report
 
 Target: cassiopeia (Cassiopeia / Perseus arm) (Galactic l=120.0, b=0.0, beam 0.2 deg)
