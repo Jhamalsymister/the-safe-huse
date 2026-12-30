@@ -1,5 +1,7 @@
 # HashiCorp Guard — a legal firewall for HashiCorp services
 
+Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0.
+
 Drawn by Jhamal Symister · jhamalsymister@gmail.com · Ajax, Ontario
 
 A defensive firewall rule generator for HashiCorp Vault, Consul, Nomad and

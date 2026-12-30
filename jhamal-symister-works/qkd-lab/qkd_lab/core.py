@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+
 """Core BB84 simulation + key distillation.
 
 Honesty: this is a classical simulation of the BB84 protocol driven by the
