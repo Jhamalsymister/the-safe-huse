@@ -1,5 +1,7 @@
 # Geo Sat Photo — Elixir
 
+Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0.
+
 Capture GEO satellite photos legally and safely, in Elixir.
 Drawn by Jhamal Symister, jhamalsymister@gmail.com, 365-885-9347, Ajax.
 

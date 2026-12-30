@@ -1,3 +1,6 @@
+%% Copyright (C) 2026 Jhamal Symister
+%% Licensed under the GNU General Public License v2.0.
+
 %% voxel_core.erl — Erlang core voxel module (companion to voxel_generator.ex)
 %% Drawn by Jhamal Symister, Ajax · GPL-2.0-or-later
 %% Compile: erlc voxel_core.erl

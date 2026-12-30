@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+
 # Space Images — Vantage & Mateo collections
 # Drawn by Jhamal Symister, Ajax
 # Pure Elixir stdlib space-art generator. Writes real PNG files by hand
