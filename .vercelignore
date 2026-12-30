@@ -1,0 +1,15 @@
+.github
+jhamal-symister-works
+PythonApplication1
+antipode-relay
+digital-antenna
+mathvoxel
+outbox
+posts
+shield-network
+vox-bluetooth
+*.py
+*.md
+*.txt
+*.json
+!vercel.json
