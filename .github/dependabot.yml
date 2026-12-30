@@ -8,13 +8,3 @@ updates:
       - dependency-name: "filelock"
     commit-message:
       prefix: "deps"
-
-
-
-
-
-
-
-
-
-
