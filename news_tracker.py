@@ -6,7 +6,8 @@ News Tracker + News Post Generator — ALL NEWS edition
 Journalist: Jhamal Symister
 
 Platform: Kubuntu / Ubuntu 24.04 LTS (any Linux with Python 3.12+)
-Uses ONLY the Python standard library — no API key, no pip installs.
+Uses the Python standard library plus defusedxml for RSS parsing.
+No API key is required. Install defusedxml with: pip install defusedxml
 
 Tracks ALL news categories via Google News RSS, remembers what it
 has already seen, and generates a ready-to-publish news post
@@ -37,7 +38,7 @@ import shutil
 import sys
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as DefusedET
 from datetime import datetime
 from pathlib import Path
 
@@ -93,7 +94,7 @@ def feed_url(kind: str, value: str) -> str:
 def fetch_feed(category: str, kind: str, value: str, limit: int) -> list[dict]:
     req = urllib.request.Request(feed_url(kind, value), headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=30) as resp:
-        root = ET.fromstring(resp.read())
+        root = DefusedET.fromstring(resp.read())
     stories = []
     for item in root.findall(".//item")[:limit]:
         title = clean_text(item.findtext("title", ""))
