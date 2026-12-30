@@ -39,6 +39,7 @@ import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as DefusedET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from email.message import EmailMessage
@@ -102,7 +103,7 @@ def fetch(args):
     category, (kind, value), limit = args
     req = urllib.request.Request(feed_url(kind, value), headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
-        root = ET.fromstring(r.read())
+        root = DefusedET.fromstring(r.read())
     out = []
     for item in root.findall(".//item")[:limit]:
         title, link = txt(item.findtext("title", "")), (item.findtext("link", "") or "").strip()
