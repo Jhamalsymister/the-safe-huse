@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+
 """Natural construction material textures — original procedural art.
 Drawn by Jhamal Symister, Ajax · GPL-2.0-or-later
 Generates 1024x1024 BaseColor (_BC) + Roughness (_R, grayscale, emissive off)
