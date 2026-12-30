@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+
 """Wallpaper Lab — computer-graphics iPhone wallpapers.
 Drawn by Jhamal Symister, Ajax. GPL-2.0-or-later.
 Python stdlib + Pillow. Generates 1170x2532 PNGs locally; nothing is uploaded.
