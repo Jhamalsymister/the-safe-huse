@@ -365,5 +365,10 @@ MigrationBackup/
 !**/.env.example
 **/firebase-applet-config.local.json
 
+# Runtime state from first-party local apps
+**/snek_progress.json
+**/ant_switch_state.json
+**/THUNDERSTORM_LOCKOUT
+
 # Fody - auto-generated XML schema
 FodyWeavers.xsd

@@ -1,7 +1,10 @@
 # Hummingbot — legal & safe setup
 
+Copyright (C) 2026 Jhamal Symister. These first-party setup notes and the
+install check are licensed under the GNU General Public License v2.0.
+
 Drawn by Jhamal Symister. Hummingbot is open-source (Apache 2.0,
-Hummingbot Foundation). Installed from official PyPI into an isolated venv:
+Hummingbot Foundation) and is not relicensed here. Installed from official PyPI into an isolated venv:
 `~/workspace/hummingbot-venv` (version 20261118).
 
 ## Safety rules (non-negotiable)
