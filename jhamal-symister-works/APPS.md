@@ -33,7 +33,7 @@ Copyright (C) 2026 Jhamal Symister.
 - RIGCAM — `apps/rigcam/` (3D bodycam block shooter; MIT-licensed source, no compiled `.exe`)
 - ValuAuction — `apps/valuauction/` (local fair-value auction helper and Blazor source)
 - Frequency Analyzer, Digital Antenna, MathVoxel, Antipode Relay, Shield Network, VOX Link, and the news tracker in the repository root folders
-- QKD Lab, Wallpaper Lab, Ajax Green, HashiCorp Guard, Elixir Physics, ElixirEngineer, Geo Sat Photo, Space Images, Gold Space Graphics Pack, Next.js starter, CapitalRift repair, and the GEO QKD architecture diagram
+- QKD Lab, Wallpaper Lab, Ajax Green, HashiCorp Guard, Elixir Physics, ElixirEngineer, Radio Shield, Geo Sat Photo, Space Images, Gold Space Graphics Pack, Next.js starter, CapitalRift repair, and the GEO QKD architecture diagram
 - Environment install and start scripts — `.cursor/install.sh` and `.cursor/start.sh`
 - Local secret and GeminIsland launch scripts — `.cursor/create-secrets.sh` and `.cursor/run-geminisland.sh`
 
