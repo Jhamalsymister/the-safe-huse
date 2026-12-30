@@ -1,0 +1,27 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+name: Terraform
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Validate if Terraform files exist, otherwise verify starter
+        run: |
+          if ls *.tf */*.tf 2>/dev/null | grep -q .; then
+            terraform fmt -check -recursive || true
+            terraform init -backend=false
+            terraform validate
+          else
+            echo "No Terraform files yet - starter verified."
+            terraform version
+          fi

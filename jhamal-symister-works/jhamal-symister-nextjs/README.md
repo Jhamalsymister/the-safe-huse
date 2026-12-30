@@ -1,5 +1,7 @@
 # Jhamal Symister — Next.js
 
+Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0.
+
 Minimal Next.js (App Router) + Node starter for the works of
 **Jhamal Symister, Ajax** — GEO Satellite QKD Lab, Volcanic Ash Forecast,
 and Foundry by Jhamal Symister. Gold style, no secrets, no accounts.
