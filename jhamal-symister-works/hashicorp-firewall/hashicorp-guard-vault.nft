@@ -1,4 +1,7 @@
 #!/usr/sbin/nft -f
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+
 # HashiCorp Guard (generated) - drops non-allowlisted sources only.
 # It opens nothing; your existing firewall still decides allowed traffic.
 table inet hashicorp_guard {
