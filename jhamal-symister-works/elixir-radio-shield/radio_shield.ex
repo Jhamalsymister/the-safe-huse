@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+#
 # Radio Shield - defensive RF anomaly detector in pure Elixir.
 # Drawn by Jhamal Symister. Receive-only: it listens, detects, alerts, logs.
 # It never transmits, never jams back, never interferes with anyone.

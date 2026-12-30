@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+
 """Ajax Green — data search over public open data for Ajax, Ontario.
 Drawn by Jhamal Symister, Ajax. GPL-2.0-or-later.
 Legal/safe: public Open-Meteo APIs only (no key, no account), rate-respecting.
