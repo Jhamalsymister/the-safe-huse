@@ -1,8 +1,13 @@
 # ant-switch on BeagleBone GPIO (KiwiSDR)
 
+Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0.
+
 Drawn by Jhamal Symister. Receive-only antenna switching — no licence needed
 to switch receive antennas. Never transmit through this switch unless every
 relay/connector is RF-power rated and you hold the required licence.
+
+Kit files: `ant_switch.py`, `antennas.json`, `install-on-beagle.sh`, and
+`ant-switch-backend-jay`.
 
 ## Wiring (KiwiSDR safe pins, channel = antenna index)
 BeagleBone GPIO is 3.3 V logic — it cannot drive a relay coil directly.

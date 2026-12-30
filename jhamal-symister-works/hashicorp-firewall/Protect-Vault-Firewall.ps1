@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+
 # HashiCorp Guard for Windows - run in an elevated PowerShell.
 # Creates scoped ALLOW rules only and refuses to apply unless the
 # default inbound action is Block (Windows block rules override allows,
