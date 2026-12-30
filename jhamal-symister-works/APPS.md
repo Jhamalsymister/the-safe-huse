@@ -42,6 +42,7 @@ Copyright (C) 2026 Jhamal Symister.
 - BeagleBone antenna-switch kit — `ant-switch-beagle-kit/` (receive-only KiwiSDR GPIO switching)
 - Static works entrypoint — repository `index.html` and `vercel.json`
 - Publishing and finish-tasks workflow sources — `github-workflows/`
+- Ruby, Swift, Django, Azure, and ECS starter notes and workflow sources — `ruby-swift-django-azure-ecs/` (first-party notes plus `workflows/` YAML sources; not installed into `.github/workflows/`)
 - Environment install and start scripts — `.cursor/install.sh` and `.cursor/start.sh`
 - Local secret and GeminIsland launch scripts — `.cursor/create-secrets.sh` and `.cursor/run-geminisland.sh`
 
