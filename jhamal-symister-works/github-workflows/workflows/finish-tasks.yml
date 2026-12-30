@@ -13,14 +13,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile Python works
+      - name: Compile Python works (fails the job on a syntax error)
+        run: python -m compileall -q jhamal-symister-works
+      - name: Silent Snek selftest (only if present)
         run: |
-          python -m compileall -q jhamal-symister-works || true
-      - name: Run selftests that exist
-        run: |
-          for f in $(grep -rl "selftest" jhamal-symister-works --include="*.py" | head -20); do
-            echo "== $f"; timeout 60 python "$f" selftest || echo "selftest skipped/failed: $f";
-          done
+          if [ -f jhamal-symister-works/silent-snek/snek.py ]; then
+            timeout 60 python jhamal-symister-works/silent-snek/snek.py selftest
+          else
+            echo "silent-snek/snek.py not in repo yet - skipped"
+          fi
   elixir-checks:
     runs-on: ubuntu-latest
     steps:
