@@ -1,0 +1,28 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+name: .NET Desktop
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build if solution exists, otherwise verify starter
+        shell: pwsh
+        run: |
+          if (Get-ChildItem -Filter *.sln -Recurse | Select-Object -First 1) {
+            dotnet build
+          } else {
+            Write-Host "No .NET solution yet - starter verified."
+            dotnet --version
+          }

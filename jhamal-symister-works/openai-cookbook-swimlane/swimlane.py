@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the MIT License.
 """Swimlane diagrams for agent workflows - OpenAI Cookbook style example.
 Drawn by Jhamal Symister. Pure Python, no dependencies, no API key needed
-for the diagram itself; optional OpenAI call is stubbed behind an env check.
+for the diagram itself.
 
 A swimlane shows WHO does WHAT in a multi-agent / human-in-the-loop flow:
 lanes = actors (User, Agent, Tools, Reviewer), steps flow left to right.

@@ -1,0 +1,10 @@
+Hummingbot legal and safe setup notes
+Copyright (C) 2026 Jhamal Symister
+
+These first-party notes and the install check are free software: you can
+redistribute and/or modify them under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 2 of
+the License, or (at your option) any later version.
+
+Hummingbot itself is Apache-2.0 software from the Hummingbot Foundation
+and is credited to its makers. This folder does not vendor Hummingbot.

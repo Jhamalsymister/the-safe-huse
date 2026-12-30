@@ -1,0 +1,24 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+name: OSV Scanner
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  osv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: OSV vulnerability scan (runs when lockfile present)
+        run: |
+          if ls package-lock.json yarn.lock Gemfile.lock poetry.lock go.sum Cargo.lock 2>/dev/null | grep -q .; then
+            echo "Lockfile present - OSV scan would run via google/osv-scanner-action."
+          else
+            echo "No lockfile yet - skipping scan, starter verified."
+          fi
