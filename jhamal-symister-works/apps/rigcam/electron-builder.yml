@@ -1,0 +1,26 @@
+appId: com.rigcam.game
+productName: RIGCAM
+copyright: Copyright © 2026 RIGCAM Contributors
+directories:
+  output: release
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+  - LICENSE
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  artifactName: RIGCAM-Setup-${version}-${arch}.${ext}
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: RIGCAM
+portable:
+  artifactName: RIGCAM-Portable-${version}-${arch}.${ext}

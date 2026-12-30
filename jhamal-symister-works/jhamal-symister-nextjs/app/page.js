@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Jhamal Symister
+// Licensed under the GNU General Public License v2.0.
+
 import SplitText from "../components/SplitText";
 const FOUNDRY_HUB =
   "https://muse.ai/s/install-jhamal-s-apps-xpxa6xexrpxhncxrxd/HGoxIQhqBnZhCbaF-fMyFCCz282nJ9QZUG5DuHXFpE8";
