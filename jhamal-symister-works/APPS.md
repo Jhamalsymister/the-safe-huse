@@ -41,6 +41,7 @@ Copyright (C) 2026 Jhamal Symister.
 - KMTronic LAN defense kit — `kmtronic-lan-defense-kit/` (receive-only antenna switching)
 - BeagleBone antenna-switch kit — `ant-switch-beagle-kit/` (receive-only KiwiSDR GPIO switching)
 - Static works entrypoint — repository `index.html` and `vercel.json`
+- Publishing and finish-tasks workflow sources — `github-workflows/`
 - Environment install and start scripts — `.cursor/install.sh` and `.cursor/start.sh`
 - Local secret and GeminIsland launch scripts — `.cursor/create-secrets.sh` and `.cursor/run-geminisland.sh`
 
