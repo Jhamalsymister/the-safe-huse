@@ -1,0 +1,6 @@
+{
+  "name": "RIGCAM",
+  "description": "A 3D block-world tactical shooter with chest-mounted bodycam physics, free-aim weapon sway, fisheye lens distortion, destructible crates, and wave combat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
