@@ -1,6 +1,6 @@
 # ElixirEngineer — a blueprinting language with math, science and
 # construction-code reference inputs.
-# Copyright (C) 2026 Jhamal Eric Micheal Symister
+# Copyright (C) 2026 Jhamal Symister
 # Licensed under GNU GPL v2.0 or later. Drawn by Jhamal Symister, Ajax.
 #
 # Construction values in this file are REFERENCE EXAMPLES for learning and

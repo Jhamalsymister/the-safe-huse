@@ -1,5 +1,5 @@
-Elixir Physics — Space Research Lab
-Copyright (C) 2026 Jhamal Eric Micheal Symister (Drawn by Jhamal Symister, Ajax)
+HashiCorp Guard
+Copyright (C) 2026 Jhamal Symister
 
 This program is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
@@ -11,6 +11,6 @@ WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
 General Public License for more details: https://www.gnu.org/licenses/
 
-Physics equations and constants are public science (CODATA, IAU, SI);
-no proprietary data is included. Research/education calculator only —
-not flight software.
+Defensive firewall rule generator for machines you own or are authorized
+to administer. Not affiliated with HashiCorp. HashiCorp, Vault, Consul,
+Nomad, and Boundary are trademarks of HashiCorp.
