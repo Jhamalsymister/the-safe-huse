@@ -1,0 +1,4 @@
+# Copyright (C) 2026 Jhamal Symister
+# Licensed under the GNU General Public License v2.0.
+# Safe RSS parsing for news_tracker.py and instant_news_reporter.py
+defusedxml>=0.7.1
