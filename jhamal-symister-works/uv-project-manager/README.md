@@ -5,7 +5,8 @@ Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public Licens
 Drawn by Jhamal Symister. A project manager on top of Astral's **uv**
 (astral-sh/uv, official PyPI package `uv` 0.14.0): discover every
 `pyproject.toml` project, `uv sync` environments, `uv run` commands,
-audit outdated packages, and report lock/venv health at a glance.
+audit outdated packages, report lock/venv health at a glance, and create
+or check local directories and files without clobbering existing files.
 
 ```sh
 pip install uv
@@ -14,7 +15,9 @@ python3 uvpm.py discover ~/workspace
 python3 uvpm.py sync path/to/project
 python3 uvpm.py run path/to/project -- python -m pytest
 python3 uvpm.py outdated path/to/project
-python3 uvpm.py selftest   # 5/5 PASS
+python3 uvpm.py ensure-dir path/to/project
+python3 uvpm.py exists path/to/project path/to/project/uv.lock
+python3 uvpm.py selftest
 ```
 
 Upstream note: astral-sh/uv is Astral's repository — nobody pushes to it
