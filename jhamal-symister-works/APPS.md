@@ -43,9 +43,10 @@ Copyright (C) 2026 Jhamal Symister.
 - Hummingbot safe setup — `hummingbot-safe/` (first-party paper-trading notes and install check; Hummingbot itself stays Apache-2.0)
 - KMTronic LAN defense kit — `kmtronic-lan-defense-kit/` (receive-only antenna switching)
 - BeagleBone antenna-switch kit — `ant-switch-beagle-kit/` (receive-only KiwiSDR GPIO switching)
-- Static works entrypoint — repository `index.html` and `vercel.json`
+- News Radar and SDR notes — `news-radar-sdr/` (first-party legal checklists; the third-party Horizon application is not vendored)
+- Static works entrypoint — repository `index.html`, `404.html`, `vercel.json`, and `.vercelignore`
 - Publishing and finish-tasks workflow sources — `github-workflows/`
-- Ruby, Swift, Django, Azure, and ECS starter notes and workflow sources — `ruby-swift-django-azure-ecs/` (first-party notes plus `workflows/` YAML sources; not installed into `.github/workflows/`)
+- Ruby, Swift, Django, Azure, and ECS starter notes and workflow sources — `ruby-swift-django-azure-ecs/` (first-party notes plus `workflows/` YAML sources, including the Azure WebApp PHP starter; not installed into `.github/workflows/`)
 - Environment install and start scripts — `.cursor/install.sh` and `.cursor/start.sh`
 - Local secret and GeminIsland launch scripts — `.cursor/create-secrets.sh` and `.cursor/run-geminisland.sh`
 
