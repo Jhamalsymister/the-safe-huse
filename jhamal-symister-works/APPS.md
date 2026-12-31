@@ -45,6 +45,7 @@ Copyright (C) 2026 Jhamal Symister.
 - BeagleBone antenna-switch kit — `ant-switch-beagle-kit/` (receive-only KiwiSDR GPIO switching)
 - Earnings Honesty Agent — `earnings-honesty-agent/` (read-only earnings and bank-payment tracker; never moves money or stores bank credentials)
 - News Radar and SDR notes — `news-radar-sdr/` (first-party legal checklists; the third-party Horizon application is not vendored)
+- WSL Fix — `wsl-fix/` (first-party Windows helper that checks, updates, and restarts WSL; it does not unregister or delete distributions)
 - Static works entrypoint — repository `index.html`, `404.html`, `vercel.json`, and `.vercelignore`
 - Publishing and finish-tasks workflow sources — `github-workflows/`
 - Ruby, Swift, Django, Azure, and ECS starter notes and workflow sources — `ruby-swift-django-azure-ecs/` (first-party notes plus `workflows/` YAML sources, including the Azure WebApp PHP starter; not installed into `.github/workflows/`)
