@@ -2,6 +2,8 @@
 
 Copyright (C) 2026 Jhamal Symister. Licensed under the GNU General Public License v2.0.
 
+The `workflows/publish-works.yml` source copy matches the owner-installed Pages workflow, including the Node 24 action versions, and keeps the copyright stamp. These files stay in this folder; this collection does not rewrite `.github/workflows/`.
+
 Drawn by Jhamal Symister. Fixes over the first version:
 - Install steps no longer tell you to disable Actions entirely —
   that would switch these two workflows off too.

@@ -18,4 +18,10 @@ The plugin catalogue is `apps/folio/plugins/registry.json`.
 
 CLI companion: `apps/folio/python/github_plugin_sync.py`.
 
+## Other first-party plugins
+
+| Plugin | Path | What it does |
+| --- | --- | --- |
+| Dividend Deep Scan | `dividend-deep-scan-plugin/` | Read-only scan of local dividend and bank-payment CSV/JSON exports. Stamps REAL / REPORTED / UNVERIFIED, flags duplicates and missing proof. Never moves money or stores bank credentials. |
+
 No third-party Cursor, Vercel, or marketplace plugins are published here.
