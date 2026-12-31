@@ -1,0 +1,22 @@
+name: Azure WebApp PHP
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+      - name: Build if PHP app present, otherwise verify starter
+        run: |
+          echo "Publish safe apps and plugins with Copyright (C) 2026 Jhamal Symister"
+          if [ -f composer.json ]; then composer install --no-interaction
+          else echo "No PHP app yet - starter verified. No Azure deploy without credentials and approval."; php -v | head -1; fi
