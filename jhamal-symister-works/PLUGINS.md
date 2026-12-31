@@ -23,5 +23,6 @@ CLI companion: `apps/folio/python/github_plugin_sync.py`.
 | Plugin | Path | What it does |
 | --- | --- | --- |
 | Dividend Deep Scan | `dividend-deep-scan-plugin/` | Read-only scan of local dividend and bank-payment CSV/JSON exports. Stamps REAL / REPORTED / UNVERIFIED, flags duplicates and missing proof. Never moves money or stores bank credentials. |
+| Plaid Platypus sandbox helper | `plaid-platypus/` | Sandbox-only First Platypus Bank transactions helper. Reads `PLAID_CLIENT_ID` and `PLAID_SECRET` from the environment. Never stores keys or real bank credentials. |
 
 No third-party Cursor, Vercel, or marketplace plugins are published here.
