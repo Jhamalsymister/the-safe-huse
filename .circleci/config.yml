@@ -1,0 +1,20 @@
+version: 2.1
+functions:
+  setup-python: github.com/circleci-functions/setup-python@v0.5.0
+jobs:
+  build:
+    docker:
+      - image: cimg/base:current
+    resource_class: medium.gen2
+    steps:
+      - checkout
+      - setup-python:
+          with:
+            python-version: "3.12"
+      - run:
+          name: Placeholder test - Publish safe apps and plugins with Copyright (C) 2026 Jhamal Symister
+          command: python3 --version && echo "starter pipeline passes"
+workflows:
+  main:
+    jobs:
+      - build
