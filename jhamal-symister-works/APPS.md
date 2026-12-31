@@ -43,9 +43,16 @@ Copyright (C) 2026 Jhamal Symister.
 - Hummingbot safe setup — `hummingbot-safe/` (first-party paper-trading notes and install check; Hummingbot itself stays Apache-2.0)
 - KMTronic LAN defense kit — `kmtronic-lan-defense-kit/` (receive-only antenna switching)
 - BeagleBone antenna-switch kit — `ant-switch-beagle-kit/` (receive-only KiwiSDR GPIO switching)
-- Static works entrypoint — repository `index.html` and `vercel.json`
+- Earnings Honesty Agent — `earnings-honesty-agent/` (read-only earnings and bank-payment tracker; never moves money or stores bank credentials)
+- News Radar and SDR notes — `news-radar-sdr/` (first-party legal checklists; the third-party Horizon application is not vendored)
+- WSL Fix — `wsl-fix/` (local Windows WSL update and restart helper; does not unregister or delete distributions)
+- Jhamal WSL Distro — `jhamal-wsl-distro/` (first-party WSL2 recipe; Ubuntu/KDE credited, not claimed)
+- Plaid Platypus sandbox — `plaid-platypus/` (sandbox-only First Platypus Bank helper; keys stay in environment variables)
+- Plaid Crypto Plan — `plaid-crypto-plan/` (read-only, non-custodial plan diagram)
+- Plaid Crypto Plan Code — `plaid-crypto-plan-code/` (honesty stamps, watch-only checks, and a sandbox compliance gate)
+- Static works entrypoint — repository `index.html`, `404.html`, `vercel.json`, and `.vercelignore`
 - Publishing and finish-tasks workflow sources — `github-workflows/`
-- Ruby, Swift, Django, Azure, and ECS starter notes and workflow sources — `ruby-swift-django-azure-ecs/` (first-party notes plus `workflows/` YAML sources; not installed into `.github/workflows/`)
+- Ruby, Swift, Django, Azure, and ECS starter notes and workflow sources — `ruby-swift-django-azure-ecs/` (first-party notes plus `workflows/` YAML sources, including the Azure WebApp PHP starter; not installed into `.github/workflows/`)
 - Environment install and start scripts — `.cursor/install.sh` and `.cursor/start.sh`
 - Local secret and GeminIsland launch scripts — `.cursor/create-secrets.sh` and `.cursor/run-geminisland.sh`
 

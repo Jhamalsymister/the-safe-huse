@@ -1,1 +1,2 @@
-{"name":"dividend-deep-scan","version":"1.0.0","author":"Jhamal Symister","license":"GPL-2.0 dual licensed","entry":"deep_scan.py","permissions":["read-only file scan"],"never":["move money","store bank credentials","file police reports without evidence"]}
+{"name":"dividend-deep-scan","version":"1.0.0","author":"Jhamal Symister","copyright":"Copyright (C) 2026 Jhamal Symister","license":"GPL-2.0 dual licensed","entry":"deep_scan.py","permissions":["read-only file scan"],"never":["move money","store bank credentials","file police reports without evidence"]}
+
