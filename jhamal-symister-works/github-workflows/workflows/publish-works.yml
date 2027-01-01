@@ -20,7 +20,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Verify no secrets in works
         run: |
           hits=$(grep -rniE "(api[_-]?key|secret|password)[[:space:]]*[:=][[:space:]]*['\"][^'\"]+" jhamal-symister-works --include="*.py" --include="*.json" --include="*.md" | grep -v '""' | grep -v "''" || true)
@@ -30,9 +30,9 @@ jobs:
         run: |
           ls jhamal-symister-works > works-index.txt
           cat works-index.txt
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: .
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
